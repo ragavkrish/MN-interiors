@@ -44,15 +44,15 @@
       #mn-intro {
         position: fixed; inset: 0; z-index: 2147483000;
         display: grid; place-items: center; padding: 24px; text-align: center;
-        background: #FAFAF8; color: #16181D; cursor: pointer;
-        border-bottom: 1px solid #D3D0CA;
+        background: #16181D; color: #FAFAF8; cursor: pointer;
+        border-bottom: 1px solid #2A2D33;
         --mn-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
         --mn-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
       }
       #mn-intro .mn-in { transition: transform 700ms var(--mn-ease-in-out), opacity 400ms ease-out; }
       #mn-intro svg { display: block; margin: 0 auto; width: clamp(132px, 15vw, 176px); height: auto; overflow: visible; animation: mn-settle 260ms var(--mn-ease-out) 780ms; transform-origin: center bottom; }
       #mn-intro path {
-        fill: #16181D; opacity: 0;
+        fill: #FAFAF8; opacity: 0;
         transform: translate(var(--x), var(--y)) rotate(var(--r));
         transform-box: fill-box; transform-origin: center;
         animation: mn-lock 620ms var(--mn-ease-out) var(--d) forwards;
@@ -61,9 +61,9 @@
         margin: 10px 0 0; font: 600 clamp(30px, 3.4vw, 42px)/1 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
         opacity: 0; transform: translateY(8px); animation: mn-up 600ms var(--mn-ease-out) 640ms forwards;
       }
-      #mn-intro .mn-name b { font-weight: 600; color: #B5532F; }
+      #mn-intro .mn-name b { font-weight: 600; color: #E08A66; }
       #mn-intro .mn-tag {
-        margin: 16px 0 0; font: 400 clamp(15px, 1.6vw, 19px)/1.5 Manrope, system-ui, -apple-system, sans-serif; color: #3B3E45;
+        margin: 16px 0 0; font: 400 clamp(15px, 1.6vw, 19px)/1.5 Manrope, system-ui, -apple-system, sans-serif; color: rgba(250, 250, 248, 0.8);
         opacity: 0; transform: translateY(8px); animation: mn-up 600ms var(--mn-ease-out) 820ms forwards;
       }
       #mn-intro.mn-out { transform: translateY(-100%); transition: transform 700ms var(--mn-ease-in-out); }
