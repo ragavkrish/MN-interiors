@@ -615,6 +615,14 @@
   }
 }
 
+/* Hold the hero entrance while the opening intro (index.html) is on screen;
+   it plays as the intro lifts away. */
+html.mn-intro-playing .hero-line-inner,
+html.mn-intro-playing .hero-enter-fade,
+html.mn-intro-playing .hero-enter-rise {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-line-inner,
   .hero-enter-fade,

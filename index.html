@@ -25,8 +25,103 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+
+    <!--
+      Opening intro ("Assemble"): the MN symbol's parts slide in and lock together,
+      then the screen lifts away. Plain HTML/CSS in index.html so it shows instantly,
+      before the app's JavaScript loads. Plays once per browser session; any tap,
+      scroll or key skips it. Reduced motion gets a short fade.
+    -->
+    <script>
+      (function () {
+        var seen = false;
+        try { seen = sessionStorage.getItem('mn-intro-seen') === '1'; } catch (e) {}
+        document.documentElement.classList.add(seen ? 'mn-intro-off' : 'mn-intro-playing');
+      })();
+    </script>
+    <style>
+      .mn-intro-off #mn-intro { display: none; }
+      #mn-intro {
+        position: fixed; inset: 0; z-index: 2147483000;
+        display: grid; place-items: center; padding: 24px; text-align: center;
+        background: #FAFAF8; color: #16181D; cursor: pointer;
+        border-bottom: 1px solid #D3D0CA;
+        --mn-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+        --mn-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+      }
+      #mn-intro .mn-in { transition: transform 700ms var(--mn-ease-in-out), opacity 400ms ease-out; }
+      #mn-intro svg { display: block; margin: 0 auto; width: clamp(132px, 15vw, 176px); height: auto; overflow: visible; animation: mn-settle 260ms var(--mn-ease-out) 780ms; transform-origin: center bottom; }
+      #mn-intro path {
+        fill: #16181D; opacity: 0;
+        transform: translate(var(--x), var(--y)) rotate(var(--r));
+        transform-box: fill-box; transform-origin: center;
+        animation: mn-lock 620ms var(--mn-ease-out) var(--d) forwards;
+      }
+      #mn-intro .mn-name {
+        margin: 10px 0 0; font: 600 clamp(30px, 3.4vw, 42px)/1 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+        opacity: 0; transform: translateY(8px); animation: mn-up 600ms var(--mn-ease-out) 640ms forwards;
+      }
+      #mn-intro .mn-tag {
+        margin: 16px 0 0; font: 400 clamp(15px, 1.6vw, 19px)/1.5 Manrope, system-ui, -apple-system, sans-serif; color: #3B3E45;
+        opacity: 0; transform: translateY(8px); animation: mn-up 600ms var(--mn-ease-out) 820ms forwards;
+      }
+      #mn-intro.mn-out { transform: translateY(-100%); transition: transform 700ms var(--mn-ease-in-out); }
+      #mn-intro.mn-out .mn-in { transform: translateY(-12vh); opacity: 0.2; }
+      #mn-intro.mn-skip { opacity: 0; transition: opacity 220ms ease-out; pointer-events: none; }
+      @keyframes mn-lock { 60% { opacity: 1; } to { opacity: 1; transform: none; } }
+      @keyframes mn-settle { 40% { transform: scale(1.025); } to { transform: none; } }
+      @keyframes mn-up { to { opacity: 1; transform: none; } }
+      @media (prefers-reduced-motion: reduce) {
+        #mn-intro *, #mn-intro *::before { animation-duration: 1ms !important; animation-delay: 0ms !important; }
+        #mn-intro.mn-out { transform: none; opacity: 0; transition: opacity 250ms ease-out; }
+        #mn-intro.mn-out .mn-in { transform: none; }
+      }
+    </style>
+    <noscript><style>#mn-intro { display: none; }</style></noscript>
   </head>
   <body>
+    <div id="mn-intro" aria-hidden="true">
+      <div class="mn-in">
+        <svg viewBox="0 0 256 256" focusable="false">
+          <path d="M37.5 66 L44.5 66 L44.5 188 L37.5 188 Z" style="--x:0px;--y:-60px;--r:0deg;--d:60ms" />
+          <path d="M27.5 183.5 L54.5 183.5 L54.5 188 L27.5 188 Z" style="--x:-50px;--y:0px;--r:0deg;--d:335ms" />
+          <path d="M27.5 66 L39.5 66 L39.5 70.5 L27.5 70.5 Z" style="--x:-50px;--y:0px;--r:0deg;--d:280ms" />
+          <path d="M37.5 66 L97.5 191 L140.5 66 L133.5 66 L103.88 150.13 L63.5 66 Z" style="--x:-40px;--y:-40px;--r:-8deg;--d:170ms" />
+          <path d="M133.5 66 L140.5 66 L140.5 188 L133.5 188 Z" style="--x:0px;--y:60px;--r:0deg;--d:115ms" />
+          <path d="M123.5 183.5 L150.5 183.5 L150.5 188 L123.5 188 Z" style="--x:50px;--y:0px;--r:0deg;--d:390ms" />
+          <path d="M133.5 66 L159.5 66 L218.5 188 L192.5 188 Z" style="--x:40px;--y:40px;--r:8deg;--d:225ms" />
+          <path d="M211.5 66 L218.5 66 L218.5 188 L211.5 188 Z" style="--x:0px;--y:-60px;--r:0deg;--d:445ms" />
+          <path d="M201.5 66 L228.5 66 L228.5 70.5 L201.5 70.5 Z" style="--x:50px;--y:0px;--r:0deg;--d:500ms" />
+        </svg>
+        <p class="mn-name">Interiors</p>
+        <p class="mn-tag">Twenty years of interiors, built to last.</p>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var root = document.documentElement, el = document.getElementById('mn-intro');
+        if (!el) return;
+        if (root.classList.contains('mn-intro-off')) { el.remove(); return; }
+        try { sessionStorage.setItem('mn-intro-seen', '1'); } catch (e) {}
+        var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var timers = [], done = false;
+        function off() { root.classList.remove('mn-intro-playing'); }
+        function finish() {
+          if (done) return; done = true;
+          timers.forEach(clearTimeout); off(); el.remove();
+          ['pointerdown', 'keydown', 'wheel', 'touchmove'].forEach(function (t) { removeEventListener(t, skip, true); });
+        }
+        function skip() {
+          if (done) return;
+          timers.forEach(clearTimeout); off();
+          el.classList.add('mn-skip');
+          timers = [setTimeout(finish, 230)];
+        }
+        timers.push(setTimeout(function () { el.classList.add('mn-out'); off(); }, reduced ? 700 : 1400));
+        timers.push(setTimeout(finish, reduced ? 960 : 2100));
+        ['pointerdown', 'keydown', 'wheel', 'touchmove'].forEach(function (t) { addEventListener(t, skip, { capture: true, passive: true }); });
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
