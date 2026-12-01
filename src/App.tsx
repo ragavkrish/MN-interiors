@@ -11,6 +11,7 @@ import {
 import { BookingModal } from './components/BookingModal';
 import CountUp from './components/CountUp';
 import { Hero } from './components/Hero';
+import { MdSection } from './components/MdSection';
 import { Navbar } from './components/Navbar';
 import { ServicesFloorPlan } from './components/ServicesFloorPlan';
 import { WorkShowcase } from './components/WorkShowcase';
@@ -225,6 +226,9 @@ export default function App() {
             </div>
           </div>
         </section>
+
+        {/* MEET OUR MD: EDITORIAL PORTRAIT + MESSAGE */}
+        <MdSection onOpenEnquiry={openEnquiry} />
 
         {/* BAND 7: WARM PAPER FAQ ACCORDION (NATIVE <details>, NARROW 900PX) */}
         <section id="faq" className="band-section w-full bg-[var(--white)] text-[var(--ink)]">

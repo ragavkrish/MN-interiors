@@ -491,3 +491,25 @@ export const CHENNAI_LOCALITIES: string[] = [
   'OMR / ECR',
   'Other area in Chennai',
 ];
+
+/** Completed homes figure used across the site */
+export const HOMES_DONE = 556;
+
+/**
+ * "Meet our MD" section. Fill in `name` to show it as the signature;
+ * while it is empty the signature reads "Our Managing Director".
+ * The message is a draft written from facts already on the site — the MD should approve or rewrite it.
+ */
+export const MD_PROFILE = {
+  name: '',
+  role: 'Managing Director, MN Interiors',
+  tag: 'Leading MN Interiors for 20+ years',
+  headline: 'Every Piece In Your Home Is Made By',
+  headlineAccent: 'Our Own Team',
+  message: [
+    'For over 20 years we have designed and built kitchens, wardrobes, pooja rooms and complete homes across Chennai. All major woodwork is made by our own carpenters in our workshop, checked there, and then fitted carefully in your home.',
+    'That is why we can give you a clear written quote before we start and a 10-year warranty when we finish.',
+  ],
+  imageSrc: '/src/assets/images/md_portrait.jpg',
+  imageAlt: 'Managing Director of MN Interiors',
+};
