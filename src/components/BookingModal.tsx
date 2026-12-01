@@ -150,13 +150,13 @@ export function BookingModal({
             <div className="flex items-start justify-between gap-4 border-b border-[var(--line-dark)] pb-5">
               <div>
                 <p className="eyebrow-label text-[var(--tint)]">
-                  MN Interiors · Kundrathur, Chennai
+                  MN Interiors · Chennai
                 </p>
                 <h2
                   id="enquiry-modal-title"
                   className="font-display mt-1.5 text-[30px] leading-[1.1] font-medium tracking-[-0.01em] text-[var(--white)]"
                 >
-                  {confirmation ? 'Enquiry ready to send.' : 'Request a free quote.'}
+                  {confirmation ? 'Enquiry ready to send' : 'Request a free quote'}
                 </h2>
               </div>
 
@@ -416,7 +416,7 @@ export function BookingModal({
                       <option value="Shop / Commercial Interiors">
                         Shop / commercial interiors
                       </option>
-                      <option value="Visit Kundrathur Workshop">Visit Kundrathur workshop</option>
+                      <option value="Visit Our Workshop">Visit our workshop</option>
                     </select>
                   </div>
                 </div>
@@ -453,7 +453,7 @@ export function BookingModal({
                 </button>
 
                 <p className="text-center text-[13.5px] text-[var(--white)]/65">
-                  {CONTACT_INFO.addressLine1}, Kundrathur, Kavanur · {CONTACT_INFO.hours}
+                  {CONTACT_INFO.addressLine1}, {CONTACT_INFO.addressLine2} · {CONTACT_INFO.hours}
                 </p>
               </form>
             )}

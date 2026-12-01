@@ -92,7 +92,7 @@ export const WORK_SHOWCASE_ITEMS: ShowcaseItem[] = [
     id: 'modular-kitchen',
     title: 'Warm wood and matte modular kitchen',
     category: 'Kitchens',
-    area: 'Kundrathur, Chennai',
+    area: 'West Chennai',
     summary:
       'Spacious U-shaped family kitchen built for daily South Indian cooking, pairing warm wood-grain base cabinets with clean matte overhead storage, full loft units, and bright under-cabinet lighting.',
     highlights: [
@@ -171,7 +171,7 @@ export const WORK_SHOWCASE_ITEMS: ShowcaseItem[] = [
     id: 'carved-pooja-unit',
     title: 'Decorative peacock pooja unit',
     category: 'Pooja and TV units',
-    area: 'Kavanur, Chennai',
+    area: 'Chennai',
     summary:
       'Peaceful home pooja mandapam with matte double doors featuring traditional peacock and diya lattice cutouts, warm golden backlighting, handy storage drawer, and side glass niches for lamps.',
     highlights: [
@@ -268,7 +268,7 @@ export const WORK_SHOWCASE_ITEMS: ShowcaseItem[] = [
         x: 65,
         y: 78,
         title: 'Fluted billing counter',
-        text: 'Built in our Kundrathur workshop, with a hard-wearing top for daily use.',
+        text: 'Built in our own workshop, with a hard-wearing top for daily use.',
       },
       {
         x: 84,
@@ -307,7 +307,7 @@ export const CONTACT_INFO = {
 export const MARQUEE_ITEMS: string[] = [
   '20+ years in Chennai',
   '4.9 ★ Google rated (71 reviews)',
-  'Kundrathur, Kavanur · Chennai 600089',
+  '556+ homes done across Chennai',
   'Own in-house workshop',
   '10-year warranty',
   'Homes, kitchens, wardrobes and shops',
@@ -332,9 +332,9 @@ export const STATS_BAND: StatItem[] = [
     count: { to: 10, suffix: ' yr' },
   },
   {
-    value: 'Free',
-    caption: 'Home visit and clear written estimate',
-    accent: true,
+    value: '556+',
+    caption: 'Homes done across Chennai',
+    count: { to: 556, finalSuffix: '+' },
   },
 ];
 
@@ -396,7 +396,7 @@ export const SIGNATURE_ROOMS: RoomScope[] = [
 
 export const CHENNAI_BENCHMARKS: ProjectBenchmark[] = [
   {
-    location: 'Kundrathur and Kavanur',
+    location: 'Chennai residential project',
     title: 'Complete family home interiors',
     meta: 'Kitchen, wardrobes, TV wall and pooja unit',
     summary:
@@ -471,18 +471,18 @@ export const FAQS: FaqItem[] = [
   {
     question: 'What does your 10-year warranty cover?',
     answer:
-      'Our 10-year warranty covers workmanship and core woodwork against manufacturing defects, peeling, or structural issues under normal use. Since we are permanently based in Kundrathur, you can reach us easily whenever you need support.',
+      'Our 10-year warranty covers workmanship and core woodwork against manufacturing defects, peeling, or structural issues under normal use. Since we are permanently based in Chennai, you can reach us easily whenever you need support.',
   },
   {
-    question: 'Can we visit your workshop in Kundrathur before finalizing?',
+    question: 'Can we visit your workshop before finalizing?',
     answer:
       'Of course! We welcome families and business owners to visit us at No. 16, Ganapathy Nagar 1st Street, Sriperumbudur Main Road, Kundrathur, Kavanur. Seeing live work in progress and touching the finishes yourself is the best way to judge our craftsmanship.',
   },
 ];
 
 export const CHENNAI_LOCALITIES: string[] = [
-  'Kundrathur / Kavanur / Mangadu / Gerugambakkam',
   'Porur / Iyyappanthangal / Valasaravakkam',
+  'Mangadu / Gerugambakkam / West Chennai',
   'Tambaram / Chromepet / Pallavaram',
   'Anna Nagar / Mogappair / Ambattur',
   'Velachery / Madipakkam / Medavakkam',

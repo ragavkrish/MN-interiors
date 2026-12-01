@@ -90,9 +90,9 @@ export default function App() {
             <div className="mx-auto max-w-[740px] text-center" data-reveal>
               <p className="eyebrow-label text-[var(--pink-aa)]">Services</p>
               <h2 className="section-h2 text-[var(--ink)]">
-                Every room,
+                Every room
                 <br />
-                <em>made with care.</em>
+                <em>made with care</em>
               </h2>
               <p className="mx-auto max-w-[600px] text-[17px] leading-[1.68] text-[var(--graphite)] max-[680px]:text-[15.5px]">
                 Whether you need a complete 2BHK, 3BHK, or independent house interior, a brand-new
@@ -110,13 +110,13 @@ export default function App() {
             <div className="mx-auto max-w-[740px] text-center" data-reveal>
               <p className="eyebrow-label text-[var(--pink-aa)]">Across Chennai</p>
               <h2 className="section-h2 text-[var(--ink)]">
-                Homes we&apos;ve
+                Homes we have
                 <br />
-                <em>finished.</em>
+                <em>finished</em>
               </h2>
               <p className="mx-auto max-w-[620px] text-[17px] leading-[1.68] text-[var(--graphite)] max-[680px]:text-[15.5px]">
-                From independent houses around Kundrathur and Porur to apartments and shops across
-                Chennai, our work speaks for itself.
+                From independent houses and apartments to shops across Chennai, our work speaks for
+                itself.
               </p>
             </div>
 
@@ -175,7 +175,7 @@ export default function App() {
               <h2 className="section-h2 text-[var(--white)]">
                 What our
                 <br />
-                <em>clients say.</em>
+                <em>clients say</em>
               </h2>
               <p className="mx-auto max-w-[600px] text-[17px] leading-[1.68] text-[var(--white)]/75 max-[680px]:text-[15.5px]">
                 Real feedback from Chennai homeowners and business owners who trusted MN Interiors
@@ -232,9 +232,9 @@ export default function App() {
             <div className="text-center" data-reveal>
               <p className="eyebrow-label text-[var(--pink-aa)]">Common questions</p>
               <h2 className="section-h2 text-[var(--ink)]">
-                Questions our
+                Frequently asked
                 <br />
-                <em>clients ask.</em>
+                <em>questions</em>
               </h2>
             </div>
 
@@ -262,23 +262,23 @@ export default function App() {
           </div>
         </section>
 
-        {/* BAND 8: SIGNATURE FULL TERRACOTTA FINAL CTA BAND */}
-        <section className="band-final on-accent w-full bg-[var(--pink)] text-[var(--white)]">
+        {/* BAND 8: WARM STONE FINAL CTA BAND */}
+        <section className="band-final w-full border-t border-[var(--line)] bg-[var(--mist)] text-[var(--ink)]">
           <div className="container-narrow text-center" data-reveal>
-            <p className="eyebrow-label text-[var(--white)]/90">
-              Kundrathur, Chennai · Open daily till 9:00 PM
+            <p className="eyebrow-label text-[var(--pink-aa)]">
+              Chennai · Open daily till 9:00 PM
             </p>
-            <h2 className="section-h2-xl text-[var(--white)]">
-              Let&apos;s talk about
+            <h2 className="section-h2-xl text-[var(--ink)]">
+              Talk to us about
               <br />
-              <em>your home.</em>
+              <em>your home</em>
             </h2>
-            <p className="mx-auto max-w-[600px] text-[17px] leading-[1.68] text-[var(--white)]/92 max-[680px]:text-[15.5px]">
+            <p className="mx-auto max-w-[600px] text-[17px] leading-[1.68] text-[var(--graphite)] max-[680px]:text-[15.5px]">
               Send us a quick enquiry for a free site visit anywhere in Chennai, or call and
               WhatsApp us directly on{' '}
               <a
                 href={CONTACT_INFO.phoneHref}
-                className="font-semibold text-[var(--white)] underline underline-offset-4 tabular-nums"
+                className="font-semibold text-[var(--ink)] underline decoration-[var(--pink)] decoration-2 underline-offset-4 tabular-nums transition-colors hover:text-[var(--pink-aa)]"
               >
                 {CONTACT_INFO.phoneDisplay}
               </a>
@@ -289,7 +289,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={openEnquiry}
-                className="btn-ink btn-lg max-[680px]:w-full"
+                className="btn-pink btn-lg max-[680px]:w-full"
               >
                 <ChatCircleText size={18} weight="fill" aria-hidden="true" />
                 <span>Get a free quote</span>
@@ -298,14 +298,19 @@ export default function App() {
                 href={CONTACT_INFO.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-ghost btn-lg max-[680px]:w-full"
+                className="btn-ink btn-lg max-[680px]:w-full"
               >
-                <WhatsappLogo size={20} weight="fill" aria-hidden="true" />
+                <WhatsappLogo
+                  size={20}
+                  weight="fill"
+                  className="text-[var(--live)]"
+                  aria-hidden="true"
+                />
                 <span>WhatsApp {CONTACT_INFO.phoneDisplay}</span>
               </a>
             </div>
 
-            <p className="mt-6 text-[15px] text-[var(--white)]/90">
+            <p className="mt-6 text-[15px] text-[var(--muted)]">
               {CONTACT_INFO.addressLine1}, {CONTACT_INFO.addressLine2} · {CONTACT_INFO.hours}
             </p>
           </div>
@@ -425,7 +430,7 @@ export default function App() {
           </div>
 
           <div className="mt-7 flex flex-wrap items-center justify-between gap-4 text-[14px] text-[var(--white)]/70">
-            <p>© 2026 MN Interiors, Kundrathur, Kavanur, Chennai. Over 20 years of craftsmanship.</p>
+            <p>© 2026 MN Interiors, Chennai. Over 20 years of craftsmanship.</p>
             <p>
               {CONTACT_INFO.website} · 10-year warranty ·{' '}
               <span className="text-[var(--white)]/85">

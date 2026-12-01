@@ -44,30 +44,28 @@ export function Hero({ onOpenEnquiry }: HeroProps) {
         {/* Foreground Content */}
         <div className="container-main relative z-10 py-[96px] max-[1000px]:py-[76px] max-[680px]:py-[56px]">
           <div className="max-w-[680px]">
-            {/* Quiet editorial eyebrow with 20+ years and Google rating */}
-            <p className="eyebrow-label hero-enter-fade mb-5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[var(--tint)]">
-              <span>20+ years in Chennai</span>
-              <span aria-hidden="true" className="text-[var(--white)]/40">
-                ·
-              </span>
-              <span>4.9 ★ Google rated (71 reviews)</span>
+            {/* Quiet editorial eyebrow with 20 years and Google rating */}
+            <p className="eyebrow-label hero-enter-fade mb-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[var(--tint)]">
+              <span>20 years in Chennai</span>
+              <span aria-hidden="true" className="h-3 w-px bg-[var(--white)]/30" />
+              <span>4.9 ★ on Google across 71 reviews</span>
             </p>
 
             {/* Statement entrance: calm Cormorant Garamond serif + italic terracotta line */}
             <h1 className="hero-h1 text-[var(--white)]">
               <span className="hero-line">
                 <span className="hero-line-inner" style={{ animationDelay: '0ms' }}>
-                  Interior designers in
+                  20 years of
                 </span>
               </span>{' '}
               <span className="hero-line">
                 <span className="hero-line-inner" style={{ animationDelay: '85ms' }}>
-                  Kundrathur, Chennai.
+                  Chennai interiors
                 </span>
               </span>{' '}
               <span className="hero-line">
                 <em className="hero-line-inner" style={{ animationDelay: '175ms' }}>
-                  Crafted to last.
+                  Crafted to last
                 </em>
               </span>
             </h1>
@@ -76,9 +74,8 @@ export function Hero({ onOpenEnquiry }: HeroProps) {
               className="hero-enter-rise mt-6 max-w-[560px] text-[17px] leading-[1.68] font-normal text-[var(--white)]/85 max-[680px]:text-[15.5px]"
               style={{ animationDelay: '340ms' }}
             >
-              From our own workshop in Kundrathur, Kavanur, MN Interiors has spent over 20 years
-              designing and building kitchens, wardrobes, pooja rooms, full homes, and shops across
-              Chennai—known for neat finishing, clear pricing, and woodwork that lasts.
+              Over 20 years of designing and building custom homes and commercial spaces from our
+              own workshop in Chennai with neat finishing clear pricing and woodwork built to last
             </p>
 
             {/* Primary & Ghost CTA buttons */}
@@ -112,13 +109,13 @@ export function Hero({ onOpenEnquiry }: HeroProps) {
             </div>
 
             <p
-              className="hero-enter-rise mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[15px] leading-[1.55] text-[var(--white)]/80"
+              className="hero-enter-rise mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[15px] leading-[1.55] text-[var(--white)]/80"
               style={{ animationDelay: '470ms' }}
             >
               <span>Free site visit across Chennai</span>
-              <span aria-hidden="true">·</span>
-              <span>10-year warranty</span>
-              <span aria-hidden="true">·</span>
+              <span aria-hidden="true" className="h-3.5 w-px bg-[var(--white)]/25" />
+              <span>10 year warranty</span>
+              <span aria-hidden="true" className="h-3.5 w-px bg-[var(--white)]/25" />
               <a
                 href={CONTACT_INFO.phoneHref}
                 className="inline-flex items-center gap-1.5 font-semibold text-[var(--white)] underline decoration-[var(--pink)] decoration-2 underline-offset-4 transition-colors hover:text-[var(--tint)] tabular-nums"

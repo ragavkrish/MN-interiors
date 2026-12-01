@@ -105,12 +105,12 @@ export function WorkShowcase({ onEnquireStyle }: WorkShowcaseProps) {
             <h2 className="ws-h2">
               Crafted for Chennai
               <br />
-              <em>homes and shops.</em>
+              <em>homes and shops</em>
             </h2>
           </div>
           <p className="ws-intro">
-            Recent kitchens, wardrobes, pooja units and shop interiors, built in our own Kundrathur
-            workshop and fitted in homes across Chennai. Tap the dots to see the details.
+            Recent kitchens, wardrobes, pooja units and shop interiors, built in our own Chennai
+            workshop and fitted in homes across the city. Tap the dots to see the details.
           </p>
         </div>
 
