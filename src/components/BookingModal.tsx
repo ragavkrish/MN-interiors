@@ -150,7 +150,7 @@ export function BookingModal({
             <div className="flex items-start justify-between gap-4 border-b border-[var(--line-dark)] pb-5">
               <div>
                 <p className="eyebrow-label text-[var(--tint)]">
-                  MN Interiors · Chennai
+                  MN Interiors · Tamil Nadu
                 </p>
                 <h2
                   id="enquiry-modal-title"
@@ -308,7 +308,7 @@ export function BookingModal({
                 </div>
 
                 <p className="text-[15px] leading-[1.6] text-[var(--white)]/75">
-                  Or leave your details below for a free site visit anywhere in Chennai:
+                  Or leave your details below for a free site visit anywhere in Tamil Nadu:
                 </p>
 
                 <div className="grid grid-cols-2 gap-3.5 max-[680px]:grid-cols-1">
@@ -354,7 +354,7 @@ export function BookingModal({
                     htmlFor="enquiry-locality"
                     className="mb-1.5 block text-[14px] font-medium text-[var(--white)]/85"
                   >
-                    Area in Chennai
+                    Area in Tamil Nadu
                   </label>
                   <select
                     id="enquiry-locality"

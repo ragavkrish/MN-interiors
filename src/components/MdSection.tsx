@@ -95,7 +95,7 @@ export function MdSection({ onOpenEnquiry }: MdSectionProps) {
           <div className="mdx-stats mdx-rv mdx-d4">
             <div>
               <b>20+</b>
-              <span>years in Chennai</span>
+              <span>years in Tamil Nadu</span>
             </div>
             <div>
               <b>{HOMES_DONE}+</b>

@@ -13,13 +13,13 @@ export function Hero({ onOpenEnquiry }: HeroProps) {
 
   return (
     <section id="top" className="w-full bg-[var(--ink)] text-[var(--white)]">
-      {/* Full-bleed dark editorial hero with completed Chennai home interior backdrop */}
+      {/* Full-bleed dark editorial hero with completed Tamil Nadu home interior backdrop */}
       <div className="relative flex min-h-[660px] w-full items-center overflow-hidden bg-[var(--ink)] max-[1000px]:min-h-[580px] max-[680px]:min-h-0">
         {/* Background Interior Photography + Resilient Fallback */}
         {!bgFailed ? (
           <img
             src={HERO_BG_IMAGE}
-            alt="Completed contemporary Chennai home living and dining interior crafted by MN Interiors with custom fluted walnut wall paneling and warm cove lighting"
+            alt="Completed contemporary Tamil Nadu home living and dining interior crafted by MN Interiors with custom fluted walnut wall paneling and warm cove lighting"
             referrerPolicy="no-referrer"
             onError={() => setBgFailed(true)}
             className="hero-bg-drift pointer-events-none absolute inset-0 h-full w-full object-cover object-right select-none max-[680px]:object-center"
@@ -65,7 +65,7 @@ export function Hero({ onOpenEnquiry }: HeroProps) {
               </span>{' '}
               <span className="hero-line">
                 <em className="hero-line-inner" style={{ animationDelay: '175ms' }}>
-                  Across Chennai
+                  Across Tamil Nadu
                 </em>
               </span>
             </h1>
@@ -75,7 +75,7 @@ export function Hero({ onOpenEnquiry }: HeroProps) {
               style={{ animationDelay: '340ms' }}
             >
               Over 20 years of designing and building custom homes and commercial spaces from our
-              own workshop in Chennai with neat finishing clear pricing and woodwork built to last
+              own workshop in Tamil Nadu with neat finishing clear pricing and woodwork built to last
             </p>
 
             {/* Primary & Ghost CTA buttons */}
@@ -112,7 +112,7 @@ export function Hero({ onOpenEnquiry }: HeroProps) {
               className="hero-enter-rise mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[15px] leading-[1.55] text-[var(--white)]/80"
               style={{ animationDelay: '470ms' }}
             >
-              <span>Free site visit across Chennai</span>
+              <span>Free site visit across Tamil Nadu</span>
               <span aria-hidden="true" className="h-3.5 w-px bg-[var(--white)]/25" />
               <span>10 year warranty</span>
               <span aria-hidden="true" className="h-3.5 w-px bg-[var(--white)]/25" />

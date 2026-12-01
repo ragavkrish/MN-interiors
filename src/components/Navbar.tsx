@@ -33,7 +33,7 @@ export function Navbar({ onOpenEnquiry }: NavbarProps) {
       {/* One-line warm ink announcement bar with real rating and clickable phone */}
       <div className="w-full bg-[var(--ink)] px-4 py-[10px] text-center text-[13.5px] leading-[1.45] text-[var(--white)]/85">
         <span>
-          20+ years in Chennai · 4.9 ★ Google rated (71 reviews) —{' '}
+          20+ years in Tamil Nadu · 4.9 ★ Google rated (71 reviews) —{' '}
         </span>
         <a
           href={CONTACT_INFO.phoneHref}
@@ -51,7 +51,7 @@ export function Navbar({ onOpenEnquiry }: NavbarProps) {
             href="#top"
             onClick={() => setMobileMenuOpen(false)}
             className="font-display shrink-0 whitespace-nowrap text-[24px] leading-none font-semibold tracking-[-0.01em] text-[var(--ink)]"
-            aria-label="MN Interiors Chennai Home"
+            aria-label="MN Interiors Tamil Nadu Home"
           >
             <span className="text-[var(--pink-aa)]">MN</span> Interiors
           </a>

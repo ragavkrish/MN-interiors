@@ -109,14 +109,14 @@ export default function App() {
         <section className="band-section w-full bg-[var(--mist)] text-[var(--ink)]">
           <div className="container-main">
             <div className="mx-auto max-w-[740px] text-center" data-reveal>
-              <p className="eyebrow-label text-[var(--pink-aa)]">Across Chennai</p>
+              <p className="eyebrow-label text-[var(--pink-aa)]">Across Tamil Nadu</p>
               <h2 className="section-h2 text-[var(--ink)]">
                 Homes we have
                 <br />
                 <em>finished</em>
               </h2>
               <p className="mx-auto max-w-[620px] text-[17px] leading-[1.68] text-[var(--graphite)] max-[680px]:text-[15.5px]">
-                From independent houses and apartments to shops across Chennai, our work speaks for
+                From independent houses and apartments to shops across Tamil Nadu, our work speaks for
                 itself.
               </p>
             </div>
@@ -179,7 +179,7 @@ export default function App() {
                 <em>clients say</em>
               </h2>
               <p className="mx-auto max-w-[600px] text-[17px] leading-[1.68] text-[var(--white)]/75 max-[680px]:text-[15.5px]">
-                Real feedback from Chennai homeowners and business owners who trusted MN Interiors
+                Real feedback from Tamil Nadu homeowners and business owners who trusted MN Interiors
                 with their spaces.
               </p>
             </div>
@@ -270,7 +270,7 @@ export default function App() {
         <section className="band-final w-full border-t border-[var(--line)] bg-[var(--mist)] text-[var(--ink)]">
           <div className="container-narrow text-center" data-reveal>
             <p className="eyebrow-label text-[var(--pink-aa)]">
-              Chennai · Open daily till 9:00 PM
+              Tamil Nadu · Open daily till 9:00 PM
             </p>
             <h2 className="section-h2-xl text-[var(--ink)]">
               Talk to us about
@@ -278,7 +278,7 @@ export default function App() {
               <em>your home</em>
             </h2>
             <p className="mx-auto max-w-[600px] text-[17px] leading-[1.68] text-[var(--graphite)] max-[680px]:text-[15.5px]">
-              Send us a quick enquiry for a free site visit anywhere in Chennai, or call and
+              Send us a quick enquiry for a free site visit anywhere in Tamil Nadu, or call and
               WhatsApp us directly on{' '}
               <a
                 href={CONTACT_INFO.phoneHref}
@@ -434,7 +434,7 @@ export default function App() {
           </div>
 
           <div className="mt-7 flex flex-wrap items-center justify-between gap-4 text-[14px] text-[var(--white)]/70">
-            <p>© 2026 MN Interiors, Chennai. Over 20 years of craftsmanship.</p>
+            <p>© 2026 MN Interiors, Tamil Nadu. Over 20 years of craftsmanship.</p>
             <p>
               {CONTACT_INFO.website} · 10-year warranty ·{' '}
               <span className="text-[var(--white)]/85">

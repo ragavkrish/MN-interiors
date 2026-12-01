@@ -103,13 +103,13 @@ export function WorkShowcase({ onEnquireStyle }: WorkShowcaseProps) {
           <div>
             <p className="ws-eyebrow">Recent work</p>
             <h2 className="ws-h2">
-              Crafted for Chennai
+              Crafted for Tamil Nadu
               <br />
               <em>homes and shops</em>
             </h2>
           </div>
           <p className="ws-intro">
-            Recent kitchens, wardrobes, pooja units and shop interiors, built in our own Chennai
+            Recent kitchens, wardrobes, pooja units and shop interiors, built in our own Tamil Nadu
             workshop and fitted in homes across the city. Tap the dots to see the details.
           </p>
         </div>

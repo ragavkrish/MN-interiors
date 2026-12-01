@@ -92,17 +92,17 @@ export const WORK_SHOWCASE_ITEMS: ShowcaseItem[] = [
     id: 'modular-kitchen',
     title: 'Warm wood and matte modular kitchen',
     category: 'Kitchens',
-    area: 'West Chennai',
+    area: 'Tamil Nadu',
     summary:
       'Spacious U-shaped family kitchen built for daily South Indian cooking, pairing warm wood-grain base cabinets with clean matte overhead storage, full loft units, and bright under-cabinet lighting.',
     highlights: [
-      'Waterproof plywood cabinets suited for Chennai humidity',
+      'Waterproof plywood cabinets suited for Tamil Nadu humidity',
       'Full overhead loft storage with smooth soft-close drawers',
       'Clean quartz counter with warm under-cabinet strip lighting',
     ],
     imageSrc: '/src/assets/images/real_chennai_kitchen_1795857019817.jpg',
     imageAlt:
-      'Modern Chennai modular kitchen with warm wood lower cabinets, matte cream upper units, loft storage, and warm under-cabinet lighting',
+      'Modern Tamil Nadu modular kitchen with warm wood lower cabinets, matte cream upper units, loft storage, and warm under-cabinet lighting',
     enquiryScope: 'Modular Kitchen',
     featured: true,
     imageWidth: 1376,
@@ -132,7 +132,7 @@ export const WORK_SHOWCASE_ITEMS: ShowcaseItem[] = [
     id: 'tv-wall-display',
     title: 'Backlit TV feature wall and display units',
     category: 'Pooja and TV units',
-    area: 'Porur, Chennai',
+    area: 'Porur, Tamil Nadu',
     summary:
       'Living room TV wall finished with a marble-look center panel, fluted warm wood side slats with concealed warm LED strips, floating console drawers, and lit glass display cabinets.',
     highlights: [
@@ -142,7 +142,7 @@ export const WORK_SHOWCASE_ITEMS: ShowcaseItem[] = [
     ],
     imageSrc: '/src/assets/images/real_chennai_tv_wall_1795857020948.jpg',
     imageAlt:
-      'Contemporary Chennai living room TV feature wall with fluted wood slats, warm LED lighting, marble backdrop, and lit glass display cabinets',
+      'Contemporary Tamil Nadu living room TV feature wall with fluted wood slats, warm LED lighting, marble backdrop, and lit glass display cabinets',
     enquiryScope: 'Pooja Room / TV Unit',
     imageWidth: 1200,
     imageHeight: 896,
@@ -171,7 +171,7 @@ export const WORK_SHOWCASE_ITEMS: ShowcaseItem[] = [
     id: 'carved-pooja-unit',
     title: 'Decorative peacock pooja unit',
     category: 'Pooja and TV units',
-    area: 'Chennai',
+    area: 'Tamil Nadu',
     summary:
       'Peaceful home pooja mandapam with matte double doors featuring traditional peacock and diya lattice cutouts, warm golden backlighting, handy storage drawer, and side glass niches for lamps.',
     highlights: [
@@ -210,7 +210,7 @@ export const WORK_SHOWCASE_ITEMS: ShowcaseItem[] = [
     id: 'bedroom-wardrobe',
     title: 'Full-height bedroom wardrobes and loft',
     category: 'Wardrobes',
-    area: 'Anna Nagar, Chennai',
+    area: 'Anna Nagar, Tamil Nadu',
     summary:
       'Floor-to-ceiling bedroom wardrobes with seamless overhead loft storage, warm matte beige shutters accented by slim wood vertical trims, long easy-grip handles, and calm ceiling cove lighting.',
     highlights: [
@@ -249,7 +249,7 @@ export const WORK_SHOWCASE_ITEMS: ShowcaseItem[] = [
     id: 'commercial-shop',
     title: 'Modern retail shop and display interiors',
     category: 'Living and shops',
-    area: 'Chennai commercial project',
+    area: 'Tamil Nadu commercial project',
     summary:
       'Neat, welcoming commercial shop interior featuring a custom fluted-wood billing counter, illuminated built-in wall display shelves, clean ceiling spotlights, and organized floor layout.',
     highlights: [
@@ -259,7 +259,7 @@ export const WORK_SHOWCASE_ITEMS: ShowcaseItem[] = [
     ],
     imageSrc: '/src/assets/images/real_chennai_shop_1795857024923.jpg',
     imageAlt:
-      'Clean modern retail shop interior in Chennai with custom fluted wood counter, backlit wooden display shelves, and recessed ceiling spotlights',
+      'Clean modern retail shop interior in Tamil Nadu with custom fluted wood counter, backlit wooden display shelves, and recessed ceiling spotlights',
     enquiryScope: 'Shop / Commercial Interiors',
     imageWidth: 1376,
     imageHeight: 768,
@@ -293,11 +293,11 @@ export const CONTACT_INFO = {
   phoneHref: 'tel:+919840384824',
   whatsappNumber: '919840384824',
   whatsappHref:
-    'https://wa.me/919840384824?text=Hi%20MN%20Interiors%2C%20I%20would%20like%20to%20enquire%20about%20interior%20work%20in%20Chennai.',
+    'https://wa.me/919840384824?text=Hi%20MN%20Interiors%2C%20I%20would%20like%20to%20enquire%20about%20interior%20work%20in%20Tamil%20Nadu.',
   mapsHref:
-    'https://www.google.com/maps/search/?api=1&query=MN+INTERIORS+No.16+Ganapathy+Nagar+1st+Street+Kundrathur+Kavanur+Chennai+600089',
+    'https://www.google.com/maps/search/?api=1&query=MN+INTERIORS+No.16+Ganapathy+Nagar+1st+Street+Kundrathur+Kavanur+Tamil+Nadu+600089',
   addressLine1: 'No. 16, Ganapathy Nagar 1st Street, Sriperumbudur Main Road',
-  addressLine2: 'Kundrathur, Kavanur, Chennai, Tamil Nadu 600089',
+  addressLine2: 'Kundrathur, Kavanur, Tamil Nadu 600089',
   hours: 'Open daily · Closes 9:00 PM',
   website: 'mninterior.in',
   googleRating: '4.9',
@@ -305,9 +305,9 @@ export const CONTACT_INFO = {
 } as const;
 
 export const MARQUEE_ITEMS: string[] = [
-  '20+ years in Chennai',
+  '20+ years in Tamil Nadu',
   '4.9 ★ Google rated (71 reviews)',
-  '556+ homes done across Chennai',
+  '556+ homes done across Tamil Nadu',
   'Own in-house workshop',
   '10-year warranty',
   'Homes, kitchens, wardrobes and shops',
@@ -318,7 +318,7 @@ export const MARQUEE_ITEMS: string[] = [
 export const STATS_BAND: StatItem[] = [
   {
     value: '20+',
-    caption: 'Years of interior craftsmanship in Chennai',
+    caption: 'Years of interior craftsmanship in Tamil Nadu',
     count: { to: 20, finalSuffix: '+' },
   },
   {
@@ -333,7 +333,7 @@ export const STATS_BAND: StatItem[] = [
   },
   {
     value: '556+',
-    caption: 'Homes done across Chennai',
+    caption: 'Homes done across Tamil Nadu',
     count: { to: 556, finalSuffix: '+' },
   },
 ];
@@ -350,7 +350,7 @@ export const SIGNATURE_ROOMS: RoomScope[] = [
     ctaNoun: 'kitchens',
     imageSrc: '/src/assets/images/service_chennai_kitchen_1795857642289.jpg',
     imageAlt:
-      'Naturally lit Chennai family modular kitchen with matte off-white upper cabinets, full loft storage, honey-oak base cabinets, black granite counter, and open grilled window',
+      'Naturally lit Tamil Nadu family modular kitchen with matte off-white upper cabinets, full loft storage, honey-oak base cabinets, black granite counter, and open grilled window',
     enquiryScope: 'Modular Kitchen',
   },
   {
@@ -363,7 +363,7 @@ export const SIGNATURE_ROOMS: RoomScope[] = [
     ctaNoun: 'wardrobes',
     imageSrc: '/src/assets/images/service_chennai_wardrobe_1795857646070.jpg',
     imageAlt:
-      'Naturally lit Chennai bedroom with full-wall cream and walnut sliding wardrobe, overhead loft cabinets, and built-in dressing mirror unit with drawers',
+      'Naturally lit Tamil Nadu bedroom with full-wall cream and walnut sliding wardrobe, overhead loft cabinets, and built-in dressing mirror unit with drawers',
     enquiryScope: 'Wardrobes and Bedrooms',
   },
   {
@@ -389,14 +389,14 @@ export const SIGNATURE_ROOMS: RoomScope[] = [
     ctaNoun: 'living rooms',
     imageSrc: '/src/assets/images/service_chennai_living_1795857646326.jpg',
     imageAlt:
-      'Naturally lit Chennai apartment living and dining hall with oak and cream modular TV unit, wooden slat room divider, dining table, and built-in crockery cabinet',
+      'Naturally lit Tamil Nadu apartment living and dining hall with oak and cream modular TV unit, wooden slat room divider, dining table, and built-in crockery cabinet',
     enquiryScope: 'Pooja Room / TV Unit',
   },
 ];
 
 export const CHENNAI_BENCHMARKS: ProjectBenchmark[] = [
   {
-    location: 'Chennai residential project',
+    location: 'Tamil Nadu residential project',
     title: 'Complete family home interiors',
     meta: 'Kitchen, wardrobes, TV wall and pooja unit',
     summary:
@@ -405,7 +405,7 @@ export const CHENNAI_BENCHMARKS: ProjectBenchmark[] = [
     featured: true,
   },
   {
-    location: 'Porur and West Chennai',
+    location: 'Porur, Tamil Nadu',
     title: 'Practical 3BHK apartment',
     meta: 'Full home interiors · Designed to budget',
     summary:
@@ -413,7 +413,7 @@ export const CHENNAI_BENCHMARKS: ProjectBenchmark[] = [
     result: '100% within agreed budget',
   },
   {
-    location: 'Chennai commercial space',
+    location: 'Tamil Nadu commercial space',
     title: 'Neat and organized shop interiors',
     meta: 'Custom displays, counters and lighting',
     summary:
@@ -449,9 +449,9 @@ export const TESTIMONIALS: Testimonial[] = [
 
 export const FAQS: FaqItem[] = [
   {
-    question: 'Where is MN Interiors located, and which areas of Chennai do you cover?',
+    question: 'Where is MN Interiors located, and which areas of Tamil Nadu do you cover?',
     answer:
-      'Our office and workshop are located at No. 16, Ganapathy Nagar 1st Street, Sriperumbudur Main Road, Kundrathur, Kavanur, Chennai 600089 (open daily until 9:00 PM). We take up residential and shop interior projects across all parts of Chennai.',
+      'Our office and workshop are located at No. 16, Ganapathy Nagar 1st Street, Sriperumbudur Main Road, Kundrathur, Kavanur, Tamil Nadu 600089 (open daily until 9:00 PM). We take up residential and shop interior projects across all parts of Tamil Nadu.',
   },
   {
     question: 'How can I contact you directly for a quick enquiry?',
@@ -461,7 +461,7 @@ export const FAQS: FaqItem[] = [
   {
     question: 'Is the site visit and estimate really free?',
     answer:
-      'Yes, completely free. We will visit your site anywhere in Chennai, take measurements, discuss your ideas and budget, and share a clear room-wise estimate with zero obligation.',
+      'Yes, completely free. We will visit your site anywhere in Tamil Nadu, take measurements, discuss your ideas and budget, and share a clear room-wise estimate with zero obligation.',
   },
   {
     question: 'Do you handle both home interiors and commercial shops?',
@@ -471,7 +471,7 @@ export const FAQS: FaqItem[] = [
   {
     question: 'What does your 10-year warranty cover?',
     answer:
-      'Our 10-year warranty covers workmanship and core woodwork against manufacturing defects, peeling, or structural issues under normal use. Since we are permanently based in Chennai, you can reach us easily whenever you need support.',
+      'Our 10-year warranty covers workmanship and core woodwork against manufacturing defects, peeling, or structural issues under normal use. Since we are permanently based in Tamil Nadu, you can reach us easily whenever you need support.',
   },
   {
     question: 'Can we visit your workshop before finalizing?',
@@ -482,14 +482,14 @@ export const FAQS: FaqItem[] = [
 
 export const CHENNAI_LOCALITIES: string[] = [
   'Porur / Iyyappanthangal / Valasaravakkam',
-  'Mangadu / Gerugambakkam / West Chennai',
+  'Mangadu / Gerugambakkam',
   'Tambaram / Chromepet / Pallavaram',
   'Anna Nagar / Mogappair / Ambattur',
   'Velachery / Madipakkam / Medavakkam',
   'Adyar / Besant Nagar / Thiruvanmiyur',
   'T. Nagar / Alwarpet / Mylapore',
   'OMR / ECR',
-  'Other area in Chennai',
+  'Other area in Tamil Nadu',
 ];
 
 /** Completed homes figure used across the site */
@@ -507,7 +507,7 @@ export const MD_PROFILE = {
   headline: 'Every Piece In Your Home Is Made By',
   headlineAccent: 'Our Own Team',
   message: [
-    'For over 20 years we have designed and built kitchens, wardrobes, pooja rooms and complete homes across Chennai. All major woodwork is made by our own carpenters in our workshop, checked there, and then fitted carefully in your home.',
+    'For over 20 years we have designed and built kitchens, wardrobes, pooja rooms and complete homes across Tamil Nadu. All major woodwork is made by our own carpenters in our workshop, checked there, and then fitted carefully in your home.',
     'That is why we can give you a clear written quote before we start and a 10-year warranty when we finish.',
   ],
   imageSrc: '/src/assets/images/md_portrait.jpg',
