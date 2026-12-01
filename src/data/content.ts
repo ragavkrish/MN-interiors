@@ -307,7 +307,7 @@ export const CONTACT_INFO = {
 export const MARQUEE_ITEMS: string[] = [
   '20+ years in Tamil Nadu',
   '4.9 ★ Google rated (71 reviews)',
-  '556+ homes done across Tamil Nadu',
+  '1556+ homes done across Tamil Nadu',
   'Own in-house workshop',
   '10-year warranty',
   'Homes, kitchens, wardrobes and shops',
@@ -332,9 +332,9 @@ export const STATS_BAND: StatItem[] = [
     count: { to: 10, suffix: ' yr' },
   },
   {
-    value: '556+',
+    value: '1556+',
     caption: 'Homes done across Tamil Nadu',
-    count: { to: 556, finalSuffix: '+' },
+    count: { to: 1556, finalSuffix: '+' },
   },
 ];
 
@@ -481,7 +481,7 @@ export const FAQS: FaqItem[] = [
 ];
 
 /** Completed homes figure used across the site */
-export const HOMES_DONE = 556;
+export const HOMES_DONE = 1556;
 
 /**
  * "Meet our MD" section. Fill in `name` to show it as the signature;

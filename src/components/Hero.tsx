@@ -48,7 +48,7 @@ export function Hero({ onOpenEnquiry }: HeroProps) {
             <p className="eyebrow-label hero-enter-fade mb-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[var(--tint)]">
               <span>4.9 ★ on Google across 71 reviews</span>
               <span aria-hidden="true" className="h-3 w-px bg-[var(--white)]/30" />
-              <span>556+ homes done</span>
+              <span>1556+ homes done</span>
             </p>
 
             {/* Statement entrance: calm Cormorant Garamond serif + italic terracotta line */}

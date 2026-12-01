@@ -84,7 +84,12 @@ export function Navbar({ onOpenEnquiry }: NavbarProps) {
             >
               <ChatCircleText size={17} weight="fill" aria-hidden="true" />
               <span>Get a free quote</span>
-              <ArrowRight size={16} weight="bold" className="btn-arrow" aria-hidden="true" />
+              <ArrowRight
+                size={16}
+                weight="bold"
+                className="btn-arrow max-[520px]:hidden"
+                aria-hidden="true"
+              />
             </button>
 
             <button
