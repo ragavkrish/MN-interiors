@@ -27,13 +27,13 @@ import { useScrollReveal } from './lib/useScrollReveal';
 
 export default function App() {
   const [modalOpen, setModalOpen] = useState(false);
-  const [enquiryScope, setEnquiryScope] = useState('Full Home Interiors');
+  const [enquiryScope, setEnquiryScope] = useState('');
   const [enquiryNote, setEnquiryNote] = useState('');
 
   useScrollReveal();
 
   const openEnquiry = () => {
-    setEnquiryScope('Full Home Interiors');
+    setEnquiryScope('');
     setEnquiryNote('');
     setModalOpen(true);
   };

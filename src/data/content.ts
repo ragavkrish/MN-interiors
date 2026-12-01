@@ -480,18 +480,6 @@ export const FAQS: FaqItem[] = [
   },
 ];
 
-export const CHENNAI_LOCALITIES: string[] = [
-  'Porur / Iyyappanthangal / Valasaravakkam',
-  'Mangadu / Gerugambakkam',
-  'Tambaram / Chromepet / Pallavaram',
-  'Anna Nagar / Mogappair / Ambattur',
-  'Velachery / Madipakkam / Medavakkam',
-  'Adyar / Besant Nagar / Thiruvanmiyur',
-  'T. Nagar / Alwarpet / Mylapore',
-  'OMR / ECR',
-  'Other area in Tamil Nadu',
-];
-
 /** Completed homes figure used across the site */
 export const HOMES_DONE = 556;
 

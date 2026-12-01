@@ -1,14 +1,18 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import {
-  ChatCircleText,
+  ArrowRight,
+  Armchair,
   CheckCircle,
-  MapPin,
-  PhoneCall,
+  CookingPot,
+  HouseLine,
+  Storefront,
+  TelevisionSimple,
   WhatsappLogo,
   X,
+  type Icon,
 } from '@phosphor-icons/react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { CHENNAI_LOCALITIES, CONTACT_INFO } from '../data/content';
+import { CONTACT_INFO } from '../data/content';
 
 interface BookingModalProps {
   isOpen: boolean;
@@ -21,38 +25,69 @@ interface EnquiryConfirmation {
   refCode: string;
   name: string;
   phone: string;
-  locality: string;
+  area: string;
   scope: string;
   homeType: string;
   notes: string;
 }
 
+/* Step 1 tiles. `value` matches the enquiryScope strings used across the site. */
+const NEEDS: { value: string; label: string; hint: string; icon: Icon }[] = [
+  { value: 'Full Home Interiors', label: 'Full home interiors', hint: 'Every room, one team', icon: HouseLine },
+  { value: 'Modular Kitchen', label: 'Modular kitchen', hint: 'Cabinets, lofts, counters', icon: CookingPot },
+  { value: 'Wardrobes and Bedrooms', label: 'Wardrobes and bedrooms', hint: 'Sliding, hinged, lofts', icon: Armchair },
+  { value: 'Pooja Room / TV Unit', label: 'Pooja room / TV unit', hint: 'Mandapams, feature walls', icon: TelevisionSimple },
+  { value: 'Shop / Commercial Interiors', label: 'Shop / commercial interiors', hint: 'Counters, displays, lighting', icon: Storefront },
+];
+
+const HOME_TYPES = [
+  '2BHK apartment',
+  '3BHK apartment',
+  'Independent house / villa',
+  'Shop / commercial space',
+  'Home renovation',
+];
+
+const STEP_TITLES = [
+  'What would you like done?',
+  'Tell us about the property',
+  'Where can we reach you?',
+];
+
+const easeOut = [0.23, 1, 0.32, 1] as const;
+
 export function BookingModal({
   isOpen,
-  initialScope = 'Full Home Interiors',
+  initialScope = '',
   initialNote = '',
   onClose,
 }: BookingModalProps) {
+  const [step, setStep] = useState(0);
+  const [scope, setScope] = useState('');
+  const [homeType, setHomeType] = useState('');
+  const [area, setArea] = useState('');
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
-  const [locality, setLocality] = useState(CHENNAI_LOCALITIES[0]);
-  const [homeType, setHomeType] = useState('3BHK Apartment');
-  const [scope, setScope] = useState(initialScope);
-  const [notes, setNotes] = useState(initialNote);
   const [error, setError] = useState<string | null>(null);
   const [confirmation, setConfirmation] = useState<EnquiryConfirmation | null>(null);
+  const advanceTimer = useRef<number | undefined>(undefined);
   const reduceMotion = useReducedMotion();
+
+  const scopeLabel = NEEDS.find((n) => n.value === scope)?.label ?? scope;
 
   useEffect(() => {
     if (isOpen) {
+      setStep(0);
+      setScope(NEEDS.some((n) => n.value === initialScope) ? initialScope : '');
+      setHomeType('');
+      setArea('');
       setName('');
       setPhone('');
-      setScope(initialScope || 'Full Home Interiors');
-      setNotes(initialNote || '');
       setError(null);
       setConfirmation(null);
     }
-  }, [isOpen, initialScope, initialNote]);
+    return () => window.clearTimeout(advanceTimer.current);
+  }, [isOpen, initialScope]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -63,8 +98,26 @@ export function BookingModal({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose]);
 
+  const stepReady =
+    step === 0 ? scope !== '' : step === 1 ? homeType !== '' && area.trim().length >= 2 : true;
+
+  const pickScope = (value: string) => {
+    setScope(value);
+    // Picking a tile is the whole of step 1, so move on after a beat to show the selection.
+    window.clearTimeout(advanceTimer.current);
+    advanceTimer.current = window.setTimeout(() => setStep((s) => (s === 0 ? 1 : s)), 180);
+  };
+
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
+    if (step < 2) {
+      if (stepReady) {
+        setError(null);
+        setStep(step + 1);
+      }
+      return;
+    }
+
     const trimmedName = name.trim();
     const digitsOnly = phone.replace(/\D/g, '');
 
@@ -81,13 +134,13 @@ export function BookingModal({
     setError(null);
     const randomNum = Math.floor(100 + Math.random() * 900);
     setConfirmation({
-      refCode: `MN-CHN-${randomNum}`,
+      refCode: `MN-TN-${randomNum}`,
       name: trimmedName,
       phone: digitsOnly.slice(-10),
-      locality,
+      area: area.trim(),
       homeType,
-      scope,
-      notes: notes.trim(),
+      scope: scopeLabel,
+      notes: initialNote.trim(),
     });
   };
 
@@ -96,7 +149,7 @@ export function BookingModal({
       `Hi MN Interiors, I just submitted an enquiry (${c.refCode}).`,
       `Name: ${c.name}`,
       `Phone: +91 ${c.phone}`,
-      `Area: ${c.locality}`,
+      `Area: ${c.area}`,
       `Property: ${c.homeType}`,
       `Requirement: ${c.scope}`,
       c.notes ? `Notes: ${c.notes}` : '',
@@ -104,11 +157,13 @@ export function BookingModal({
     return `https://wa.me/${CONTACT_INFO.whatsappNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
   };
 
-  const resetAndClose = () => {
-    onClose();
+  const stepMotion = {
+    initial: reduceMotion
+      ? { opacity: 0 }
+      : { opacity: 0, transform: 'translateY(8px)' },
+    animate: { opacity: 1, transform: 'translateY(0px)' },
+    transition: { duration: 0.22, ease: easeOut },
   };
-
-  const easeOut = [0.23, 1, 0.32, 1] as const;
 
   return (
     <AnimatePresence>
@@ -119,13 +174,13 @@ export function BookingModal({
           role="dialog"
           aria-modal="true"
           aria-labelledby="enquiry-modal-title"
-          onClick={resetAndClose}
+          onClick={onClose}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1, transition: { duration: 0.2, ease: easeOut } }}
           exit={{ opacity: 0, transition: { duration: 0.15, ease: easeOut } }}
         >
           <motion.div
-            className="max-h-[92vh] w-full max-w-[540px] overflow-y-auto rounded-[20px] border border-[var(--line-dark)] bg-[var(--ink)] p-[32px] text-[var(--white)] max-[680px]:p-[22px]"
+            className="enq-modal max-h-[92vh] w-full max-w-[560px] overflow-y-auto rounded-[20px] bg-[var(--white)] p-[32px] text-[var(--ink)] max-[680px]:px-[20px] max-[680px]:py-[24px]"
             onClick={(e) => e.stopPropagation()}
             initial={
               reduceMotion
@@ -147,113 +202,81 @@ export function BookingModal({
                   }
             }
           >
-            <div className="flex items-start justify-between gap-4 border-b border-[var(--line-dark)] pb-5">
+            <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="eyebrow-label text-[var(--tint)]">
-                  MN Interiors · Tamil Nadu
+                <p className="eyebrow-label text-[var(--pink-aa)]">
+                  {confirmation ? 'Enquiry ready to send' : 'Free quote · 3 quick questions'}
                 </p>
                 <h2
                   id="enquiry-modal-title"
-                  className="font-display mt-1.5 text-[30px] leading-[1.1] font-medium tracking-[-0.01em] text-[var(--white)]"
+                  className="font-display mt-1.5 text-[30px] leading-[1.1] font-medium tracking-[-0.01em]"
                 >
-                  {confirmation ? 'Enquiry ready to send' : 'Request a free quote'}
+                  {confirmation
+                    ? `Thank you, ${confirmation.name.split(' ')[0]}`
+                    : "Let's plan your interiors"}
                 </h2>
               </div>
 
               <button
                 type="button"
-                onClick={resetAndClose}
+                onClick={onClose}
                 aria-label="Close enquiry dialog"
-                className="flex h-[40px] w-[40px] shrink-0 cursor-pointer items-center justify-center rounded-full border border-[var(--line-dark)] bg-[var(--ink-2)] text-[var(--white)]/80 transition-colors hover:bg-[var(--ink-3)] hover:text-[var(--white)]"
+                className="enq-close flex h-[40px] w-[40px] shrink-0 cursor-pointer items-center justify-center rounded-full bg-[var(--mist)] text-[var(--graphite)]"
               >
                 <X size={18} weight="bold" aria-hidden="true" />
               </button>
             </div>
 
             {confirmation ? (
-              <motion.div
-                className="mt-6"
-                initial={
-                  reduceMotion
-                    ? { opacity: 0, transform: 'translateY(0px)' }
-                    : { opacity: 0, transform: 'translateY(8px)' }
-                }
-                animate={{ opacity: 1, transform: 'translateY(0px)' }}
-                transition={{ duration: 0.25, ease: easeOut }}
-              >
-                <div className="rounded-[14px] border border-[var(--accent-border)] bg-[var(--accent-wash)] p-5">
-                  <div className="flex items-center gap-3">
-                    <motion.span
-                      className="inline-flex shrink-0"
-                      initial={
-                        reduceMotion
-                          ? { opacity: 0, transform: 'scale(1)' }
-                          : { opacity: 0, transform: 'scale(0.9)' }
-                      }
-                      animate={{ opacity: 1, transform: 'scale(1)' }}
-                      transition={
-                        reduceMotion
-                          ? { duration: 0.2 }
-                          : { type: 'spring', duration: 0.5, bounce: 0.2, delay: 0.1 }
-                      }
-                    >
-                      <CheckCircle
-                        size={28}
-                        weight="fill"
-                        className="shrink-0 text-[var(--pink)]"
-                      />
-                    </motion.span>
-                    <div>
-                      <p className="eyebrow-label text-[var(--tint)]">Enquiry reference</p>
-                      <p className="mt-0.5 text-[20px] font-semibold tracking-[-0.01em] text-[var(--white)] tabular-nums">
-                        {confirmation.refCode}
-                      </p>
+              <motion.div className="mt-6" {...stepMotion}>
+                <div className="flex items-center gap-3 rounded-[14px] border border-[#EFD3C6] bg-[#FBF1EC] p-5">
+                  <motion.span
+                    className="inline-flex shrink-0"
+                    initial={
+                      reduceMotion
+                        ? { opacity: 0, transform: 'scale(1)' }
+                        : { opacity: 0, transform: 'scale(0.9)' }
+                    }
+                    animate={{ opacity: 1, transform: 'scale(1)' }}
+                    transition={
+                      reduceMotion
+                        ? { duration: 0.2 }
+                        : { type: 'spring', duration: 0.5, bounce: 0.2, delay: 0.1 }
+                    }
+                  >
+                    <CheckCircle size={30} weight="fill" className="text-[var(--pink)]" />
+                  </motion.span>
+                  <div>
+                    <p className="text-[13px] text-[var(--muted)]">Enquiry reference</p>
+                    <p className="text-[20px] font-bold tracking-[-0.01em] tabular-nums">
+                      {confirmation.refCode}
+                    </p>
+                  </div>
+                </div>
+
+                <p className="mt-4 text-[15px] leading-[1.6] text-[var(--graphite)]">
+                  For the fastest reply, send these details to us on WhatsApp, or call{' '}
+                  <a
+                    href={CONTACT_INFO.phoneHref}
+                    className="font-semibold text-[var(--ink)] underline decoration-[var(--pink)] underline-offset-4 tabular-nums"
+                  >
+                    {CONTACT_INFO.phoneLocal}
+                  </a>
+                  .
+                </p>
+
+                <dl className="mt-4 divide-y divide-[var(--line)] rounded-[14px] border border-[var(--line)] bg-white px-5">
+                  {[
+                    ['Area', confirmation.area],
+                    ['Property', confirmation.homeType],
+                    ['Requirement', confirmation.scope],
+                  ].map(([label, value]) => (
+                    <div key={label} className="flex items-center justify-between gap-3 py-3 text-[15px]">
+                      <dt className="text-[var(--muted)]">{label}</dt>
+                      <dd className="text-right font-semibold">{value}</dd>
                     </div>
-                  </div>
-                  <p className="mt-3 text-[15px] leading-[1.65] text-[var(--white)]/85">
-                    Thank you, <strong className="text-[var(--white)]">{confirmation.name}</strong>!
-                    For the fastest response, tap below to send your enquiry directly to MN
-                    Interiors on WhatsApp or call{' '}
-                    <a
-                      href={CONTACT_INFO.phoneHref}
-                      className="font-semibold text-[var(--white)] underline decoration-[var(--pink)] underline-offset-4 tabular-nums"
-                    >
-                      {CONTACT_INFO.phoneDisplay}
-                    </a>
-                    .
-                  </p>
-                </div>
-
-                <div className="mt-5 divide-y divide-[var(--line-dark)] rounded-[14px] border border-[var(--line-dark)] bg-[var(--ink-2)] px-5">
-                  <div className="flex items-center justify-between gap-3 py-3.5 text-[15px]">
-                    <span className="text-[var(--white)]/65">Location</span>
-                    <span className="font-semibold text-[var(--white)]">
-                      {confirmation.locality}
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between gap-3 py-3.5 text-[15px]">
-                    <span className="text-[var(--white)]/65">Property</span>
-                    <span className="font-semibold text-[var(--white)]">
-                      {confirmation.homeType}
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between gap-3 py-3.5 text-[15px]">
-                    <span className="text-[var(--white)]/65">Requirement</span>
-                    <span className="font-semibold text-[var(--white)]">{confirmation.scope}</span>
-                  </div>
-                </div>
-
-                <div className="mt-5 flex items-start gap-2.5 rounded-[12px] border border-[var(--line-dark)] bg-[var(--ink-2)] p-4 text-[15px] leading-[1.55] text-[var(--white)]/80">
-                  <MapPin
-                    size={18}
-                    weight="fill"
-                    className="mt-1 shrink-0 text-[var(--pink)]"
-                  />
-                  <span>
-                    <strong className="text-[var(--white)]">MN Interiors:</strong>{' '}
-                    {CONTACT_INFO.addressLine1}, {CONTACT_INFO.addressLine2} · {CONTACT_INFO.hours}
-                  </span>
-                </div>
+                  ))}
+                </dl>
 
                 <div className="mt-5 flex flex-col gap-2.5">
                   <a
@@ -265,195 +288,172 @@ export function BookingModal({
                     <WhatsappLogo size={19} weight="fill" aria-hidden="true" />
                     <span>Send details on WhatsApp</span>
                   </a>
-
-                  <button
-                    type="button"
-                    onClick={resetAndClose}
-                    className="btn-ghost btn-md w-full"
-                  >
+                  <button type="button" onClick={onClose} className="enq-back btn-md w-full">
                     Done
                   </button>
                 </div>
               </motion.div>
             ) : (
-              <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate>
-                {/* Direct Call / WhatsApp strip */}
-                <div className="grid grid-cols-2 gap-2.5 max-[680px]:grid-cols-1">
-                  <a
-                    href={CONTACT_INFO.phoneHref}
-                    className="flex items-center justify-center gap-2 rounded-[10px] border border-[var(--line-dark)] bg-[var(--ink-2)] px-3.5 py-2.5 text-[15px] font-semibold text-[var(--white)] transition-colors hover:bg-[var(--ink-3)] tabular-nums"
-                  >
-                    <PhoneCall
-                      size={16}
-                      weight="fill"
-                      className="text-[var(--pink)]"
-                      aria-hidden="true"
-                    />
-                    <span>Call {CONTACT_INFO.phoneLocal}</span>
-                  </a>
-                  <a
-                    href={CONTACT_INFO.whatsappHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2 rounded-[10px] border border-[var(--line-dark)] bg-[var(--ink-2)] px-3.5 py-2.5 text-[15px] font-semibold text-[var(--white)] transition-colors hover:bg-[var(--ink-3)]"
-                  >
-                    <WhatsappLogo
-                      size={17}
-                      weight="fill"
-                      className="text-[var(--live)]"
-                      aria-hidden="true"
-                    />
-                    <span>WhatsApp directly</span>
-                  </a>
+              <form onSubmit={handleSubmit} noValidate>
+                <div className="enq-progress" aria-hidden="true">
+                  {STEP_TITLES.map((t, i) => (
+                    <i key={t} className={i <= step ? 'is-on' : undefined}>
+                      <b />
+                    </i>
+                  ))}
                 </div>
 
-                <p className="text-[15px] leading-[1.6] text-[var(--white)]/75">
-                  Or leave your details below for a free site visit anywhere in Tamil Nadu:
+                <p className="text-[13px] font-semibold text-[var(--muted)]">
+                  Step {step + 1} of 3
                 </p>
 
-                <div className="grid grid-cols-2 gap-3.5 max-[680px]:grid-cols-1">
-                  <div>
-                    <label
-                      htmlFor="enquiry-name"
-                      className="mb-1.5 block text-[14px] font-medium text-[var(--white)]/85"
-                    >
-                      Your name
-                    </label>
-                    <input
-                      id="enquiry-name"
-                      type="text"
-                      required
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      placeholder="e.g. Karthik Sundar"
-                      className="w-full rounded-[10px] border border-[var(--line-dark)] bg-[var(--ink-2)] px-3.5 py-3 text-[15px] text-[var(--white)] placeholder:text-[var(--white)]/45"
-                    />
-                  </div>
+                <motion.div key={step} className="mt-2" {...stepMotion}>
+                  {step === 0 && (
+                    <fieldset>
+                      <legend className="mb-3 text-[17px] font-bold">{STEP_TITLES[0]}</legend>
+                      <div className="enq-tiles">
+                        {NEEDS.map(({ value, label, hint, icon: TileIcon }) => (
+                          <label key={value} className="enq-tile">
+                            <input
+                              type="radio"
+                              name="enquiry-scope"
+                              value={value}
+                              checked={scope === value}
+                              onChange={() => pickScope(value)}
+                            />
+                            <span>
+                              <TileIcon size={22} weight="duotone" aria-hidden="true" />
+                              <b>{label}</b>
+                              <small>{hint}</small>
+                            </span>
+                          </label>
+                        ))}
+                      </div>
+                    </fieldset>
+                  )}
 
-                  <div>
-                    <label
-                      htmlFor="enquiry-phone"
-                      className="mb-1.5 block text-[14px] font-medium text-[var(--white)]/85"
-                    >
-                      Phone number (+91)
-                    </label>
-                    <input
-                      id="enquiry-phone"
-                      type="tel"
-                      required
-                      value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
-                      placeholder="98403 84824"
-                      className="w-full rounded-[10px] border border-[var(--line-dark)] bg-[var(--ink-2)] px-3.5 py-3 text-[15px] text-[var(--white)] placeholder:text-[var(--white)]/45 tabular-nums"
-                    />
-                  </div>
-                </div>
+                  {step === 1 && (
+                    <div className="space-y-5">
+                      <fieldset>
+                        <legend className="mb-3 text-[17px] font-bold">{STEP_TITLES[1]}</legend>
+                        <div className="enq-chips">
+                          {HOME_TYPES.map((t) => (
+                            <label key={t} className="enq-chip">
+                              <input
+                                type="radio"
+                                name="enquiry-hometype"
+                                value={t}
+                                checked={homeType === t}
+                                onChange={() => setHomeType(t)}
+                              />
+                              <span>{t}</span>
+                            </label>
+                          ))}
+                        </div>
+                      </fieldset>
 
-                <div>
-                  <label
-                    htmlFor="enquiry-locality"
-                    className="mb-1.5 block text-[14px] font-medium text-[var(--white)]/85"
-                  >
-                    Area in Tamil Nadu
-                  </label>
-                  <select
-                    id="enquiry-locality"
-                    value={locality}
-                    onChange={(e) => setLocality(e.target.value)}
-                    className="w-full rounded-[10px] border border-[var(--line-dark)] bg-[var(--ink-2)] px-3.5 py-3 text-[15px] text-[var(--white)]"
-                  >
-                    {CHENNAI_LOCALITIES.map((loc) => (
-                      <option
-                        key={loc}
-                        value={loc}
-                        className="bg-[var(--ink-2)] text-[var(--white)]"
-                      >
-                        {loc}
-                      </option>
-                    ))}
-                  </select>
-                </div>
+                      <div>
+                        <label htmlFor="enquiry-area" className="enq-label">
+                          Your area
+                        </label>
+                        <input
+                          id="enquiry-area"
+                          type="text"
+                          value={area}
+                          onChange={(e) => setArea(e.target.value)}
+                          placeholder="e.g. Porur, Tambaram, Coimbatore"
+                          autoComplete="address-level2"
+                          className="enq-input"
+                        />
+                      </div>
+                    </div>
+                  )}
 
-                <div className="grid grid-cols-2 gap-3.5 max-[680px]:grid-cols-1">
-                  <div>
-                    <label
-                      htmlFor="enquiry-hometype"
-                      className="mb-1.5 block text-[14px] font-medium text-[var(--white)]/85"
-                    >
-                      Property type
-                    </label>
-                    <select
-                      id="enquiry-hometype"
-                      value={homeType}
-                      onChange={(e) => setHomeType(e.target.value)}
-                      className="w-full rounded-[10px] border border-[var(--line-dark)] bg-[var(--ink-2)] px-3.5 py-3 text-[15px] text-[var(--white)]"
-                    >
-                      <option value="2BHK Apartment">2BHK apartment</option>
-                      <option value="3BHK Apartment">3BHK apartment</option>
-                      <option value="Independent House / Villa">Independent house / villa</option>
-                      <option value="Shop / Commercial Space">Shop / commercial space</option>
-                      <option value="Home Renovation">Home renovation</option>
-                    </select>
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="enquiry-scope"
-                      className="mb-1.5 block text-[14px] font-medium text-[var(--white)]/85"
-                    >
-                      What you need
-                    </label>
-                    <select
-                      id="enquiry-scope"
-                      value={scope}
-                      onChange={(e) => setScope(e.target.value)}
-                      className="w-full rounded-[10px] border border-[var(--line-dark)] bg-[var(--ink-2)] px-3.5 py-3 text-[15px] text-[var(--white)]"
-                    >
-                      <option value="Full Home Interiors">Full home interiors</option>
-                      <option value="Modular Kitchen">Modular kitchen</option>
-                      <option value="Wardrobes and Bedrooms">Wardrobes and bedrooms</option>
-                      <option value="Pooja Room / TV Unit">Pooja room / TV unit</option>
-                      <option value="Shop / Commercial Interiors">
-                        Shop / commercial interiors
-                      </option>
-                      <option value="Visit Our Workshop">Visit our workshop</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="enquiry-notes"
-                    className="mb-1.5 block text-[14px] font-medium text-[var(--white)]/85"
-                  >
-                    Anything else? (Optional)
-                  </label>
-                  <textarea
-                    id="enquiry-notes"
-                    rows={2}
-                    value={notes}
-                    onChange={(e) => setNotes(e.target.value)}
-                    placeholder="e.g. Getting keys next month, looking for kitchen and 3 wardrobes"
-                    className="w-full resize-none rounded-[10px] border border-[var(--line-dark)] bg-[var(--ink-2)] px-3.5 py-2.5 text-[15px] text-[var(--white)] placeholder:text-[var(--white)]/45"
-                  />
-                </div>
+                  {step === 2 && (
+                    <div className="space-y-4">
+                      <p className="text-[17px] font-bold">{STEP_TITLES[2]}</p>
+                      <div>
+                        <label htmlFor="enquiry-name" className="enq-label">
+                          Your name
+                        </label>
+                        <input
+                          id="enquiry-name"
+                          type="text"
+                          value={name}
+                          onChange={(e) => setName(e.target.value)}
+                          placeholder="Karthik Sundar"
+                          autoComplete="name"
+                          className="enq-input"
+                        />
+                      </div>
+                      <div>
+                        <label htmlFor="enquiry-phone" className="enq-label">
+                          Mobile number
+                        </label>
+                        <input
+                          id="enquiry-phone"
+                          type="tel"
+                          inputMode="numeric"
+                          value={phone}
+                          onChange={(e) => setPhone(e.target.value)}
+                          placeholder="98403 84824"
+                          autoComplete="tel"
+                          className="enq-input tabular-nums"
+                        />
+                      </div>
+                      <p className="text-[13.5px] text-[var(--muted)]">
+                        {scopeLabel} · {homeType} · {area.trim()}
+                      </p>
+                    </div>
+                  )}
+                </motion.div>
 
                 {error && (
                   <p
                     role="alert"
-                    className="rounded-[10px] border border-[var(--accent-border)] bg-[var(--accent-wash)] px-3.5 py-2.5 text-[15px] font-medium text-[var(--white)]"
+                    className="mt-4 rounded-[10px] border border-[var(--accent-border)] bg-[var(--accent-wash)] px-3.5 py-2.5 text-[15px] font-medium text-[var(--pink-aa)]"
                   >
                     {error}
                   </p>
                 )}
 
-                <button type="submit" className="btn-pink btn-lg mt-2 w-full">
-                  <ChatCircleText size={18} weight="fill" aria-hidden="true" />
-                  <span>Send free enquiry</span>
-                </button>
+                <div className="mt-6 flex gap-2.5">
+                  {step > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setError(null);
+                        setStep(step - 1);
+                      }}
+                      className="enq-back px-5"
+                    >
+                      Back
+                    </button>
+                  )}
+                  <button
+                    type="submit"
+                    disabled={!stepReady}
+                    className="btn-pink btn-lg flex-1 disabled:cursor-not-allowed disabled:opacity-45"
+                  >
+                    <span>{step === 2 ? 'Get my free quote' : 'Next'}</span>
+                    <ArrowRight size={16} weight="bold" className="btn-arrow" aria-hidden="true" />
+                  </button>
+                </div>
 
-                <p className="text-center text-[13.5px] text-[var(--white)]/65">
-                  {CONTACT_INFO.addressLine1}, {CONTACT_INFO.addressLine2} · {CONTACT_INFO.hours}
+                <p className="mt-4 text-center text-[13.5px] text-[var(--muted)]">
+                  Prefer to talk? Call{' '}
+                  <a href={CONTACT_INFO.phoneHref} className="font-semibold text-[var(--ink)] underline underline-offset-4 tabular-nums">
+                    {CONTACT_INFO.phoneLocal}
+                  </a>{' '}
+                  or{' '}
+                  <a
+                    href={CONTACT_INFO.whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-[var(--ink)] underline underline-offset-4"
+                  >
+                    WhatsApp us
+                  </a>
                 </p>
               </form>
             )}
