@@ -44,28 +44,28 @@ export function Hero({ onOpenEnquiry }: HeroProps) {
         {/* Foreground Content */}
         <div className="container-main relative z-10 py-[96px] max-[1000px]:py-[76px] max-[680px]:py-[56px]">
           <div className="max-w-[680px]">
-            {/* Quiet editorial eyebrow with 20 years and Google rating */}
+            {/* Quiet editorial eyebrow with Google rating and homes completed */}
             <p className="eyebrow-label hero-enter-fade mb-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[var(--tint)]">
-              <span>20 years in Chennai</span>
-              <span aria-hidden="true" className="h-3 w-px bg-[var(--white)]/30" />
               <span>4.9 ★ on Google across 71 reviews</span>
+              <span aria-hidden="true" className="h-3 w-px bg-[var(--white)]/30" />
+              <span>556+ homes done</span>
             </p>
 
             {/* Statement entrance: calm Cormorant Garamond serif + italic terracotta line */}
             <h1 className="hero-h1 text-[var(--white)]">
               <span className="hero-line">
                 <span className="hero-line-inner" style={{ animationDelay: '0ms' }}>
-                  20 years of
+                  Interior Designers
                 </span>
               </span>{' '}
               <span className="hero-line">
                 <span className="hero-line-inner" style={{ animationDelay: '85ms' }}>
-                  Chennai interiors
+                  Trusted For 20 Years
                 </span>
               </span>{' '}
               <span className="hero-line">
                 <em className="hero-line-inner" style={{ animationDelay: '175ms' }}>
-                  Crafted to last
+                  Across Chennai
                 </em>
               </span>
             </h1>
