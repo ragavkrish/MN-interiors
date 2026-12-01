@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import {
+  ArrowRight,
   ChatCircleText,
   Clock,
   MapPin,
@@ -297,6 +298,7 @@ export default function App() {
               >
                 <ChatCircleText size={18} weight="fill" aria-hidden="true" />
                 <span>Get a free quote</span>
+                <ArrowRight size={16} weight="bold" className="btn-arrow" aria-hidden="true" />
               </button>
               <a
                 href={CONTACT_INFO.whatsappHref}

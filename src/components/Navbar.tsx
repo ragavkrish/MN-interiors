@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ChatCircleText, List, PhoneCall, WhatsappLogo, X } from '@phosphor-icons/react';
+import { ArrowRight, ChatCircleText, List, PhoneCall, WhatsappLogo, X } from '@phosphor-icons/react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { CONTACT_INFO } from '../data/content';
 
@@ -84,6 +84,7 @@ export function Navbar({ onOpenEnquiry }: NavbarProps) {
             >
               <ChatCircleText size={17} weight="fill" aria-hidden="true" />
               <span>Get a free quote</span>
+              <ArrowRight size={16} weight="bold" className="btn-arrow" aria-hidden="true" />
             </button>
 
             <button

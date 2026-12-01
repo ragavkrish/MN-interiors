@@ -15,6 +15,7 @@
   --graphite: #3B3E45;
   --muted: #5F6268;
   --live: #2FD47A;
+  --brass: #D6AE78;
 
   /* Translucent helpers derived from tokens */
   --nav-bg: rgba(250, 250, 248, 0.94);
@@ -108,6 +109,11 @@
   color: var(--pink);
 }
 
+/* Hero accent line in brass, matching the photo's light fittings */
+.hero-h1 em {
+  color: var(--brass);
+}
+
 .on-accent em {
   color: var(--white);
 }
@@ -181,23 +187,23 @@
   }
 }
 
-/* Hero directional architectural scrim */
+/* Hero directional architectural scrim: warm espresso so the walnut and lamp light stay warm */
 .hero-scrim-side {
   background: linear-gradient(
     90deg,
-    rgba(22, 24, 29, 0.94) 0%,
-    rgba(22, 24, 29, 0.82) 44%,
-    rgba(22, 24, 29, 0.44) 74%,
-    rgba(22, 24, 29, 0.22) 100%
+    rgba(30, 22, 17, 0.9) 0%,
+    rgba(30, 22, 17, 0.76) 44%,
+    rgba(30, 22, 17, 0.34) 74%,
+    rgba(30, 22, 17, 0.12) 100%
   );
 }
 
 .hero-scrim-edge {
   background: linear-gradient(
     180deg,
-    rgba(22, 24, 29, 0.5) 0%,
-    rgba(22, 24, 29, 0) 45%,
-    rgba(22, 24, 29, 0.82) 100%
+    rgba(30, 22, 17, 0.42) 0%,
+    rgba(30, 22, 17, 0) 45%,
+    rgba(30, 22, 17, 0.74) 100%
   );
 }
 
@@ -205,9 +211,9 @@
   .hero-scrim-side {
     background: linear-gradient(
       180deg,
-      rgba(22, 24, 29, 0.88) 0%,
-      rgba(22, 24, 29, 0.78) 55%,
-      rgba(22, 24, 29, 0.9) 100%
+      rgba(30, 22, 17, 0.88) 0%,
+      rgba(30, 22, 17, 0.78) 55%,
+      rgba(30, 22, 17, 0.9) 100%
     );
   }
 }
@@ -238,7 +244,7 @@
   justify-content: center;
   gap: 8px;
   background-color: var(--pink);
-  color: var(--white);
+  color: var(--tint);
   font-family: 'Manrope', system-ui, sans-serif;
   font-weight: 600;
   border-radius: 10px;
@@ -252,6 +258,17 @@
 
 .btn-pink:hover {
   background-color: var(--pink-hover);
+}
+
+/* Refined quote button: arrow nudges forward on hover */
+.btn-arrow {
+  transition: transform 200ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-pink:hover .btn-arrow {
+    transform: translateX(3px);
+  }
 }
 
 .btn-ink {

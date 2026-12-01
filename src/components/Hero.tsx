@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ChatCircleText, PhoneCall, WhatsappLogo } from '@phosphor-icons/react';
+import { ArrowRight, ChatCircleText, PhoneCall, WhatsappLogo } from '@phosphor-icons/react';
 import { CONTACT_INFO, MARQUEE_ITEMS } from '../data/content';
 
 interface HeroProps {
@@ -90,6 +90,7 @@ export function Hero({ onOpenEnquiry }: HeroProps) {
               >
                 <ChatCircleText size={18} weight="fill" aria-hidden="true" />
                 <span>Get a free quote</span>
+                <ArrowRight size={16} weight="bold" className="btn-arrow" aria-hidden="true" />
               </button>
 
               <a
