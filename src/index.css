@@ -357,6 +357,12 @@
   }
 }
 
+@media (max-width: 340px) {
+  .btn-nav-mobile {
+    padding: 9px 11px;
+  }
+}
+
 /* Marquee Ticker */
 @keyframes marquee-scroll {
   0% {

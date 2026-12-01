@@ -45,12 +45,12 @@ export function Navbar({ onOpenEnquiry }: NavbarProps) {
 
       {/* 68px sticky blurred warm-paper nav: 3-zone layout (wordmark | nav links | primary CTA) */}
       <header className="sticky top-0 z-40 w-full border-b border-[var(--line)] bg-[var(--nav-bg)] backdrop-blur-[10px]">
-        <div className="container-main flex h-[68px] items-center justify-between gap-8">
+        <div className="container-main flex h-[68px] items-center justify-between gap-8 max-[420px]:gap-3">
           {/* Zone 1: Brand wordmark in Cormorant Garamond (>= 20px, weight 600) */}
           <a
             href="#top"
             onClick={() => setMobileMenuOpen(false)}
-            className="font-display shrink-0 whitespace-nowrap text-[24px] leading-none font-semibold tracking-[-0.01em] text-[var(--ink)]"
+            className="font-display shrink-0 whitespace-nowrap text-[24px] leading-none font-semibold max-[340px]:text-[20px] tracking-[-0.01em] text-[var(--ink)]"
             aria-label="MN Interiors Tamil Nadu Home"
           >
             <span className="text-[var(--pink-aa)]">MN</span> Interiors
@@ -82,7 +82,12 @@ export function Navbar({ onOpenEnquiry }: NavbarProps) {
               }}
               className="btn-pink btn-sm btn-nav-mobile"
             >
-              <ChatCircleText size={17} weight="fill" aria-hidden="true" />
+              <ChatCircleText
+                size={17}
+                weight="fill"
+                className="max-[380px]:hidden"
+                aria-hidden="true"
+              />
               <span>Get a free quote</span>
               <ArrowRight
                 size={16}
