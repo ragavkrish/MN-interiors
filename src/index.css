@@ -1014,7 +1014,11 @@ html.mn-intro-playing .hero-enter-rise {
 /* ============================================================
    MEET OUR MD (editorial)
    ============================================================ */
-.mdx-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 7vw, 104px); align-items: center; }
+.mdx { position: relative; overflow: hidden; }
+.mdx-birds { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.mdx-bird { position: absolute; left: 0; top: 0; visibility: hidden; overflow: visible; }
+.mdx-bird path { fill: none; stroke: var(--pista-deep); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.mdx-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 7vw, 104px); align-items: center; }
 .mdx-fig { position: relative; margin: 0; padding: 0 22px 22px 0; }
 .mdx-frame { position: absolute; inset: 22px 0 0 22px; border: 1px solid var(--pink); border-radius: 6px; opacity: 0; transform: translate(-10px, -10px); transition: opacity 600ms ease-out 300ms, transform 900ms var(--ease-out) 300ms; }
 .mdx-in .mdx-frame { opacity: 1; transform: none; }

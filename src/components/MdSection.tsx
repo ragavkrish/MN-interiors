@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { CONTACT_INFO, HOMES_DONE, MD_PROFILE } from '../data/content';
+import { MdBirds } from './MdBirds';
 
 interface MdSectionProps {
   onOpenEnquiry: () => void;
@@ -13,6 +14,7 @@ interface MdSectionProps {
  */
 export function MdSection({ onOpenEnquiry }: MdSectionProps) {
   const ref = useRef<HTMLElement>(null);
+  const photoRef = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
 
   useEffect(() => {
@@ -44,10 +46,11 @@ export function MdSection({ onOpenEnquiry }: MdSectionProps) {
       className={`mdx band-section w-full bg-[var(--pista-wash)] text-[var(--ink)]${inView ? ' mdx-in' : ''}`}
       aria-labelledby="mdx-heading"
     >
+      <MdBirds play={inView} sectionRef={ref} perchRef={photoRef} />
       <div className="container-main mdx-grid">
         <figure className="mdx-fig mdx-rv">
           <span className="mdx-frame" aria-hidden="true" />
-          <div className="mdx-photo">
+          <div className="mdx-photo" ref={photoRef}>
             <div className="mdx-par" data-parallax>
               <img
                 src={MD_PROFILE.imageSrc}
