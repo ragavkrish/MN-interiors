@@ -499,6 +499,32 @@
   border-right: none;
 }
 
+.stats-num {
+  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  font-size: clamp(44px, 4.8vw, 62px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "lnum" 1, "tnum" 1;
+}
+
+.stats-num .stats-unit {
+  font-style: italic;
+  font-weight: 500;
+  font-size: 0.6em;
+  letter-spacing: 0;
+  margin-left: 0.06em;
+  vertical-align: baseline;
+}
+
+.stats-num .count-final-suffix {
+  font-size: 0.68em;
+  vertical-align: 0.12em;
+  margin-left: 0.04em;
+}
+
 @media (max-width: 680px) {
   .stats-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

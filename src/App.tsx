@@ -64,7 +64,7 @@ export default function App() {
                   className="stats-cell px-6 py-10 text-center max-[680px]:px-4 max-[680px]:py-7"
                 >
                   <p
-                    className={`font-display text-[52px] leading-[1.08] font-medium tracking-[-0.01em] tabular-nums max-[680px]:text-[40px] ${
+                    className={`stats-num ${
                       stat.accent ? 'text-[var(--pink-aa)]' : 'text-[var(--ink)]'
                     }`}
                   >

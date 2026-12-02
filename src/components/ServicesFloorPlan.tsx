@@ -7,8 +7,8 @@ interface ServicesFloorPlanProps {
 
 /*
  * Floor-plan geometry, viewBox "0 0 600 450".
- * `i` = index into SIGNATURE_ROOMS (0 kitchens, 1 wardrobes, 2 pooja, 3 living).
- * Array order = reveal order (Living, Kitchen, Pooja, Bedroom).
+ * `i` = index into SIGNATURE_ROOMS (0 kitchens, 1 wardrobes, 2 pooja, 3 living, 4 bath, 5 bedroom 2).
+ * Array order = reveal order (Living, Kitchen, Pooja, Bedroom, Bath, Bedroom 2).
  * (x, y, w, h) = room rect, (lx, ly) = label baseline, (px, py) = pin centre.
  */
 const ROOMS = [
@@ -16,10 +16,12 @@ const ROOMS = [
   { i: 0, x: 350, y: 20, w: 230, h: 180, lx: 390, ly: 160, px: 465, py: 110 },
   { i: 2, x: 350, y: 200, w: 110, h: 100, lx: 368, ly: 268, px: 405, py: 238 },
   { i: 1, x: 20, y: 260, w: 290, h: 170, lx: 64, ly: 412, px: 120, py: 335 },
+  { i: 4, x: 310, y: 300, w: 110, h: 130, lx: 326, ly: 412, px: 365, py: 345 },
+  { i: 5, x: 420, y: 300, w: 160, h: 130, lx: 438, ly: 412, px: 500, py: 345 },
 ] as const;
 
 // Non-uniform stagger for room labels + pins during the first reveal (ms).
-const REVEAL_DELAYS = [900, 960, 1040, 1100];
+const REVEAL_DELAYS = [900, 960, 1020, 1080, 1140, 1200];
 
 // Radius that lets the flood circle cover the whole room from its pin.
 const floodRadius = (r: (typeof ROOMS)[number]) =>
@@ -211,13 +213,22 @@ export function ServicesFloorPlan({ onEnquire }: ServicesFloorPlanProps) {
             <rect className="fp-furn" x="170" y="290" width="110" height="100" rx="4" />
             <rect className="fp-furn" x="180" y="296" width="40" height="18" rx="4" />
             <rect className="fp-furn" x="230" y="296" width="40" height="18" rx="4" />
+            {/* Bath: double vanity, basins, glass shower */}
+            <rect className="fp-furn-fill" x="396" y="310" width="16" height="62" />
+            <circle className="fp-furn" cx="404" cy="328" r="4" />
+            <circle className="fp-furn" cx="404" cy="354" r="4" />
+            <rect className="fp-furn" x="318" y="308" width="38" height="38" rx="2" strokeDasharray="3 2" />
+            {/* Bedroom 2: wardrobe + study strip, bed, pillows */}
+            <rect className="fp-furn-fill" x="554" y="308" width="18" height="114" />
+            <path className="fp-furn" d="M554 338 h18 M554 368 h18 M554 396 h18" />
+            <rect className="fp-furn" x="462" y="310" width="76" height="62" rx="4" />
+            <rect className="fp-furn" x="470" y="315" width="27" height="13" rx="3" />
+            <rect className="fp-furn" x="503" y="315" width="27" height="13" rx="3" />
             {/* Doors */}
             <path className="fp-door" d="M350 120 a40 40 0 0 1 -40 40" />
             <path className="fp-door" d="M190 260 a36 36 0 0 0 36 36" />
             {/* Non-interactive rooms */}
             <text className="fp-label fp-label-sm" x="485" y="262">Dining</text>
-            <text className="fp-label fp-label-sm" x="335" y="380">Bath</text>
-            <text className="fp-label fp-label-sm" x="470" y="380">Bedroom 2</text>
           </g>
 
           {/* Walls */}

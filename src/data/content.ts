@@ -13,7 +13,7 @@ export interface RoomScope {
   spec: string;
   hot?: boolean;
   /** Label drawn inside the floor plan */
-  roomLabel: 'Kitchen' | 'Bedroom' | 'Pooja' | 'Living';
+  roomLabel: 'Kitchen' | 'Bedroom' | 'Pooja' | 'Living' | 'Bath' | 'Bedroom 2';
   /** Short name for the mobile tabs */
   shortLabel: string;
   /** Ends the button text "Get a quote for …" */
@@ -94,34 +94,34 @@ export const WORK_SHOWCASE_ITEMS: ShowcaseItem[] = [
     category: 'Kitchens',
     area: 'Tamil Nadu',
     summary:
-      'Spacious U-shaped family kitchen built for daily South Indian cooking, pairing warm wood-grain base cabinets with clean matte overhead storage, full loft units, and bright under-cabinet lighting.',
+      'Grand modern L-shaped kitchen with a sculptural veined quartz island, warm fluted walnut base drawers, seamless floor-to-ceiling matte loft cabinetry, and crisp concealed under-cabinet lighting.',
     highlights: [
       'Waterproof plywood cabinets suited for Tamil Nadu humidity',
       'Full overhead loft storage with smooth soft-close drawers',
-      'Clean quartz counter with warm under-cabinet strip lighting',
+      'Veined quartz island and counter with warm under-cabinet strip lighting',
     ],
-    imageSrc: '/src/assets/images/real_chennai_kitchen_1795857019817.jpg',
+    imageSrc: '/src/assets/images/grand_modern_kitchen_1796188382857.jpg',
     imageAlt:
-      'Modern Tamil Nadu modular kitchen with warm wood lower cabinets, matte cream upper units, loft storage, and warm under-cabinet lighting',
+      'Grand modern Tamil Nadu modular kitchen with a white veined quartz waterfall island, fluted walnut base drawers, seamless matte taupe full-height loft cabinets, and warm under-cabinet LED lighting',
     enquiryScope: 'Modular Kitchen',
     featured: true,
     imageWidth: 1376,
     imageHeight: 768,
     details: [
       {
-        x: 46,
-        y: 11,
+        x: 47,
+        y: 22,
         title: 'Full-height loft storage',
         text: 'Overhead lofts run to the ceiling, so rarely used vessels stay out of the way.',
       },
       {
-        x: 31,
-        y: 40,
+        x: 34,
+        y: 45,
         title: 'Warm under-cabinet lighting',
         text: 'Concealed LED strips light the counter evenly with no visible fittings.',
       },
       {
-        x: 47,
+        x: 81,
         y: 72,
         title: 'Soft-close drawers',
         text: 'Deep drawers on branded channels that take heavy vessels and close gently.',
@@ -327,9 +327,9 @@ export const STATS_BAND: StatItem[] = [
     count: { to: 4.9, decimals: 1, finalSuffix: ' ★' },
   },
   {
-    value: '10 yr',
+    value: '10 years',
     caption: 'Warranty on our workmanship and woodwork',
-    count: { to: 10, suffix: ' yr' },
+    count: { to: 10, suffix: ' years' },
   },
   {
     value: '1556+',
@@ -342,55 +342,81 @@ export const SIGNATURE_ROOMS: RoomScope[] = [
   {
     tag: 'Most popular',
     title: 'Modular and custom kitchens',
-    body: 'Sturdy, easy-to-clean kitchens built for everyday South Indian cooking—with smart pull-out baskets, tall storage units, and smooth drawers that handle heavy vessels easily.',
+    body: 'Statement kitchens tailored for everyday South Indian cooking—pairing veined quartzite islands, seamless ceiling lofts, fluted-glass pantry units, and smooth soft-close drawers built for heavy vessels.',
     spec: 'Waterproof and easy to maintain',
     hot: true,
     roomLabel: 'Kitchen',
     shortLabel: 'Kitchens',
     ctaNoun: 'kitchens',
-    imageSrc: '/src/assets/images/service_chennai_kitchen_1795857642289.jpg',
+    imageSrc: '/src/assets/images/luxury_service_kitchen_1796193633594.jpg',
     imageAlt:
-      'Naturally lit Tamil Nadu family modular kitchen with matte off-white upper cabinets, full loft storage, honey-oak base cabinets, black granite counter, and open grilled window',
+      'Luxury contemporary modular kitchen with a veined quartzite waterfall island, fluted walnut base paneling, seamless smoked oak and matte champagne loft cabinets, and a backlit fluted-glass pantry unit',
     enquiryScope: 'Modular Kitchen',
   },
   {
     tag: 'Custom storage',
-    title: 'Wardrobes and bedroom units',
-    body: 'Sliding or hinged wardrobes, loft storage, dressing tables, and study desks custom-sized to fit your bedroom walls neatly without wasting an inch of space.',
+    title: 'Wardrobes and master bedrooms',
+    body: 'Floor-to-ceiling tinted glass and walnut wardrobes, integrated backlit marble dressers, fluted headboard walls, and full loft storage custom-fitted cleanly to your bedroom walls.',
     spec: 'Smooth doors and smart storage',
     roomLabel: 'Bedroom',
     shortLabel: 'Wardrobes',
     ctaNoun: 'wardrobes',
-    imageSrc: '/src/assets/images/service_chennai_wardrobe_1795857646070.jpg',
+    imageSrc: '/src/assets/images/luxury_service_wardrobe_1796193681800.jpg',
     imageAlt:
-      'Naturally lit Tamil Nadu bedroom with full-wall cream and walnut sliding wardrobe, overhead loft cabinets, and built-in dressing mirror unit with drawers',
+      'Luxury contemporary master bedroom with floor-to-ceiling smoked glass and walnut backlit wardrobes, an integrated marble dressing vanity with halo mirror, and a fluted walnut and stone headboard wall',
     enquiryScope: 'Wardrobes and Bedrooms',
   },
   {
     tag: 'Traditional and modern',
     title: 'Pooja rooms and mandapams',
-    body: 'Peaceful, thoughtfully crafted pooja units with decorative laser-cut or wooden doors, warm lighting, and neat display shelves for idols, lamps, and pooja essentials.',
+    body: 'Serene, bespoke pooja sanctuaries crafted in seasoned Burma teak with carved pillars, brass jaali panels, backlit onyx stone backdrops, and concealed storage drawers for lamps and pooja essentials.',
     spec: 'Crafted with care and detail',
     roomLabel: 'Pooja',
     shortLabel: 'Pooja rooms',
     ctaNoun: 'pooja rooms',
-    imageSrc: '/src/assets/images/service_chennai_pooja_1795857646649.jpg',
+    imageSrc: '/src/assets/images/luxury_service_pooja_1796193637181.jpg',
     imageAlt:
-      'Naturally lit South Indian home teak wood pooja mandapam with slatted sides, pull-out tray, brass lamps, framed deities, and lower storage doors',
+      'Luxury South Indian home carved Burma teak pooja mandapam with brass geometric jaali panels, backlit honey-onyx marble backdrop, floating carved drawer console, and traditional brass lamps',
     enquiryScope: 'Pooja Room / TV Unit',
   },
   {
     tag: 'Homes and shops',
     title: 'TV units, living and shop interiors',
-    body: 'TV feature walls with warm lighting, crockery cabinets, foyer shoe racks, false ceilings, complete home interiors, and neat, well-organized commercial shop interiors.',
+    body: 'Architectural TV feature walls combining bookmatched marble and warm timber louvers, backlit crockery display units, false ceilings, complete home interiors, and refined commercial shop interiors.',
     spec: 'Residential and commercial',
     roomLabel: 'Living',
     shortLabel: 'Living & shops',
     ctaNoun: 'living rooms',
-    imageSrc: '/src/assets/images/service_chennai_living_1795857646326.jpg',
+    imageSrc: '/src/assets/images/luxury_service_living_1796193641559.jpg',
     imageAlt:
-      'Naturally lit Tamil Nadu apartment living and dining hall with oak and cream modular TV unit, wooden slat room divider, dining table, and built-in crockery cabinet',
+      'Luxury contemporary living hall with a floor-to-ceiling bookmatched marble and vertical walnut louver TV feature wall, floating stone console, and backlit glass crockery display unit',
     enquiryScope: 'Pooja Room / TV Unit',
+  },
+  {
+    tag: 'Spa-grade finishes',
+    title: 'Luxury bathrooms and vanities',
+    body: 'Moisture-resistant fluted teak floating vanities, bookmatched marble countertops, halo-lit mirrors, and clean frameless glass shower partitions crafted for lasting daily comfort.',
+    spec: 'Marine-grade waterproof build',
+    roomLabel: 'Bath',
+    shortLabel: 'Bath',
+    ctaNoun: 'bathrooms',
+    imageSrc: '/src/assets/images/luxury_service_bath_1796193711963.jpg',
+    imageAlt:
+      'Luxury spa-style contemporary bathroom with a floating fluted teak double vanity, veined marble countertop, twin backlit mirrors, brushed brass taps, and a frameless glass rain shower enclosure',
+    enquiryScope: 'Full Home Interiors',
+  },
+  {
+    tag: 'Guest & study suites',
+    title: 'Second bedrooms and study units',
+    body: 'Full-height matte and oak wardrobes that flow seamlessly into floating study desks, warm backlit bookshelves, and slatted headboard walls—maximizing space for family or guests.',
+    spec: 'Wardrobe and study in one',
+    roomLabel: 'Bedroom 2',
+    shortLabel: 'Bedroom 2',
+    ctaNoun: 'second bedrooms',
+    imageSrc: '/src/assets/images/luxury_service_bedroom2_1796193643304.jpg',
+    imageAlt:
+      'Luxury contemporary second bedroom with a floor-to-ceiling matte taupe and warm oak wardrobe integrated into a floating study desk, backlit shelving, and a vertical oak slatted headboard wall',
+    enquiryScope: 'Wardrobes and Bedrooms',
   },
 ];
 

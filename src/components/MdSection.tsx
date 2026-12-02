@@ -35,7 +35,7 @@ export function MdSection({ onOpenEnquiry }: MdSectionProps) {
     return () => io.disconnect();
   }, []);
 
-  const signature = MD_PROFILE.name || 'Our Managing Director';
+  const signature = MD_PROFILE.name || 'Managing Director';
 
   return (
     <section
