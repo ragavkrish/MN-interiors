@@ -1,0 +1,914 @@
+{
+  "meta": {
+    "domain": "mninteriors.org",
+    "url": "https://www.mninteriors.org/",
+    "audit_date": "2026-12-02",
+    "pages_crawled": 1,
+    "html_pages": 1,
+    "sitemap_urls": 0,
+    "data_sources": [
+      "curl",
+      "Playwright Chromium (desktop + Pixel 7)",
+      "WebSearch"
+    ],
+    "unavailable": [
+      "GSC",
+      "GA4",
+      "CrUX",
+      "DataForSEO",
+      "Moz",
+      "claude-seo crawler (refuses sandbox proxy)"
+    ]
+  },
+  "summary": {
+    "health_score": 42.5,
+    "business_type": "Local service business (hybrid): residential and commercial interiors, Kundrathur, Chennai",
+    "top_findings": [
+      "Raw HTML is an empty JS shell",
+      "Every path returns the homepage with 200 (no robots, sitemap or 404)",
+      "One URL targets six services; no service pages",
+      "No structured data",
+      "Wrong domain in footer; possible generated project photos"
+    ],
+    "quick_wins": [
+      "Fix footer domain",
+      "Add robots.txt and sitemap.xml",
+      "Add business + FAQ JSON-LD",
+      "Redirect apex to www",
+      "Set up Search Console and GBP website link"
+    ]
+  },
+  "categories": [
+    {
+      "name": "Technical SEO",
+      "score": 35,
+      "weight": 22,
+      "what_works": [
+        "HTTPS, single-hop http->https on www",
+        "Cloudflare, HTTP/2 + HTTP/3",
+        "lang=en, viewport, nosniff, referrer-policy"
+      ],
+      "findings": [
+        {
+          "title": "Raw HTML has no content",
+          "severity": "Critical",
+          "description": "Raw HTML is 35 KB with an empty <div id=\"root\"></div>; 0 words without JavaScript.",
+          "recommendation": "Pre-render each route (vite-react-ssg or React Router v7 prerender).",
+          "effort": "Medium",
+          "surface": "Codebase/CMS",
+          "verify_check": "curl the homepage and grep for section text"
+        },
+        {
+          "title": "Soft 404s on every path",
+          "severity": "High",
+          "description": "/robots.txt, /sitemap.xml, /llms.txt and /this-page-does-not-exist all return 200 text/html, 35,078 B (the homepage).",
+          "recommendation": "Ship real robots.txt and sitemap.xml; add 404.html in the same release as pre-rendering.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "curl /no-such-page returns 404"
+        },
+        {
+          "title": "No robots.txt or sitemap.xml",
+          "severity": "High",
+          "description": "Both paths return the homepage HTML.",
+          "recommendation": "Use fixes/03-robots.txt and fixes/03b-sitemap.xml.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Content-Type text/plain and application/xml"
+        },
+        {
+          "title": "Apex host not redirected",
+          "severity": "High",
+          "description": "https://mninteriors.org/ returns 200 with no redirect to www.",
+          "recommendation": "Cloudflare Redirect Rule 301 to https://www.mninteriors.org/.",
+          "effort": "Low",
+          "surface": "Hosting/DNS",
+          "verify_check": "curl -sI https://mninteriors.org/ shows 301"
+        },
+        {
+          "title": "No canonical tag",
+          "severity": "Medium",
+          "description": "No rel=canonical in raw or rendered HTML.",
+          "recommendation": "fixes/03c-head-tags.html",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "View source shows canonical"
+        }
+      ]
+    },
+    {
+      "name": "Content Quality",
+      "score": 60,
+      "weight": 23,
+      "what_works": [
+        "Specific plain-language copy",
+        "Proof: own workshop, 10-year warranty, 1556+ homes, 4.9 from 71 reviews",
+        "MD message and 6 FAQs"
+      ],
+      "findings": [
+        {
+          "title": "Project photos may be generated images",
+          "severity": "High",
+          "description": "Showcase and 'Homes we have finished' photos use generated-image filenames (luxury_service_*, real_chennai_* with timestamps).",
+          "recommendation": "Confirm with client; replace with real project photos before building /projects.",
+          "effort": "Medium",
+          "surface": "Codebase/CMS",
+          "verify_check": "Client confirms every project photo is a real MN Interiors job"
+        },
+        {
+          "title": "City not named in hero",
+          "severity": "Medium",
+          "description": "Copy says 'Tamil Nadu' throughout; Chennai/Kundrathur absent above the fold.",
+          "recommendation": "fixes/05-copy-and-offsite.md section 2.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Hero line mentions Kundrathur, Chennai"
+        },
+        {
+          "title": "Wrong domain in footer",
+          "severity": "Medium",
+          "description": "Footer prints mninterior.in, which does not resolve.",
+          "recommendation": "Set CONTACT_INFO.website to mninteriors.org.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Footer shows mninteriors.org"
+        }
+      ]
+    },
+    {
+      "name": "On-Page SEO",
+      "score": 50,
+      "weight": 20,
+      "what_works": [
+        "One H1, ordered H2/H3",
+        "Descriptive title and description"
+      ],
+      "findings": [
+        {
+          "title": "One URL targets six services",
+          "severity": "High",
+          "description": "Kitchens, wardrobes, pooja, TV units, full homes and commercial all live on /.",
+          "recommendation": "Six service pages built from existing homepage components.",
+          "effort": "Medium",
+          "surface": "Codebase/CMS",
+          "verify_check": "Each service URL indexed with its own title and H1"
+        },
+        {
+          "title": "Title lacks service/place phrase",
+          "severity": "Medium",
+          "description": "Title: 'MN Interiors — 20 Years of Interior Craftsmanship in Tamil Nadu'.",
+          "recommendation": "fixes/04-titles-and-descriptions.csv",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "New title live"
+        }
+      ]
+    },
+    {
+      "name": "Schema / Structured Data",
+      "score": 5,
+      "weight": 10,
+      "what_works": [],
+      "findings": [
+        {
+          "title": "No structured data",
+          "severity": "High",
+          "description": "0 JSON-LD blocks in raw or rendered HTML.",
+          "recommendation": "Add fixes/01 and 02; Service + BreadcrumbList on new pages; no aggregateRating.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Rich Results Test detects HomeAndConstructionBusiness and FAQPage"
+        }
+      ]
+    },
+    {
+      "name": "Performance (CWV)",
+      "score": 60,
+      "weight": 10,
+      "what_works": [
+        "Lab LCP 1.0 s mobile, 1.6 s desktop",
+        "CLS 0.000-0.011",
+        "15 of 18 images lazy-loaded"
+      ],
+      "findings": [
+        {
+          "title": "9.5 MB of images on full scroll",
+          "severity": "Medium",
+          "description": "12 JPEGs at 670-900 KB each; 9,466 KB of images out of 9,685 KB total (lab, one run).",
+          "recommendation": "WebP/AVIF at ~1600 px, width/height on all images.",
+          "effort": "Medium",
+          "surface": "Codebase/CMS",
+          "verify_check": "Full-scroll transfer under 3 MB"
+        }
+      ]
+    },
+    {
+      "name": "AI Search Readiness",
+      "score": 25,
+      "weight": 10,
+      "what_works": [
+        "No robots.txt rules blocking AI crawlers"
+      ],
+      "findings": [
+        {
+          "title": "Invisible to non-JS crawlers and not found for brand searches",
+          "severity": "High",
+          "description": "Empty raw HTML; 4 WebSearch queries including brand and domain did not return the site.",
+          "recommendation": "Pre-render, schema, Search Console, consistent NAP across GBP and directories.",
+          "effort": "Medium",
+          "surface": "Codebase/CMS",
+          "verify_check": "Brand query returns mninteriors.org"
+        }
+      ]
+    },
+    {
+      "name": "Images",
+      "score": 40,
+      "weight": 5,
+      "what_works": [
+        "Descriptive alt on active images; decorative duplicates use alt=\"\""
+      ],
+      "findings": [
+        {
+          "title": "No og:image and heavy JPEGs",
+          "severity": "Medium",
+          "description": "No og:image; JPEG only; 6 images without width attribute.",
+          "recommendation": "Add og-image.jpg 1200x630; convert photos to WebP.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "WhatsApp preview shows an image"
+        }
+      ]
+    }
+  ],
+  "keyword_opportunities": {
+    "data_source": "WebSearch (zero-paid-tool fallback)",
+    "note": "Monthly search volume is unmeasured without a paid keyword tool or GSC.",
+    "items": [
+      {
+        "keyword": "interior designers in chennai",
+        "cluster": "home",
+        "intent": "Commercial",
+        "est_difficulty": "Medium (SERP-inferred)",
+        "opportunity": "Medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not found (WebSearch)",
+        "serp_features": [],
+        "recommended_action": "Optimize existing URL",
+        "target_url": "https://www.mninteriors.org/"
+      },
+      {
+        "keyword": "interior designers kundrathur",
+        "cluster": "home",
+        "intent": "Commercial",
+        "est_difficulty": "Low (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not found (WebSearch)",
+        "serp_features": [],
+        "recommended_action": "Optimize existing URL",
+        "target_url": "https://www.mninteriors.org/"
+      },
+      {
+        "keyword": "interior designers porur",
+        "cluster": "home",
+        "intent": "Commercial",
+        "est_difficulty": "Medium (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not found (WebSearch)",
+        "serp_features": [],
+        "recommended_action": "Optimize existing URL",
+        "target_url": "https://www.mninteriors.org/"
+      },
+      {
+        "keyword": "modular kitchen chennai",
+        "cluster": "modular-kitchens",
+        "intent": "Transactional",
+        "est_difficulty": "Medium (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not found (WebSearch)",
+        "serp_features": [],
+        "recommended_action": "Create dedicated page",
+        "target_url": "https://www.mninteriors.org/modular-kitchens"
+      },
+      {
+        "keyword": "modular kitchen designers near me",
+        "cluster": "modular-kitchens",
+        "intent": "Transactional",
+        "est_difficulty": "Medium (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not found (WebSearch)",
+        "serp_features": [],
+        "recommended_action": "Create dedicated page",
+        "target_url": "https://www.mninteriors.org/modular-kitchens"
+      },
+      {
+        "keyword": "l shaped modular kitchen design",
+        "cluster": "modular-kitchens",
+        "intent": "Informational",
+        "est_difficulty": "Medium (SERP-inferred)",
+        "opportunity": "Medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not found (WebSearch)",
+        "serp_features": [],
+        "recommended_action": "Create dedicated page",
+        "target_url": "https://www.mninteriors.org/modular-kitchens"
+      },
+      {
+        "keyword": "modular kitchen cost chennai",
+        "cluster": "modular-kitchens",
+        "intent": "Commercial",
+        "est_difficulty": "Medium (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not found (WebSearch)",
+        "serp_features": [],
+        "recommended_action": "Create dedicated page",
+        "target_url": "https://www.mninteriors.org/modular-kitchens"
+      },
+      {
+        "keyword": "wardrobe designers chennai",
+        "cluster": "wardrobes",
+        "intent": "Transactional",
+        "est_difficulty": "Low (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not found (WebSearch)",
+        "serp_features": [],
+        "recommended_action": "Create dedicated page",
+        "target_url": "https://www.mninteriors.org/wardrobes"
+      },
+      {
+        "keyword": "sliding wardrobe design",
+        "cluster": "wardrobes",
+        "intent": "Informational",
+        "est_difficulty": "Medium (SERP-inferred)",
+        "opportunity": "Medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not found (WebSearch)",
+        "serp_features": [],
+        "recommended_action": "Create dedicated page",
+        "target_url": "https://www.mninteriors.org/wardrobes"
+      },
+      {
+        "keyword": "pooja room designs",
+        "cluster": "pooja-rooms",
+        "intent": "Informational",
+        "est_difficulty": "High (SERP-inferred)",
+        "opportunity": "Medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not found (WebSearch)",
+        "serp_features": [],
+        "recommended_action": "Create dedicated page",
+        "target_url": "https://www.mninteriors.org/pooja-rooms"
+      },
+      {
+        "keyword": "pooja room interior chennai",
+        "cluster": "pooja-rooms",
+        "intent": "Transactional",
+        "est_difficulty": "Low (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not found (WebSearch)",
+        "serp_features": [],
+        "recommended_action": "Create dedicated page",
+        "target_url": "https://www.mninteriors.org/pooja-rooms"
+      },
+      {
+        "keyword": "wooden mandir for home chennai",
+        "cluster": "pooja-rooms",
+        "intent": "Transactional",
+        "est_difficulty": "Medium (SERP-inferred)",
+        "opportunity": "Medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not found (WebSearch)",
+        "serp_features": [],
+        "recommended_action": "Create dedicated page",
+        "target_url": "https://www.mninteriors.org/pooja-rooms"
+      },
+      {
+        "keyword": "tv unit design chennai",
+        "cluster": "tv-units",
+        "intent": "Transactional",
+        "est_difficulty": "Low (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not found (WebSearch)",
+        "serp_features": [],
+        "recommended_action": "Create dedicated page",
+        "target_url": "https://www.mninteriors.org/tv-units"
+      },
+      {
+        "keyword": "2bhk interior design cost chennai",
+        "cluster": "full-home-interiors",
+        "intent": "Commercial",
+        "est_difficulty": "High (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not found (WebSearch)",
+        "serp_features": [],
+        "recommended_action": "Create dedicated page",
+        "target_url": "https://www.mninteriors.org/full-home-interiors"
+      },
+      {
+        "keyword": "3bhk interior design chennai",
+        "cluster": "full-home-interiors",
+        "intent": "Commercial",
+        "est_difficulty": "Medium (SERP-inferred)",
+        "opportunity": "Medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not found (WebSearch)",
+        "serp_features": [],
+        "recommended_action": "Create dedicated page",
+        "target_url": "https://www.mninteriors.org/full-home-interiors"
+      },
+      {
+        "keyword": "full home interiors chennai",
+        "cluster": "full-home-interiors",
+        "intent": "Transactional",
+        "est_difficulty": "Medium (SERP-inferred)",
+        "opportunity": "Medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not found (WebSearch)",
+        "serp_features": [],
+        "recommended_action": "Create dedicated page",
+        "target_url": "https://www.mninteriors.org/full-home-interiors"
+      },
+      {
+        "keyword": "commercial interior designers chennai",
+        "cluster": "commercial-interiors",
+        "intent": "Transactional",
+        "est_difficulty": "Medium (SERP-inferred)",
+        "opportunity": "Medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not found (WebSearch)",
+        "serp_features": [],
+        "recommended_action": "Create dedicated page",
+        "target_url": "https://www.mninteriors.org/commercial-interiors"
+      },
+      {
+        "keyword": "interior designer 10 year warranty chennai",
+        "cluster": "about",
+        "intent": "Commercial",
+        "est_difficulty": "Medium (SERP-inferred)",
+        "opportunity": "Medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not found (WebSearch)",
+        "serp_features": [],
+        "recommended_action": "Create dedicated page",
+        "target_url": "https://www.mninteriors.org/about"
+      },
+      {
+        "keyword": "mn interiors",
+        "cluster": "home",
+        "intent": "Navigational",
+        "est_difficulty": "Low (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not found (WebSearch)",
+        "serp_features": [],
+        "recommended_action": "Optimize existing URL",
+        "target_url": "https://www.mninteriors.org/"
+      }
+    ]
+  },
+  "paa_and_questions": {
+    "data_source": "Question-mining fallback (live Google PAA box hidden in WebSearch)",
+    "items": [
+      {
+        "question": "How much does a modular kitchen cost in Chennai?",
+        "source_type": "inferred_question",
+        "intent": "Commercial",
+        "funnel_stage": "MOFU",
+        "answered_on_site": false,
+        "target_url": "https://www.mninteriors.org/modular-kitchens",
+        "serp_format": "Comparison table"
+      },
+      {
+        "question": "What is the 2BHK interior design cost in Chennai?",
+        "source_type": "inferred_question",
+        "intent": "Commercial",
+        "funnel_stage": "MOFU",
+        "answered_on_site": false,
+        "target_url": "https://www.mninteriors.org/full-home-interiors",
+        "serp_format": "Comparison table"
+      },
+      {
+        "question": "Which plywood is best for kitchens in Chennai humidity?",
+        "source_type": "inferred_question",
+        "intent": "Informational",
+        "funnel_stage": "TOFU",
+        "answered_on_site": false,
+        "target_url": "https://www.mninteriors.org/modular-kitchens",
+        "serp_format": "Direct answer block"
+      },
+      {
+        "question": "How long does a full home interior take?",
+        "source_type": "inferred_question",
+        "intent": "Informational",
+        "funnel_stage": "MOFU",
+        "answered_on_site": false,
+        "target_url": "https://www.mninteriors.org/full-home-interiors",
+        "serp_format": "Direct answer block"
+      },
+      {
+        "question": "What does the 10-year warranty cover?",
+        "source_type": "inferred_question",
+        "intent": "Commercial",
+        "funnel_stage": "BOFU",
+        "answered_on_site": true,
+        "target_url": "https://www.mninteriors.org/#faq",
+        "serp_format": "Direct answer block"
+      },
+      {
+        "question": "Is the site visit free?",
+        "source_type": "inferred_question",
+        "intent": "Commercial",
+        "funnel_stage": "BOFU",
+        "answered_on_site": true,
+        "target_url": "https://www.mninteriors.org/#faq",
+        "serp_format": "Direct answer block"
+      }
+    ]
+  },
+  "competitor_comparison": {
+    "selection_method": "Sites recurring across kitchen, Porur and cost WebSearch queries",
+    "competitors": [
+      "lamekinteriors.pages.dev",
+      "nexshaainteriors.netlify.app",
+      "homelane.com"
+    ],
+    "dimensions": [
+      {
+        "dimension": "Service pages",
+        "your_site": "0 (one page)",
+        "competitors": "Per-service pages",
+        "winner": "Competitors"
+      },
+      {
+        "dimension": "Area pages",
+        "your_site": "0",
+        "competitors": "Per-locality pages (e.g. /interiors/porur/)",
+        "winner": "Competitors"
+      },
+      {
+        "dimension": "Cost guides",
+        "your_site": "0",
+        "competitors": "HomeLane/Livspace rank for cost queries",
+        "winner": "Competitors"
+      },
+      {
+        "dimension": "Workshop and warranty proof",
+        "your_site": "Strong, specific",
+        "competitors": "Generic 10-year warranty claims",
+        "winner": "MN Interiors"
+      }
+    ]
+  },
+  "content_gaps": [
+    {
+      "topic": "Six service pages",
+      "gap_type": "Missing page",
+      "funnel_stage": "BOFU",
+      "why_it_matters": "Every money keyword SERP shows service-specific pages",
+      "recommended_format": "Service page",
+      "priority": "Critical",
+      "effort": "Medium"
+    },
+    {
+      "topic": "Real project case studies",
+      "gap_type": "Missing proof",
+      "funnel_stage": "BOFU",
+      "why_it_matters": "Trust; replaces possibly generated photos",
+      "recommended_format": "Case study",
+      "priority": "High",
+      "effort": "Medium"
+    },
+    {
+      "topic": "Kitchen and 2BHK/3BHK cost guides",
+      "gap_type": "Missing page",
+      "funnel_stage": "MOFU",
+      "why_it_matters": "Cost queries are owned by HomeLane/Livspace/NoBroker",
+      "recommended_format": "Guide",
+      "priority": "High",
+      "effort": "Medium"
+    },
+    {
+      "topic": "About / workshop",
+      "gap_type": "Thin coverage",
+      "funnel_stage": "BOFU",
+      "why_it_matters": "E-E-A-T; MD section is the seed",
+      "recommended_format": "About page",
+      "priority": "Medium",
+      "effort": "Low"
+    },
+    {
+      "topic": "Area pages",
+      "gap_type": "Missing page",
+      "funnel_stage": "BOFU",
+      "why_it_matters": "Competitors have locality pages; only with real local jobs",
+      "recommended_format": "Location page",
+      "priority": "Medium",
+      "effort": "Medium"
+    }
+  ],
+  "ai_readiness": {
+    "summary": "Empty raw HTML; no llms.txt; no schema; brand not found in searches.",
+    "score": 25,
+    "citability_score": 20,
+    "agentic_fraction": "Not measured",
+    "llms_txt": "Missing",
+    "crawlers": {
+      "GPTBot": "Allowed (no robots.txt) but sees empty HTML",
+      "ClaudeBot": "Allowed (no robots.txt) but sees empty HTML",
+      "PerplexityBot": "Allowed (no robots.txt) but sees empty HTML",
+      "Googlebot": "Allowed; content only after JS rendering"
+    }
+  },
+  "assistant_visibility": {
+    "tested_date": "2026-12-02",
+    "recheck_date": "2027-01-01",
+    "method": "Search & Entity Grounding Check (WebSearch Proxy)",
+    "disclaimer": "Point-in-time directional snapshot; results vary by location and time.",
+    "queries": [
+      {
+        "query": "MN Interiors Kundrathur interior designers",
+        "query_type": "Brand",
+        "appeared": false,
+        "domain_cited": false,
+        "sources_cited": [
+          "houzz.in",
+          "quikr.com",
+          "indiamart.com"
+        ],
+        "factual_errors": "Unrelated 'MN Interior Design Studio' (Indore) surfaced"
+      },
+      {
+        "query": "mninteriors.org",
+        "query_type": "Brand",
+        "appeared": false,
+        "domain_cited": false,
+        "sources_cited": [
+          "houzz.com"
+        ],
+        "factual_errors": "Unrelated US firms surfaced"
+      },
+      {
+        "query": "modular kitchen Kundrathur Porur interior designers",
+        "query_type": "Category",
+        "appeared": false,
+        "domain_cited": false,
+        "sources_cited": [
+          "lamekinteriors.pages.dev",
+          "homelane.com",
+          "indiamart.com"
+        ],
+        "factual_errors": "None"
+      },
+      {
+        "query": "2BHK interior cost Chennai",
+        "query_type": "Use-Case",
+        "appeared": false,
+        "domain_cited": false,
+        "sources_cited": [
+          "livspace.com",
+          "nobroker.in",
+          "designcafe.com"
+        ],
+        "factual_errors": "None"
+      }
+    ]
+  },
+  "offsite_entity": {
+    "canonical_name": "MN Interiors",
+    "alternate_names": [
+      "M.N Interiors",
+      "M.N. Interiors",
+      "MN INTERIORS"
+    ],
+    "profiles": [
+      {
+        "platform": "GBP",
+        "url": "",
+        "links_to_site": null,
+        "name_match": "Exact",
+        "facts_status": "Stale",
+        "notes": "TO CONFIRM: website field and NAP; owner login required"
+      }
+    ],
+    "fact_contradictions": [
+      "Footer says mninterior.in; site is mninteriors.org",
+      "metadata.json (not served) says Kalaigar Interiors, since 2004, 15-year guarantee"
+    ]
+  },
+  "fix_kit": {
+    "fixes_dir": "fixes/",
+    "unconfirmed_facts": [
+      "TO CONFIRM: Google Business Profile URL for sameAs",
+      "TO CONFIRM: opening time",
+      "TO CONFIRM: map coordinates",
+      "TO CONFIRM: whether project photos are real MN Interiors jobs",
+      "TO CONFIRM: real 1200x630 og-image",
+      "TO CONFIRM: founding year"
+    ],
+    "files": [
+      {
+        "filename": "01-organization-schema.jsonld",
+        "type": "jsonld",
+        "title": "HomeAndConstructionBusiness JSON-LD",
+        "target": "index.html <head>",
+        "impact": "High",
+        "effort": "Low",
+        "ready_to_paste": true
+      },
+      {
+        "filename": "02-faqpage-schema.jsonld",
+        "type": "jsonld",
+        "title": "FAQPage JSON-LD from live FAQs",
+        "target": "index.html <head>",
+        "impact": "Medium",
+        "effort": "Low",
+        "ready_to_paste": true
+      },
+      {
+        "filename": "03-robots.txt",
+        "type": "txt",
+        "title": "robots.txt",
+        "target": "public/robots.txt",
+        "impact": "High",
+        "effort": "Low",
+        "ready_to_paste": true
+      },
+      {
+        "filename": "03b-sitemap.xml",
+        "type": "txt",
+        "title": "sitemap.xml",
+        "target": "public/sitemap.xml",
+        "impact": "High",
+        "effort": "Low",
+        "ready_to_paste": true
+      },
+      {
+        "filename": "03c-head-tags.html",
+        "type": "txt",
+        "title": "Canonical and og tags",
+        "target": "index.html <head>",
+        "impact": "Medium",
+        "effort": "Low",
+        "ready_to_paste": false
+      },
+      {
+        "filename": "04-titles-and-descriptions.csv",
+        "type": "csv",
+        "title": "Titles and descriptions for 10 pages",
+        "target": "per page",
+        "impact": "High",
+        "effort": "Low",
+        "ready_to_paste": true
+      },
+      {
+        "filename": "05-copy-and-offsite.md",
+        "type": "md",
+        "title": "Copy and off-site fixes",
+        "target": "content.ts, GBP, directories",
+        "impact": "Medium",
+        "effort": "Low",
+        "ready_to_paste": false
+      },
+      {
+        "filename": "README.md",
+        "type": "md",
+        "title": "Deployment checklist",
+        "target": "—",
+        "impact": "High",
+        "effort": "Low",
+        "ready_to_paste": false
+      }
+    ]
+  },
+  "supplementary": {
+    "backlinks": {},
+    "sxo": {
+      "finding": "Money-keyword SERPs show service-specific pages and directories, not one-page brochures."
+    },
+    "visual_mobile": {
+      "h_scroll": false,
+      "small_tap_targets": 11,
+      "atf": "Rating, H1, both CTAs and phone visible on Pixel 7 without scrolling"
+    }
+  },
+  "limitations": [
+    "claude-seo network scripts refuse the sandbox's local proxy; checks done with curl and Playwright instead",
+    "No GSC/GA4/CrUX credentials; lab performance from one run through a proxy",
+    "No paid keyword tool; volumes unmeasured",
+    "GBP not accessible; rating/review count taken from site claims"
+  ],
+  "recheck": {
+    "target_date": "2027-01-01",
+    "checks": [
+      "curl checks in fixes/README.md",
+      "Rich Results Test on / and one service page",
+      "Search Console: indexed URLs and soft 404s",
+      "Re-run 6 queries listed in ACTION-PLAN.md"
+    ]
+  },
+  "action_plan": {
+    "phases": [
+      {
+        "name": "Phase 1: Critical Fixes",
+        "timeframe": "Week 1",
+        "items": [
+          "Footer domain",
+          "robots.txt + sitemap",
+          "Business + FAQ schema",
+          "Apex 301 to www",
+          "Search Console + GBP website link"
+        ]
+      },
+      {
+        "name": "Phase 2: High-Impact Improvements",
+        "timeframe": "Weeks 2-3",
+        "items": [
+          "Pre-render the site + real 404",
+          "6 service pages + about/contact/privacy",
+          "Quiet links from homepage and footer row"
+        ]
+      },
+      {
+        "name": "Phase 3: Content & Authority",
+        "timeframe": "Month 2",
+        "items": [
+          "/projects with real photos",
+          "Cost guides",
+          "Directory citations"
+        ]
+      },
+      {
+        "name": "Phase 4: Monitoring & Iteration",
+        "timeframe": "Ongoing",
+        "items": [
+          "Area pages with real local jobs",
+          "Monthly recheck"
+        ]
+      }
+    ]
+  },
+  "proposed_pages": [
+    "/",
+    "/modular-kitchens",
+    "/wardrobes",
+    "/pooja-rooms",
+    "/tv-units",
+    "/full-home-interiors",
+    "/commercial-interiors",
+    "/projects",
+    "/about",
+    "/contact"
+  ],
+  "artifacts": {
+    "findings_dir": "findings/",
+    "screenshots_dir": "screenshots/",
+    "fixes_dir": "fixes/"
+  }
+}

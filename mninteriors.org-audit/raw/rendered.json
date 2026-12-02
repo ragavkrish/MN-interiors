@@ -1,0 +1,582 @@
+{
+  "desktop": {
+    "title": "MN Interiors — 20 Years of Interior Craftsmanship in Tamil Nadu",
+    "metaDesc": "MN Interiors — 20 years of interior craftsmanship in Tamil Nadu. Kitchens, wardrobes, pooja rooms, residential and commercial spaces, backed by a 10-year warranty.",
+    "canonical": null,
+    "ogImage": null,
+    "ogUrl": null,
+    "jsonld": [],
+    "headings": [
+      "H1: Interior Designers Trusted For 20 Years Across Tamil Nadu",
+      "H2: Crafted for Tamil Nadu residential and commercial spaces",
+      "H3: Warm wood and matte modular kitchen",
+      "H2: Every room made with care",
+      "H3: Modular and custom kitchens",
+      "H2: Homes we have finished",
+      "H3: Complete family home interiors",
+      "H3: Practical 3BHK apartment",
+      "H3: Neat and organized commercial space interiors",
+      "H2: What our clients say",
+      "H2: Every Piece In Your Home Is Made By Our Own Team",
+      "H2: Frequently asked questions",
+      "H2: Talk to us about your home"
+    ],
+    "sections": [
+      "top",
+      "(no id)",
+      "our-work",
+      "services",
+      "(no id)",
+      "reviews",
+      "our-md",
+      "faq",
+      "(no id)"
+    ],
+    "links": [
+      "tel:+919840384824",
+      "#top",
+      "#our-work",
+      "#services",
+      "#reviews",
+      "#faq",
+      "https://wa.me/919840384824?text=Hi%20MN%20Interiors%2C%20I%20would%20like%20to%20enquire%20about%20interior%20work%20in%20Tamil%20Nadu.",
+      "https://www.google.com/maps/search/?api=1&query=MN+INTERIORS+No.16+Ganapathy+Nagar+1st+Street+Kundrathur+Kavanur+Tamil+Nadu+600089"
+    ],
+    "imgs": [
+      {
+        "src": "hero_chennai_home_1795844117606.jpg",
+        "alt": "Completed contemporary Tamil Nadu home living and dining interior crafted by MN Interiors with custom fluted walnut wall paneling and warm cove lighting",
+        "w": 1376,
+        "h": 768,
+        "attrW": null,
+        "loading": "auto",
+        "bytes": 765244
+      },
+      {
+        "src": "grand_modern_kitchen_1796188382857.jpg",
+        "alt": "Grand modern Tamil Nadu modular kitchen with a white veined quartz waterfall island, fluted walnut base drawers, seamless matte taupe full-height loft cabinets, and warm under-cabinet LED lighting",
+        "w": 1376,
+        "h": 768,
+        "attrW": "1376",
+        "loading": "eager",
+        "bytes": 745157
+      },
+      {
+        "src": "real_chennai_tv_wall_1795857020948.jpg",
+        "alt": "",
+        "w": 1200,
+        "h": 896,
+        "attrW": "1200",
+        "loading": "lazy",
+        "bytes": 795924
+      },
+      {
+        "src": "real_chennai_pooja_unit_1795857021813.jpg",
+        "alt": "",
+        "w": 1200,
+        "h": 896,
+        "attrW": "1200",
+        "loading": "lazy",
+        "bytes": 884197
+      },
+      {
+        "src": "real_chennai_wardrobe_1795857024068.jpg",
+        "alt": "",
+        "w": 1200,
+        "h": 896,
+        "attrW": "1200",
+        "loading": "lazy",
+        "bytes": 689849
+      },
+      {
+        "src": "real_chennai_shop_1795857024923.jpg",
+        "alt": "",
+        "w": 1376,
+        "h": 768,
+        "attrW": "1376",
+        "loading": "lazy",
+        "bytes": 792720
+      },
+      {
+        "src": "grand_modern_kitchen_1796188382857.jpg",
+        "alt": "",
+        "w": 1376,
+        "h": 768,
+        "attrW": null,
+        "loading": "lazy",
+        "bytes": 745157
+      },
+      {
+        "src": "real_chennai_tv_wall_1795857020948.jpg",
+        "alt": "",
+        "w": 1200,
+        "h": 896,
+        "attrW": null,
+        "loading": "lazy",
+        "bytes": 795924
+      },
+      {
+        "src": "real_chennai_pooja_unit_1795857021813.jpg",
+        "alt": "",
+        "w": 1200,
+        "h": 896,
+        "attrW": null,
+        "loading": "lazy",
+        "bytes": 884197
+      },
+      {
+        "src": "real_chennai_wardrobe_1795857024068.jpg",
+        "alt": "",
+        "w": 1200,
+        "h": 896,
+        "attrW": null,
+        "loading": "lazy",
+        "bytes": 689849
+      },
+      {
+        "src": "real_chennai_shop_1795857024923.jpg",
+        "alt": "",
+        "w": 1376,
+        "h": 768,
+        "attrW": null,
+        "loading": "lazy",
+        "bytes": 792720
+      },
+      {
+        "src": "luxury_service_kitchen_1796193633594.jpg",
+        "alt": "Luxury contemporary modular kitchen with a veined quartzite waterfall island, fluted walnut base paneling, seamless smoked oak and matte champagne loft cabinets, and a backlit fluted-glass pantry unit",
+        "w": 1376,
+        "h": 768,
+        "attrW": "1200",
+        "loading": "eager",
+        "bytes": 921433
+      },
+      {
+        "src": "luxury_service_wardrobe_1796193681800.jpg",
+        "alt": "",
+        "w": 1376,
+        "h": 768,
+        "attrW": "1200",
+        "loading": "lazy",
+        "bytes": 758966
+      },
+      {
+        "src": "luxury_service_pooja_1796193637181.jpg",
+        "alt": "",
+        "w": 1376,
+        "h": 768,
+        "attrW": "1200",
+        "loading": "lazy",
+        "bytes": 901839
+      },
+      {
+        "src": "luxury_service_living_1796193641559.jpg",
+        "alt": "",
+        "w": 1376,
+        "h": 768,
+        "attrW": "1200",
+        "loading": "lazy",
+        "bytes": 870194
+      },
+      {
+        "src": "luxury_service_bath_1796193711963.jpg",
+        "alt": "",
+        "w": 1376,
+        "h": 768,
+        "attrW": "1200",
+        "loading": "lazy",
+        "bytes": 785340
+      },
+      {
+        "src": "luxury_service_bedroom2_1796193643304.jpg",
+        "alt": "",
+        "w": 1376,
+        "h": 768,
+        "attrW": "1200",
+        "loading": "lazy",
+        "bytes": 744580
+      },
+      {
+        "src": "md_portrait.jpg",
+        "alt": "Managing Director of MN Interiors",
+        "w": 360,
+        "h": 450,
+        "attrW": "360",
+        "loading": "lazy",
+        "bytes": 37298
+      }
+    ],
+    "bgImgs": [
+      {
+        "name": "hero_chennai_home_1795844117606.jpg",
+        "bytes": 765244
+      },
+      {
+        "name": "grand_modern_kitchen_1796188382857.jpg",
+        "bytes": 745157
+      },
+      {
+        "name": "luxury_service_kitchen_1796193633594.jpg",
+        "bytes": 921433
+      },
+      {
+        "name": "real_chennai_tv_wall_1795857020948.jpg",
+        "bytes": 795924
+      },
+      {
+        "name": "real_chennai_pooja_unit_1795857021813.jpg",
+        "bytes": 884197
+      },
+      {
+        "name": "real_chennai_wardrobe_1795857024068.jpg",
+        "bytes": 689849
+      },
+      {
+        "name": "real_chennai_shop_1795857024923.jpg",
+        "bytes": 792720
+      },
+      {
+        "name": "luxury_service_wardrobe_1796193681800.jpg",
+        "bytes": 758966
+      },
+      {
+        "name": "luxury_service_living_1796193641559.jpg",
+        "bytes": 870194
+      },
+      {
+        "name": "luxury_service_pooja_1796193637181.jpg",
+        "bytes": 901839
+      },
+      {
+        "name": "luxury_service_bath_1796193711963.jpg",
+        "bytes": 785340
+      },
+      {
+        "name": "luxury_service_bedroom2_1796193643304.jpg",
+        "bytes": 744580
+      },
+      {
+        "name": "md_portrait.jpg",
+        "bytes": 37298
+      }
+    ],
+    "words": 1152,
+    "ttfb": 570.7999999999884,
+    "dcl": 1212,
+    "totalBytes": 9917720,
+    "jsBytes": 203094,
+    "imgBytes": 9692741,
+    "requests": 20,
+    "tapTargetsSmall": [
+      "Call or WhatsApp +91 98403 84824",
+      "Call 098403 84824",
+      "+91 98403 84824",
+      "+91 98403 84824",
+      "Our work",
+      "Services",
+      "Reviews",
+      "FAQ",
+      "Google Maps",
+      "WhatsApp",
+      "Free enquiry"
+    ],
+    "hScroll": false,
+    "lcp": 1596,
+    "el": "IMG https://www.mninteriors.org/src/assets/images/hero_chennai_home_1795844117606.jp",
+    "cls": 0.011338564096458656,
+    "loadMs": 1216,
+    "errors": [
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    ]
+  },
+  "mobile": {
+    "title": "MN Interiors — 20 Years of Interior Craftsmanship in Tamil Nadu",
+    "metaDesc": "MN Interiors — 20 years of interior craftsmanship in Tamil Nadu. Kitchens, wardrobes, pooja rooms, residential and commercial spaces, backed by a 10-year warranty.",
+    "canonical": null,
+    "ogImage": null,
+    "ogUrl": null,
+    "jsonld": [],
+    "headings": [
+      "H1: Interior Designers Trusted For 20 Years Across Tamil Nadu",
+      "H2: Crafted for Tamil Nadu residential and commercial spaces",
+      "H3: Warm wood and matte modular kitchen",
+      "H2: Every room made with care",
+      "H3: Modular and custom kitchens",
+      "H2: Homes we have finished",
+      "H3: Complete family home interiors",
+      "H3: Practical 3BHK apartment",
+      "H3: Neat and organized commercial space interiors",
+      "H2: What our clients say",
+      "H2: Every Piece In Your Home Is Made By Our Own Team",
+      "H2: Frequently asked questions",
+      "H2: Talk to us about your home"
+    ],
+    "sections": [
+      "top",
+      "(no id)",
+      "our-work",
+      "services",
+      "(no id)",
+      "reviews",
+      "our-md",
+      "faq",
+      "(no id)"
+    ],
+    "links": [
+      "tel:+919840384824",
+      "#top",
+      "#our-work",
+      "#services",
+      "#reviews",
+      "#faq",
+      "https://wa.me/919840384824?text=Hi%20MN%20Interiors%2C%20I%20would%20like%20to%20enquire%20about%20interior%20work%20in%20Tamil%20Nadu.",
+      "https://www.google.com/maps/search/?api=1&query=MN+INTERIORS+No.16+Ganapathy+Nagar+1st+Street+Kundrathur+Kavanur+Tamil+Nadu+600089"
+    ],
+    "imgs": [
+      {
+        "src": "hero_chennai_home_1795844117606.jpg",
+        "alt": "Completed contemporary Tamil Nadu home living and dining interior crafted by MN Interiors with custom fluted walnut wall paneling and warm cove lighting",
+        "w": 1376,
+        "h": 768,
+        "attrW": null,
+        "loading": "auto",
+        "bytes": 765244
+      },
+      {
+        "src": "grand_modern_kitchen_1796188382857.jpg",
+        "alt": "Grand modern Tamil Nadu modular kitchen with a white veined quartz waterfall island, fluted walnut base drawers, seamless matte taupe full-height loft cabinets, and warm under-cabinet LED lighting",
+        "w": 1376,
+        "h": 768,
+        "attrW": "1376",
+        "loading": "eager",
+        "bytes": 745157
+      },
+      {
+        "src": "real_chennai_tv_wall_1795857020948.jpg",
+        "alt": "",
+        "w": 1200,
+        "h": 896,
+        "attrW": "1200",
+        "loading": "lazy",
+        "bytes": 795924
+      },
+      {
+        "src": "real_chennai_pooja_unit_1795857021813.jpg",
+        "alt": "",
+        "w": 1200,
+        "h": 896,
+        "attrW": "1200",
+        "loading": "lazy",
+        "bytes": 884197
+      },
+      {
+        "src": "real_chennai_wardrobe_1795857024068.jpg",
+        "alt": "",
+        "w": 1200,
+        "h": 896,
+        "attrW": "1200",
+        "loading": "lazy",
+        "bytes": 689849
+      },
+      {
+        "src": "real_chennai_shop_1795857024923.jpg",
+        "alt": "",
+        "w": 1376,
+        "h": 768,
+        "attrW": "1376",
+        "loading": "lazy",
+        "bytes": 792720
+      },
+      {
+        "src": "grand_modern_kitchen_1796188382857.jpg",
+        "alt": "",
+        "w": 1376,
+        "h": 768,
+        "attrW": null,
+        "loading": "lazy",
+        "bytes": 745157
+      },
+      {
+        "src": "real_chennai_tv_wall_1795857020948.jpg",
+        "alt": "",
+        "w": 1200,
+        "h": 896,
+        "attrW": null,
+        "loading": "lazy",
+        "bytes": 795924
+      },
+      {
+        "src": "real_chennai_pooja_unit_1795857021813.jpg",
+        "alt": "",
+        "w": 1200,
+        "h": 896,
+        "attrW": null,
+        "loading": "lazy",
+        "bytes": 884197
+      },
+      {
+        "src": "real_chennai_wardrobe_1795857024068.jpg",
+        "alt": "",
+        "w": 1200,
+        "h": 896,
+        "attrW": null,
+        "loading": "lazy",
+        "bytes": 689849
+      },
+      {
+        "src": "real_chennai_shop_1795857024923.jpg",
+        "alt": "",
+        "w": 1376,
+        "h": 768,
+        "attrW": null,
+        "loading": "lazy",
+        "bytes": 792720
+      },
+      {
+        "src": "luxury_service_kitchen_1796193633594.jpg",
+        "alt": "Luxury contemporary modular kitchen with a veined quartzite waterfall island, fluted walnut base paneling, seamless smoked oak and matte champagne loft cabinets, and a backlit fluted-glass pantry unit",
+        "w": 1376,
+        "h": 768,
+        "attrW": "1200",
+        "loading": "eager",
+        "bytes": 921433
+      },
+      {
+        "src": "luxury_service_wardrobe_1796193681800.jpg",
+        "alt": "",
+        "w": 1376,
+        "h": 768,
+        "attrW": "1200",
+        "loading": "lazy",
+        "bytes": 758966
+      },
+      {
+        "src": "luxury_service_pooja_1796193637181.jpg",
+        "alt": "",
+        "w": 1376,
+        "h": 768,
+        "attrW": "1200",
+        "loading": "lazy",
+        "bytes": 901839
+      },
+      {
+        "src": "luxury_service_living_1796193641559.jpg",
+        "alt": "",
+        "w": 1376,
+        "h": 768,
+        "attrW": "1200",
+        "loading": "lazy",
+        "bytes": 870194
+      },
+      {
+        "src": "luxury_service_bath_1796193711963.jpg",
+        "alt": "",
+        "w": 1376,
+        "h": 768,
+        "attrW": "1200",
+        "loading": "lazy",
+        "bytes": 785340
+      },
+      {
+        "src": "luxury_service_bedroom2_1796193643304.jpg",
+        "alt": "",
+        "w": 1376,
+        "h": 768,
+        "attrW": "1200",
+        "loading": "lazy",
+        "bytes": 744580
+      },
+      {
+        "src": "md_portrait.jpg",
+        "alt": "Managing Director of MN Interiors",
+        "w": 360,
+        "h": 450,
+        "attrW": "360",
+        "loading": "lazy",
+        "bytes": 37298
+      }
+    ],
+    "bgImgs": [
+      {
+        "name": "hero_chennai_home_1795844117606.jpg",
+        "bytes": 765244
+      },
+      {
+        "name": "grand_modern_kitchen_1796188382857.jpg",
+        "bytes": 745157
+      },
+      {
+        "name": "luxury_service_kitchen_1796193633594.jpg",
+        "bytes": 921433
+      },
+      {
+        "name": "real_chennai_pooja_unit_1795857021813.jpg",
+        "bytes": 884197
+      },
+      {
+        "name": "real_chennai_tv_wall_1795857020948.jpg",
+        "bytes": 795924
+      },
+      {
+        "name": "real_chennai_wardrobe_1795857024068.jpg",
+        "bytes": 689849
+      },
+      {
+        "name": "real_chennai_shop_1795857024923.jpg",
+        "bytes": 792720
+      },
+      {
+        "name": "luxury_service_pooja_1796193637181.jpg",
+        "bytes": 901839
+      },
+      {
+        "name": "luxury_service_wardrobe_1796193681800.jpg",
+        "bytes": 758966
+      },
+      {
+        "name": "luxury_service_living_1796193641559.jpg",
+        "bytes": 870194
+      },
+      {
+        "name": "luxury_service_bath_1796193711963.jpg",
+        "bytes": 785340
+      },
+      {
+        "name": "luxury_service_bedroom2_1796193643304.jpg",
+        "bytes": 744580
+      },
+      {
+        "name": "md_portrait.jpg",
+        "bytes": 37298
+      }
+    ],
+    "words": 1160,
+    "ttfb": 147.90000000002328,
+    "dcl": 624.7000000000116,
+    "totalBytes": 9917751,
+    "jsBytes": 203094,
+    "imgBytes": 9692741,
+    "requests": 20,
+    "tapTargetsSmall": [
+      "Call or WhatsApp +91 98403 84824",
+      "Call 098403 84824",
+      "+91 98403 84824",
+      "+91 98403 84824",
+      "Our work",
+      "Services",
+      "Reviews",
+      "FAQ",
+      "Google Maps",
+      "WhatsApp",
+      "Free enquiry"
+    ],
+    "hScroll": false,
+    "lcp": 988,
+    "el": "IMG https://www.mninteriors.org/src/assets/images/hero_chennai_home_1795844117606.jp",
+    "cls": 0.0003880051880821854,
+    "loadMs": 627,
+    "errors": [
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "target": "https://www.mninteriors.org",
+  "robots_url": "https://www.mninteriors.org/robots.txt",
+  "declared": [],
+  "found": [],
+  "checked": [
+    {
+      "url": "https://www.mninteriors.org/sitemap.xml",
+      "query_redacted": false,
+      "source": "common_path",
+      "status_code": null,
+      "kind": null,
+      "valid": false,
+      "error": "URL safety validation failed"
+    },
+    {
+      "url": "https://www.mninteriors.org/sitemap_index.xml",
+      "query_redacted": false,
+      "source": "common_path",
+      "status_code": null,
+      "kind": null,
+      "valid": false,
+      "error": "URL safety validation failed"
+    },
+    {
+      "url": "https://www.mninteriors.org/sitemap-index.xml",
+      "query_redacted": false,
+      "source": "common_path",
+      "status_code": null,
+      "kind": null,
+      "valid": false,
+      "error": "URL safety validation failed"
+    },
+    {
+      "url": "https://www.mninteriors.org/wp-sitemap.xml",
+      "query_redacted": false,
+      "source": "common_path",
+      "status_code": null,
+      "kind": null,
+      "valid": false,
+      "error": "URL safety validation failed"
+    }
+  ],
+  "warnings": [
+    "robots.txt could not be fetched safely"
+  ],
+  "error": null
+}

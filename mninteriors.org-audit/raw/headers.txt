@@ -1,0 +1,20 @@
+HTTP/1.1 200 Connection Established
+
+HTTP/2 103 
+link: <https://fonts.googleapis.com>; rel=preconnect
+
+HTTP/2 200 
+date: Wed, 02 Dec 2026 10:34:48 GMT
+content-type: text/html; charset=utf-8
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=sI%2FddZ7PUkK%2BlKl2E9T%2BIOjQV8MCWPTz0IzYbk2GWT4enkXCq8GvHG6lBYnueIdKNDE6ewH9mKrutSJko4p2E3fWXyzONnz3i3hU7xm2jx8N8oUKl0uEqi5D4lMWo5pV%2Fyi9s8Sf"}]}
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+access-control-allow-origin: *
+cache-control: public, max-age=0, must-revalidate
+x-content-type-options: nosniff
+link: <https://fonts.googleapis.com>; rel="preconnect"
+referrer-policy: strict-origin-when-cross-origin
+server: cloudflare
+cf-cache-status: DYNAMIC
+cf-ray: a639ae63ebc17abc-IAD
+alt-svc: h3=":443"; ma=86400
+

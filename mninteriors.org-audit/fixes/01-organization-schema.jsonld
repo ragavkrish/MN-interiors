@@ -1,0 +1,32 @@
+{
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  "@id": "https://www.mninteriors.org/#business",
+  "name": "MN Interiors",
+  "url": "https://www.mninteriors.org/",
+  "logo": "https://www.mninteriors.org/apple-touch-icon.png",
+  "image": "https://www.mninteriors.org/apple-touch-icon.png",
+  "telephone": "+91-98403-84824",
+  "description": "Interior designers in Kundrathur, Chennai with an in-house woodwork workshop: modular kitchens, wardrobes, pooja rooms, TV units, full home interiors and commercial spaces across Tamil Nadu, with a 10-year warranty.",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "No. 16, Ganapathy Nagar 1st Street, Sriperumbudur Main Road, Kavanur",
+    "addressLocality": "Kundrathur",
+    "addressRegion": "Tamil Nadu",
+    "postalCode": "600089",
+    "addressCountry": "IN"
+  },
+  "areaServed": {
+    "@type": "State",
+    "name": "Tamil Nadu"
+  },
+  "hasMap": "https://www.google.com/maps/search/?api=1&query=MN+INTERIORS+No.16+Ganapathy+Nagar+1st+Street+Kundrathur+Kavanur+Tamil+Nadu+600089",
+  "knowsAbout": [
+    "Modular kitchens",
+    "Wardrobes",
+    "Pooja rooms",
+    "TV units",
+    "Full home interiors",
+    "Commercial interiors"
+  ]
+}
