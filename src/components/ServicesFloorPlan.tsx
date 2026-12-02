@@ -324,10 +324,10 @@ export function ServicesFloorPlan({ onEnquire }: ServicesFloorPlanProps) {
 
         <button
           type="button"
-          className="fp-shops"
-          onClick={() => onEnquire('Shop / Commercial Interiors', 'Shop and commercial interiors')}
+          className="fp-commercial"
+          onClick={() => onEnquire('Commercial Spaces', 'Commercial spaces')}
         >
-          Shops and commercial spaces too <span aria-hidden="true">→</span>
+          Commercial spaces too <span aria-hidden="true">→</span>
         </button>
       </div>
     </div>

@@ -115,7 +115,7 @@ export default function App() {
               </h2>
               <p className="mx-auto max-w-[600px] text-[17px] leading-[1.68] text-[var(--graphite)] max-[680px]:text-[15.5px]">
                 Whether you need a complete 2BHK, 3BHK, or independent house interior, a brand-new
-                kitchen and wardrobes, or neat interiors for your shop, we build it with care.
+                kitchen and wardrobes, or neat interiors for your commercial space, we build it with care.
               </p>
             </div>
 
@@ -134,7 +134,7 @@ export default function App() {
                 <em>finished</em>
               </h2>
               <p className="mx-auto max-w-[620px] text-[17px] leading-[1.68] text-[var(--graphite)] max-[680px]:text-[15.5px]">
-                From independent houses and apartments to shops across Tamil Nadu, our work speaks for
+                From residential spaces like houses and apartments to commercial spaces across Tamil Nadu, our work speaks for
                 itself.
               </p>
             </div>

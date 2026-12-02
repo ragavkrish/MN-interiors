@@ -51,7 +51,7 @@ export type ShowcaseCategory =
   | 'Kitchens'
   | 'Wardrobes'
   | 'Pooja and TV units'
-  | 'Living and shops';
+  | 'Living and commercial';
 
 export interface ShowcaseItem {
   id: string;
@@ -83,7 +83,7 @@ export const SHOWCASE_CATEGORIES: ShowcaseCategory[] = [
   'Kitchens',
   'Wardrobes',
   'Pooja and TV units',
-  'Living and shops',
+  'Living and commercial',
 ];
 
 // Tip: To display your own site photos later, simply replace the imageSrc path on any item below.
@@ -246,12 +246,12 @@ export const WORK_SHOWCASE_ITEMS: ShowcaseItem[] = [
     ],
   },
   {
-    id: 'commercial-shop',
-    title: 'Modern retail shop and display interiors',
-    category: 'Living and shops',
+    id: 'commercial-space',
+    title: 'Modern commercial space and display interiors',
+    category: 'Living and commercial',
     area: 'Tamil Nadu commercial project',
     summary:
-      'Neat, welcoming commercial shop interior featuring a custom fluted-wood billing counter, illuminated built-in wall display shelves, clean ceiling spotlights, and organized floor layout.',
+      'Neat, welcoming commercial space interior featuring a custom fluted-wood billing counter, illuminated built-in wall display shelves, clean ceiling spotlights, and organized floor layout.',
     highlights: [
       'Custom fluted-wood reception and billing counter built in-house',
       'Warm lit wall shelving designed for attractive product display',
@@ -259,8 +259,8 @@ export const WORK_SHOWCASE_ITEMS: ShowcaseItem[] = [
     ],
     imageSrc: '/src/assets/images/real_chennai_shop_1795857024923.jpg',
     imageAlt:
-      'Clean modern retail shop interior in Tamil Nadu with custom fluted wood counter, backlit wooden display shelves, and recessed ceiling spotlights',
-    enquiryScope: 'Shop / Commercial Interiors',
+      'Clean modern commercial space interior in Tamil Nadu with custom fluted wood counter, backlit wooden display shelves, and recessed ceiling spotlights',
+    enquiryScope: 'Commercial Spaces',
     imageWidth: 1376,
     imageHeight: 768,
     details: [
@@ -310,7 +310,7 @@ export const MARQUEE_ITEMS: string[] = [
   '1556+ homes done across Tamil Nadu',
   'Own in-house workshop',
   '10-year warranty',
-  'Homes, kitchens, wardrobes and shops',
+  'Residential and commercial spaces',
   'Call or WhatsApp +91 98403 84824',
   'Free site visit and quote',
 ];
@@ -380,12 +380,12 @@ export const SIGNATURE_ROOMS: RoomScope[] = [
     enquiryScope: 'Pooja Room / TV Unit',
   },
   {
-    tag: 'Homes and shops',
-    title: 'TV units, living and shop interiors',
-    body: 'Architectural TV feature walls combining bookmatched marble and warm timber louvers, backlit crockery display units, false ceilings, complete home interiors, and refined commercial shop interiors.',
+    tag: 'Residential and commercial',
+    title: 'TV units, living and commercial spaces',
+    body: 'Architectural TV feature walls combining bookmatched marble and warm timber louvers, backlit crockery display units, false ceilings, complete home interiors, and refined commercial space interiors.',
     spec: 'Residential and commercial',
     roomLabel: 'Living',
-    shortLabel: 'Living & shops',
+    shortLabel: 'Living & commercial',
     ctaNoun: 'living rooms',
     imageSrc: '/src/assets/images/luxury_service_living_1796193641559.jpg',
     imageAlt:
@@ -440,10 +440,10 @@ export const CHENNAI_BENCHMARKS: ProjectBenchmark[] = [
   },
   {
     location: 'Tamil Nadu commercial space',
-    title: 'Neat and organized shop interiors',
+    title: 'Neat and organized commercial space interiors',
     meta: 'Custom displays, counters and lighting',
     summary:
-      'Full commercial shop interior built for daily customer footfall—clean counters, organized shelving, attractive lighting, and durable finishing delivered right on schedule.',
+      'Full commercial space interior built for daily customer footfall—clean counters, organized shelving, attractive lighting, and durable finishing delivered right on schedule.',
     result: 'Rated 5 ★ for workmanship',
   },
 ];
@@ -461,7 +461,7 @@ export const TESTIMONIALS: Testimonial[] = [
     quote:
       'We are extremely happy with the interior work done for our shop with M.N Interiors. The workmanship, finishing, and overall design were excellent. The team was professional, friendly, and cooperative throughout the project. They understood our requirements and delivered the work beautifully. The shop looks neat, attractive, and well-organized. Highly recommended for anyone looking for quality interior work!',
     name: 'R&D Enterprises',
-    role: 'Commercial shop interiors',
+    role: 'Commercial space interiors',
     source: 'Verified 5 ★ Google review',
   },
   {
@@ -477,7 +477,7 @@ export const FAQS: FaqItem[] = [
   {
     question: 'Where is MN Interiors located, and which areas of Tamil Nadu do you cover?',
     answer:
-      'Our office and workshop are located at No. 16, Ganapathy Nagar 1st Street, Sriperumbudur Main Road, Kundrathur, Kavanur, Tamil Nadu 600089 (open daily until 9:00 PM). We take up residential and shop interior projects across all parts of Tamil Nadu.',
+      'Our office and workshop are located at No. 16, Ganapathy Nagar 1st Street, Sriperumbudur Main Road, Kundrathur, Kavanur, Tamil Nadu 600089 (open daily until 9:00 PM). We take up residential and commercial space projects across all parts of Tamil Nadu.',
   },
   {
     question: 'How can I contact you directly for a quick enquiry?',
@@ -490,9 +490,9 @@ export const FAQS: FaqItem[] = [
       'Yes, completely free. We will visit your site anywhere in Tamil Nadu, take measurements, discuss your ideas and budget, and share a clear room-wise estimate with zero obligation.',
   },
   {
-    question: 'Do you handle both home interiors and commercial shops?',
+    question: 'Do you handle both residential and commercial spaces?',
     answer:
-      'Yes! We handle complete home interiors (2BHK, 3BHK, independent houses), individual requirements like modular kitchens, wardrobes, TV units, and pooja rooms, as well as neat, well-organized shop and commercial interiors.',
+      'Yes! We handle complete home interiors (2BHK, 3BHK, independent houses), individual requirements like modular kitchens, wardrobes, TV units, and pooja rooms, as well as neat, well-organized commercial space interiors.',
   },
   {
     question: 'What does your 10-year warranty cover?',

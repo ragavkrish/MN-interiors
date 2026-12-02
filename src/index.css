@@ -819,8 +819,8 @@ html.mn-intro-playing .hero-enter-rise {
 .fp-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
 .fp-cta { padding: 12px 18px; font-size: 14px; }
 .fp-spec { font-family: var(--fp-sans); font-size: 14px; color: var(--fp-muted); }
-.fp-shops { margin-top: 26px; padding: 0 0 2px; background: none; border: 0; border-bottom: 1px solid currentColor; font-family: var(--fp-sans); font-size: 14px; font-weight: 600; color: var(--fp-ink); cursor: pointer; transition: color 150ms ease-out; }
-@media (hover: hover) and (pointer: fine) { .fp-shops:hover { color: var(--fp-accent); } }
+.fp-commercial { margin-top: 26px; padding: 0 0 2px; background: none; border: 0; border-bottom: 1px solid currentColor; font-family: var(--fp-sans); font-size: 14px; font-weight: 600; color: var(--fp-ink); cursor: pointer; transition: color 150ms ease-out; }
+@media (hover: hover) and (pointer: fine) { .fp-commercial:hover { color: var(--fp-accent); } }
 
 /* ---------- Mobile tabs ---------- */
 .fp-tabs { display: none; }

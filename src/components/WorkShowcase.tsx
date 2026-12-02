@@ -171,11 +171,11 @@ export function WorkShowcase({ onEnquireStyle }: WorkShowcaseProps) {
             <h2 className="ws-h2" data-split>
               Crafted for Tamil Nadu
               <br />
-              <em>homes and shops</em>
+              <em>residential and commercial spaces</em>
             </h2>
           </div>
           <p className="ws-intro" data-reveal>
-            Recent kitchens, wardrobes, pooja units and shop interiors, built in our own Tamil Nadu
+            Recent kitchens, wardrobes, pooja units and commercial spaces, built in our own Tamil Nadu
             workshop and fitted in homes across the city. Tap the dots to see the details.
           </p>
         </div>
@@ -296,7 +296,7 @@ export function WorkShowcase({ onEnquireStyle }: WorkShowcaseProps) {
                 className="btn-pink ws-cta"
                 onClick={() => onEnquireStyle(item.enquiryScope, item.title)}
               >
-                Enquire about a similar {item.enquiryScope.startsWith('Shop') ? 'shop' : 'design'} →
+                Enquire about a similar {item.enquiryScope === 'Commercial Spaces' ? 'space' : 'design'} →
               </button>
             </div>
           </div>

@@ -37,14 +37,14 @@ const NEEDS: { value: string; label: string; hint: string; icon: Icon }[] = [
   { value: 'Modular Kitchen', label: 'Modular kitchen', hint: 'Cabinets, lofts, counters', icon: CookingPot },
   { value: 'Wardrobes and Bedrooms', label: 'Wardrobes and bedrooms', hint: 'Sliding, hinged, lofts', icon: Armchair },
   { value: 'Pooja Room / TV Unit', label: 'Pooja room / TV unit', hint: 'Mandapams, feature walls', icon: TelevisionSimple },
-  { value: 'Shop / Commercial Interiors', label: 'Shop / commercial interiors', hint: 'Counters, displays, lighting', icon: Storefront },
+  { value: 'Commercial Spaces', label: 'Commercial spaces', hint: 'Counters, displays, lighting', icon: Storefront },
 ];
 
 const HOME_TYPES = [
   '2BHK apartment',
   '3BHK apartment',
   'Independent house / villa',
-  'Shop / commercial space',
+  'Commercial space',
   'Home renovation',
 ];
 
