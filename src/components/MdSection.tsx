@@ -41,7 +41,7 @@ export function MdSection({ onOpenEnquiry }: MdSectionProps) {
     <section
       ref={ref}
       id="our-md"
-      className={`mdx band-section w-full bg-[var(--white)] text-[var(--ink)]${inView ? ' mdx-in' : ''}`}
+      className={`mdx band-section w-full bg-[var(--pista-wash)] text-[var(--ink)]${inView ? ' mdx-in' : ''}`}
       aria-labelledby="mdx-heading"
     >
       <div className="container-main mdx-grid">
@@ -66,7 +66,7 @@ export function MdSection({ onOpenEnquiry }: MdSectionProps) {
         </figure>
 
         <div>
-          <p className="eyebrow-label mdx-rv text-[var(--pink)]">A Word From Our MD</p>
+          <p className="eyebrow-label mdx-rv text-[var(--pink-aa)]">A Word From Our MD</p>
           <span className="mdx-mark mdx-rv mdx-d1" aria-hidden="true">
             “
           </span>
