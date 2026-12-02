@@ -15,6 +15,9 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
 export function WorkShowcase({ onEnquireStyle }: WorkShowcaseProps) {
   const items = WORK_SHOWCASE_ITEMS;
   const frameRef = useRef<HTMLDivElement>(null);
+  const mediaRef = useRef<HTMLDivElement>(null);
+  const gsapRef = useRef<typeof import('../lib/gsap') | null>(null);
+  const flightRef = useRef<{ tween: { kill: () => void }; ghost: HTMLImageElement } | null>(null);
   const popRef = useRef<HTMLDivElement>(null);
 
   const [cur, setCur] = useState(0);
@@ -72,6 +75,19 @@ export function WorkShowcase({ onEnquireStyle }: WorkShowcaseProps) {
     return () => cancelAnimationFrame(r);
   }, [det, cur, frame.w, frame.h]);
 
+  // GSAP loads lazily; until it arrives, project switches simply crossfade.
+  useEffect(() => {
+    let alive = true;
+    import('../lib/gsap').then((m) => {
+      if (alive) gsapRef.current = m;
+    });
+    return () => {
+      alive = false;
+      flightRef.current?.tween.kill();
+      flightRef.current?.ghost.remove();
+    };
+  }, []);
+
   // Escape closes an open detail.
   useEffect(() => {
     if (det < 0) return;
@@ -87,9 +103,59 @@ export function WorkShowcase({ onEnquireStyle }: WorkShowcaseProps) {
     setDet((d) => (d === k ? -1 : k));
   };
 
-  const showProject = (i: number) => {
+  /**
+   * The tapped thumbnail grows into the main photo (Flip.fit onto a temporary
+   * copy of the image, placed in the unclipped .ws-media so it can travel from
+   * the thumbnail strip). The real photo crossfades underneath as before.
+   */
+  const flyFromThumb = (i: number, thumb: HTMLElement) => {
+    const g = gsapRef.current;
+    const media = mediaRef.current;
+    const frameEl = frameRef.current;
+    if (!g || !media || !frameEl) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    // A fast second tap interrupts the first flight.
+    flightRef.current?.tween.kill();
+    flightRef.current?.ghost.remove();
+
+    const ghost = document.createElement('img');
+    ghost.src = items[i].imageSrc;
+    ghost.alt = '';
+    ghost.setAttribute('aria-hidden', 'true');
+    ghost.className = 'ws-ghost';
+    const mr = media.getBoundingClientRect();
+    const fr = frameEl.getBoundingClientRect();
+    Object.assign(ghost.style, {
+      left: `${fr.left - mr.left}px`,
+      top: `${fr.top - mr.top}px`,
+      width: `${fr.width}px`,
+      height: `${fr.height}px`,
+    });
+    media.appendChild(ghost);
+
+    // Width/height (not scale) so object-fit: cover never stretches the photo mid-flight.
+    const fromVars = g.Flip.fit(ghost, thumb, { getVars: true }) as object;
+    const tween = g.gsap.from(ghost, {
+      ...fromVars,
+      duration: 0.5,
+      ease: 'mnDrawer',
+      onComplete: () => {
+        g.gsap.to(ghost, {
+          opacity: 0,
+          duration: 0.15,
+          ease: 'none',
+          onComplete: () => ghost.remove(),
+        });
+      },
+    });
+    flightRef.current = { tween, ghost };
+  };
+
+  const showProject = (i: number, thumb?: HTMLElement) => {
     setCalm(true);
     setDet(-1);
+    if (i !== cur && thumb) flyFromThumb(i, thumb);
     setCur(i);
   };
 
@@ -99,23 +165,23 @@ export function WorkShowcase({ onEnquireStyle }: WorkShowcaseProps) {
     <section id="our-work" className="band-section w-full ws-section">
       <div className="container-main">
         {/* Section heading */}
-        <div className="ws-head" data-reveal>
+        <div className="ws-head">
           <div>
-            <p className="ws-eyebrow">Recent work</p>
-            <h2 className="ws-h2">
+            <p className="ws-eyebrow" data-reveal>Recent work</p>
+            <h2 className="ws-h2" data-split>
               Crafted for Tamil Nadu
               <br />
               <em>homes and shops</em>
             </h2>
           </div>
-          <p className="ws-intro">
+          <p className="ws-intro" data-reveal>
             Recent kitchens, wardrobes, pooja units and shop interiors, built in our own Tamil Nadu
             workshop and fitted in homes across the city. Tap the dots to see the details.
           </p>
         </div>
 
         <div className="ws" data-calm={calm ? '1' : '0'}>
-          <div className="ws-media">
+          <div className="ws-media" ref={mediaRef}>
             <div className="ws-frame" ref={frameRef} onClick={() => setDet(-1)}>
               {items.map((p, i) => (
                 <img
@@ -143,7 +209,7 @@ export function WorkShowcase({ onEnquireStyle }: WorkShowcaseProps) {
                         data-on={k === det ? '1' : '0'}
                         aria-pressed={k === det}
                         aria-label={`Detail ${k + 1}: ${d.title}`}
-                        style={{ left: pos.left, top: pos.top, animationDelay: `${200 + k * 70}ms` }}
+                        style={{ left: pos.left, top: pos.top, animationDelay: `${450 + k * 70}ms` }}
                         onClick={(e) => {
                           e.stopPropagation();
                           openDetail(k);
@@ -198,7 +264,7 @@ export function WorkShowcase({ onEnquireStyle }: WorkShowcaseProps) {
                   data-on={i === cur ? '1' : '0'}
                   aria-pressed={i === cur}
                   aria-label={p.title}
-                  onClick={() => showProject(i)}
+                  onClick={(e) => showProject(i, e.currentTarget)}
                 >
                   <img src={p.imageSrc} alt="" loading="lazy" decoding="async" />
                 </button>

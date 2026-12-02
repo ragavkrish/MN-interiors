@@ -275,19 +275,21 @@ export function ServicesFloorPlan({ onEnquire }: ServicesFloorPlanProps) {
 
       <div className="fp-detail" aria-live="polite">
         <div className="fp-photo">
-          {SIGNATURE_ROOMS.map((s, i) => (
-            <img
-              key={s.imageSrc}
-              src={s.imageSrc}
-              alt={i === active ? s.imageAlt : ''}
-              aria-hidden={i === active ? undefined : true}
-              data-on={i === active ? '1' : '0'}
-              width={1200}
-              height={750}
-              loading={i === 0 ? 'eager' : 'lazy'}
-              decoding="async"
-            />
-          ))}
+          <div className="fp-par" data-parallax>
+            {SIGNATURE_ROOMS.map((s, i) => (
+              <img
+                key={s.imageSrc}
+                src={s.imageSrc}
+                alt={i === active ? s.imageAlt : ''}
+                aria-hidden={i === active ? undefined : true}
+                data-on={i === active ? '1' : '0'}
+                width={1200}
+                height={750}
+                loading={i === 0 ? 'eager' : 'lazy'}
+                decoding="async"
+              />
+            ))}
+          </div>
         </div>
 
         <div className="fp-text" key={`${active}-${textKey}`}>

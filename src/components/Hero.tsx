@@ -14,7 +14,7 @@ export function Hero({ onOpenEnquiry }: HeroProps) {
   return (
     <section id="top" className="w-full bg-[var(--ink)] text-[var(--white)]">
       {/* Full-bleed dark editorial hero with completed Tamil Nadu home interior backdrop */}
-      <div className="relative flex min-h-[660px] w-full items-center overflow-hidden bg-[var(--ink)] max-[1000px]:min-h-[580px] max-[680px]:min-h-0">
+      <div data-hero className="relative flex min-h-[660px] w-full items-center overflow-hidden bg-[var(--ink)] max-[1000px]:min-h-[580px] max-[680px]:min-h-0">
         {/* Background Interior Photography + Resilient Fallback */}
         {!bgFailed ? (
           <img
@@ -22,7 +22,8 @@ export function Hero({ onOpenEnquiry }: HeroProps) {
             alt="Completed contemporary Tamil Nadu home living and dining interior crafted by MN Interiors with custom fluted walnut wall paneling and warm cove lighting"
             referrerPolicy="no-referrer"
             onError={() => setBgFailed(true)}
-            className="hero-bg-drift pointer-events-none absolute inset-0 h-full w-full object-cover object-right select-none max-[680px]:object-center"
+            data-hero-bg
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-right select-none max-[680px]:object-center"
           />
         ) : (
           <div
@@ -42,7 +43,7 @@ export function Hero({ onOpenEnquiry }: HeroProps) {
         />
 
         {/* Foreground Content */}
-        <div className="container-main relative z-10 py-[96px] max-[1000px]:py-[76px] max-[680px]:py-[56px]">
+        <div data-hero-content className="container-main relative z-10 py-[96px] max-[1000px]:py-[76px] max-[680px]:py-[56px]">
           <div className="max-w-[680px]">
             {/* Quiet editorial eyebrow with Google rating and homes completed */}
             <p className="eyebrow-label hero-enter-fade mb-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[var(--tint)]">

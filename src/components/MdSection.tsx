@@ -48,14 +48,16 @@ export function MdSection({ onOpenEnquiry }: MdSectionProps) {
         <figure className="mdx-fig mdx-rv">
           <span className="mdx-frame" aria-hidden="true" />
           <div className="mdx-photo">
-            <img
-              src={MD_PROFILE.imageSrc}
-              alt={MD_PROFILE.imageAlt}
-              width={360}
-              height={450}
-              loading="lazy"
-              decoding="async"
-            />
+            <div className="mdx-par" data-parallax>
+              <img
+                src={MD_PROFILE.imageSrc}
+                alt={MD_PROFILE.imageAlt}
+                width={360}
+                height={450}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
           </div>
           <span className="mdx-tag">
             <i aria-hidden="true" />
@@ -68,7 +70,7 @@ export function MdSection({ onOpenEnquiry }: MdSectionProps) {
           <span className="mdx-mark mdx-rv mdx-d1" aria-hidden="true">
             “
           </span>
-          <h2 id="mdx-heading" className="mdx-h2 mdx-rv mdx-d1">
+          <h2 id="mdx-heading" data-split className="mdx-h2">
             {MD_PROFILE.headline} <em>{MD_PROFILE.headlineAccent}</em>
           </h2>
           {MD_PROFILE.message.map((para, i) => (

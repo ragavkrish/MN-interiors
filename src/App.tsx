@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   ArrowRight,
   ChatCircleText,
@@ -31,6 +31,22 @@ export default function App() {
   const [enquiryNote, setEnquiryNote] = useState('');
 
   useScrollReveal();
+
+  // GSAP scroll motion loads after first paint and after the serif font is ready
+  // (SplitText must measure lines in the final font).
+  useEffect(() => {
+    let cleanup: (() => void) | undefined;
+    let cancelled = false;
+    document.fonts.ready
+      .then(() => import('./lib/siteMotion'))
+      .then(({ initSiteMotion }) => {
+        if (!cancelled) cleanup = initSiteMotion();
+      });
+    return () => {
+      cancelled = true;
+      cleanup?.();
+    };
+  }, []);
 
   const openEnquiry = () => {
     setEnquiryScope('');
@@ -89,9 +105,9 @@ export default function App() {
         {/* BAND 4: WARM PAPER SIGNATURE ROOMS 4-UP GRID */}
         <section id="services" className="band-section w-full bg-[var(--white)] text-[var(--ink)]">
           <div className="container-main">
-            <div className="mx-auto max-w-[740px] text-center" data-reveal>
+            <div className="mx-auto max-w-[740px] text-center" data-reveal-group>
               <p className="eyebrow-label text-[var(--pink-aa)]">Services</p>
-              <h2 className="section-h2 text-[var(--ink)]">
+              <h2 data-split className="section-h2 text-[var(--ink)]">
                 Every room
                 <br />
                 <em>made with care</em>
@@ -109,9 +125,9 @@ export default function App() {
         {/* BAND 5: STONE CHENNAI HOMES COMPLETED */}
         <section className="band-section w-full bg-[var(--mist)] text-[var(--ink)]">
           <div className="container-main">
-            <div className="mx-auto max-w-[740px] text-center" data-reveal>
+            <div className="mx-auto max-w-[740px] text-center" data-reveal-group>
               <p className="eyebrow-label text-[var(--pink-aa)]">Across Tamil Nadu</p>
-              <h2 className="section-h2 text-[var(--ink)]">
+              <h2 data-split className="section-h2 text-[var(--ink)]">
                 Homes we have
                 <br />
                 <em>finished</em>
@@ -170,11 +186,11 @@ export default function App() {
         {/* BAND 6: WARM INK VERIFIED GOOGLE REVIEWS */}
         <section id="reviews" className="band-section w-full bg-[var(--ink)] text-[var(--white)]">
           <div className="container-main">
-            <div className="mx-auto max-w-[740px] text-center" data-reveal>
+            <div className="mx-auto max-w-[740px] text-center" data-reveal-group>
               <p className="eyebrow-label text-[var(--tint)]">
                 4.9 ★ on Google · 71 verified reviews
               </p>
-              <h2 className="section-h2 text-[var(--white)]">
+              <h2 data-split className="section-h2 text-[var(--white)]">
                 What our
                 <br />
                 <em>clients say</em>
@@ -234,9 +250,9 @@ export default function App() {
         {/* BAND 7: WARM PAPER FAQ ACCORDION (NATIVE <details>, NARROW 900PX) */}
         <section id="faq" className="band-section w-full bg-[var(--white)] text-[var(--ink)]">
           <div className="container-narrow">
-            <div className="text-center" data-reveal>
+            <div className="text-center" data-reveal-group>
               <p className="eyebrow-label text-[var(--pink-aa)]">Common questions</p>
-              <h2 className="section-h2 text-[var(--ink)]">
+              <h2 data-split className="section-h2 text-[var(--ink)]">
                 Frequently asked
                 <br />
                 <em>questions</em>
@@ -269,11 +285,11 @@ export default function App() {
 
         {/* BAND 8: WARM STONE FINAL CTA BAND */}
         <section className="band-final w-full border-t border-[var(--line)] bg-[var(--mist)] text-[var(--ink)]">
-          <div className="container-narrow text-center" data-reveal>
+          <div className="container-narrow text-center" data-reveal-group>
             <p className="eyebrow-label text-[var(--pink-aa)]">
               Tamil Nadu · Open daily till 9:00 PM
             </p>
-            <h2 className="section-h2-xl text-[var(--ink)]">
+            <h2 data-split className="section-h2-xl text-[var(--ink)]">
               Talk to us about
               <br />
               <em>your home</em>
