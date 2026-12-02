@@ -510,12 +510,12 @@ export const FAQS: FaqItem[] = [
 export const HOMES_DONE = 1556;
 
 /**
- * "Meet our MD" section. Fill in `name` to show it as the signature;
+ * "Meet our MD" section. `name` is shown as the signature;
  * while it is empty the signature reads "Our Managing Director".
  * The message is a draft written from facts already on the site — the MD should approve or rewrite it.
  */
 export const MD_PROFILE = {
-  name: '',
+  name: 'SM Samy',
   role: 'Managing Director, MN Interiors',
   tag: 'Leading MN Interiors for 20+ years',
   headline: 'Every Piece In Your Home Is Made By',
