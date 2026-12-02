@@ -10,6 +10,7 @@ import {
   WhatsappLogo,
 } from '@phosphor-icons/react';
 import { BookingModal } from './components/BookingModal';
+import { BrandMark } from './components/BrandMark';
 import CountUp from './components/CountUp';
 import { Hero } from './components/Hero';
 import { MdSection } from './components/MdSection';
@@ -346,9 +347,13 @@ export default function App() {
             <div className="max-w-[490px]">
               <a
                 href="#top"
-                className="font-display inline-block text-[26px] leading-none font-semibold tracking-[-0.01em] text-[var(--white)]"
+                className="inline-flex items-center gap-3 text-[var(--white)]"
+                aria-label="MN Interiors, back to top"
               >
-                <span className="text-[var(--pink)]">MN</span> Interiors
+                <BrandMark tone="dark" className="h-[52px] w-auto" />
+                <span className="font-display pt-[4px] text-[19px] leading-none font-semibold tracking-[0.2em] uppercase">
+                  Interiors
+                </span>
               </a>
 
               <div className="mt-4 space-y-2.5 text-[15px] leading-[1.6] text-[var(--white)]/80">
