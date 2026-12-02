@@ -1014,11 +1014,7 @@ html.mn-intro-playing .hero-enter-rise {
 /* ============================================================
    MEET OUR MD (editorial)
    ============================================================ */
-.mdx { position: relative; overflow: hidden; }
-.mdx-birds { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
-.mdx-bird { position: absolute; left: 0; top: 0; visibility: hidden; overflow: visible; }
-.mdx-bird path { fill: none; stroke: var(--pista-deep); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
-.mdx-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 7vw, 104px); align-items: center; }
+.mdx-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 7vw, 104px); align-items: center; }
 .mdx-fig { position: relative; margin: 0; padding: 0 22px 22px 0; }
 .mdx-frame { position: absolute; inset: 22px 0 0 22px; border: 1px solid var(--pink); border-radius: 6px; opacity: 0; transform: translate(-10px, -10px); transition: opacity 600ms ease-out 300ms, transform 900ms var(--ease-out) 300ms; }
 .mdx-in .mdx-frame { opacity: 1; transform: none; }
@@ -1039,7 +1035,7 @@ html.mn-intro-playing .hero-enter-rise {
 .mdx-sig svg { display: block; width: 100%; height: 14px; margin-top: 2px; overflow: visible; }
 .mdx-sig path { fill: none; stroke: var(--pink); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1100ms var(--ease-out) 650ms; }
 .mdx-in .mdx-sig path { stroke-dashoffset: 0; }
-.mdx-role { display: block; margin-top: 8px; font-size: 14px; font-weight: 500; color: var(--muted); }
+.mdx-role { display: block; margin-top: 10px; font-size: 17px; font-weight: 600; color: var(--graphite); }
 .mdx-stats { margin-top: 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--pista-line); }
 .mdx-stats div { padding: 18px 18px 0 0; }
 .mdx-stats div + div { padding-left: 18px; border-left: 1px solid var(--pista-line); }

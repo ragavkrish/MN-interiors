@@ -246,7 +246,7 @@ export default function App() {
         </section>
 
         {/* MEET OUR MD: EDITORIAL PORTRAIT + MESSAGE */}
-        <MdSection onOpenEnquiry={openEnquiry} />
+        <MdSection />
 
         {/* BAND 7: WARM PAPER FAQ ACCORDION (NATIVE <details>, NARROW 900PX) */}
         <section id="faq" className="band-section w-full bg-[var(--white)] text-[var(--ink)]">

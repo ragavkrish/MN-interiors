@@ -1,10 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { CONTACT_INFO, HOMES_DONE, MD_PROFILE } from '../data/content';
-import { MdBirds } from './MdBirds';
-
-interface MdSectionProps {
-  onOpenEnquiry: () => void;
-}
 
 /**
  * "Meet our MD" — editorial layout: portrait in an offset terracotta frame,
@@ -12,9 +7,8 @@ interface MdSectionProps {
  * underline, and a strip of proof numbers. Plays one entrance when the
  * section scrolls into view.
  */
-export function MdSection({ onOpenEnquiry }: MdSectionProps) {
+export function MdSection() {
   const ref = useRef<HTMLElement>(null);
-  const photoRef = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
 
   useEffect(() => {
@@ -46,11 +40,10 @@ export function MdSection({ onOpenEnquiry }: MdSectionProps) {
       className={`mdx band-section w-full bg-[var(--pista-wash)] text-[var(--ink)]${inView ? ' mdx-in' : ''}`}
       aria-labelledby="mdx-heading"
     >
-      <MdBirds play={inView} sectionRef={ref} perchRef={photoRef} />
       <div className="container-main mdx-grid">
         <figure className="mdx-fig mdx-rv">
           <span className="mdx-frame" aria-hidden="true" />
-          <div className="mdx-photo" ref={photoRef}>
+          <div className="mdx-photo">
             <div className="mdx-par" data-parallax>
               <img
                 src={MD_PROFILE.imageSrc}
@@ -69,7 +62,7 @@ export function MdSection({ onOpenEnquiry }: MdSectionProps) {
         </figure>
 
         <div>
-          <p className="eyebrow-label mdx-rv text-[var(--pink-aa)]">A Word From Our MD</p>
+          <p className="eyebrow-label mdx-rv text-[var(--pink-aa)]">A Message From Our MD</p>
           <span className="mdx-mark mdx-rv mdx-d1" aria-hidden="true">
             “
           </span>
@@ -92,9 +85,6 @@ export function MdSection({ onOpenEnquiry }: MdSectionProps) {
               </div>
               <span className="mdx-role">{MD_PROFILE.name ? MD_PROFILE.role : 'MN Interiors'}</span>
             </div>
-            <button type="button" onClick={onOpenEnquiry} className="btn-pink btn-md">
-              Book a free site visit
-            </button>
           </div>
 
           <div className="mdx-stats mdx-rv mdx-d4">
