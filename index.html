@@ -30,7 +30,7 @@
       Opening intro ("Blueprint to built"): every piece of the MN Interiors mark is drawn
       as a fine line in its brand colour, in the order a house goes up (roof, chimney,
       window, M, N, INTERIORS, rules), then the solid mark settles in as the lines fade;
-      then the cover lifts. One technique, pure CSS, no animation library, so it starts
+      then the view zooms through the dark window pane into the dark hero. One technique, pure CSS, no animation library, so it starts
       instantly. Plays once per browser session; any tap, scroll or key skips it.
       Reduced motion shows the finished mark and fades out.
       Generated from the brand SVG (on-white version: terracotta + ink) — keep the path data as-is.
@@ -52,9 +52,6 @@
         background-image: radial-gradient(60% 55% at 50% 45%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 70%);
         border-bottom: 1px solid rgba(22, 24, 29, 0.08);
       }
-      #mn-intro .mn-in { transition: transform 800ms cubic-bezier(0.77, 0, 0.175, 1), opacity 400ms ease-out; }
-      #mn-intro.mn-out { transform: translateY(-100%); transition: transform 800ms cubic-bezier(0.77, 0, 0.175, 1); }
-      #mn-intro.mn-out .mn-in { transform: translateY(-12vh); opacity: 0.2; }
       #mn-intro.mn-skip { opacity: 0; transition: opacity 220ms ease-out; pointer-events: none; }
       #mn-intro .mn-logo { display: block; width: clamp(210px, 26vw, 320px); height: auto; overflow: visible; }
       /* Line layer: each outline draws on in its brand colour, then fades as the fill arrives */
@@ -75,8 +72,6 @@
         #mn-intro .mn-fl { opacity: 1; animation: none; }
       }
       @media (prefers-reduced-motion: reduce) {
-        #mn-intro.mn-out { transform: none; opacity: 0; transition: opacity 250ms ease-out; }
-        #mn-intro.mn-out .mn-in { transform: none; }
       }
     </style>
     <noscript><style>#mn-intro { display: none; }</style></noscript>
@@ -106,9 +101,32 @@
           el.classList.add('mn-skip');
           timers = [setTimeout(finish, 230)];
         }
-        // Reveal finishes at ~2.2s; a short hold, then the cover lifts and the hero plays.
-        timers.push(setTimeout(function () { el.classList.add('mn-out'); release(); }, reduced ? 700 : 2450));
-        timers.push(setTimeout(finish, reduced ? 960 : 3250));
+        // Exit "through the window": zoom into the top-left (dark ink) window pane until it
+        // fills the screen, then fade the cover so the dark hero takes over seamlessly.
+        // Transform + opacity only, via the Web Animations API (no library).
+        function exit() {
+          if (done) return;
+          if (reduced || !el.animate) {
+            el.style.transition = 'opacity 250ms ease-out'; el.style.opacity = '0';
+            release(); timers.push(setTimeout(finish, 260));
+            return;
+          }
+          var svg = el.querySelector('svg').getBoundingClientRect();
+          var px = svg.left + (335 / 700) * svg.width;   // pane centre, logo units -> px
+          var py = svg.top + (171 / 660) * svg.height;
+          var pane = (30 / 700) * svg.width;
+          var scale = (2.4 * Math.hypot(innerWidth, innerHeight)) / pane;
+          el.style.transformOrigin = px + 'px ' + py + 'px';
+          el.style.willChange = 'transform, opacity';
+          el.animate([{ transform: 'scale(1)' }, { transform: 'scale(' + scale + ')' }],
+            { duration: 1000, easing: 'cubic-bezier(0.7, 0, 0.84, 0)', fill: 'forwards' });
+          el.animate([{ opacity: 1 }, { opacity: 0 }],
+            { duration: 320, delay: 780, easing: 'ease-out', fill: 'forwards' });
+          timers.push(setTimeout(release, 700)); // hero headline starts rising as the pane takes over
+          timers.push(setTimeout(finish, 1120));
+        }
+        // Reveal finishes at ~2.2s; a short hold, then the exit.
+        timers.push(setTimeout(exit, reduced ? 700 : 2350));
         SKIP.forEach(function (t) { addEventListener(t, skip, { capture: true, passive: true }); });
       })();
     </script>
