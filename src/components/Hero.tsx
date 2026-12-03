@@ -12,9 +12,9 @@ export function Hero({ onOpenEnquiry }: HeroProps) {
   const [bgFailed, setBgFailed] = useState(false);
 
   return (
-    <section id="top" className="w-full bg-[var(--ink)] text-[var(--white)]">
+    <section id="top" className="hero-fold flex w-full flex-col bg-[var(--ink)] text-[var(--white)]">
       {/* Full-bleed dark editorial hero with completed Tamil Nadu home interior backdrop */}
-      <div data-hero className="relative flex min-h-[660px] w-full items-center overflow-hidden bg-[var(--ink)] max-[1000px]:min-h-[580px] max-[680px]:min-h-0">
+      <div data-hero className="relative flex w-full flex-1 items-center overflow-hidden bg-[var(--ink)]">
         {/* Background Interior Photography + Resilient Fallback */}
         {!bgFailed ? (
           <img

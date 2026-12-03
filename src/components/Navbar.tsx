@@ -118,7 +118,7 @@ export function Navbar({ onOpenEnquiry }: NavbarProps) {
           </div>
         </div>
 
-        {/* Mobile dropdown navigation drawer */}
+        {/* Mobile dropdown navigation drawer (absolute: never changes the page's layout) */}
         <AnimatePresence>
           {mobileMenuOpen && (
             <motion.div
@@ -127,7 +127,10 @@ export function Navbar({ onOpenEnquiry }: NavbarProps) {
               animate={{ opacity: 1, y: 0 }}
               exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
               transition={{ duration: 0.18, ease: easeOut }}
-              className="border-t border-[var(--line)] bg-[var(--white)] min-[900px]:hidden"
+              // Overlays the page rather than sitting in flow: an in-flow drawer adds ~315px
+              // above every section, so a link tapped while it is open scrolls to a target
+              // that then jumps up when it closes, landing past the heading.
+              className="absolute inset-x-0 top-full border-y border-[var(--line)] bg-[var(--white)] shadow-[0_16px_32px_-16px_rgba(22,24,29,0.28)] min-[900px]:hidden"
             >
               <div className="container-main py-4">
                 <nav

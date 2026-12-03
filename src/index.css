@@ -33,6 +33,12 @@
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* Layout chrome — keep in step with Navbar.tsx (68px bar + 1px border)
+     and the one-line announcement bar above it (40px). */
+  --nav-h: 69px;
+  --chrome-h: 109px;
+  --band-pad: 108px;
 }
 
 @layer base {
@@ -51,8 +57,11 @@
     overflow-x: hidden;
   }
 
+  /* Anchor jumps land the section's top edge exactly under the sticky nav:
+     no strip of the previous band shows above it. Each band's own top
+     padding provides the breathing room above the heading. */
   section[id] {
-    scroll-margin-top: 84px;
+    scroll-margin-top: var(--nav-h);
   }
 
   h3 {
@@ -146,6 +155,12 @@
 .band-section.band-joined {
   padding-top: clamp(16px, 2.5vw, 32px);
 }
+/* Its heading sits close to the band above, so an anchor jump stops early by
+   the missing padding: the heading lands at the same height as every other
+   band's, and the strip above is the same colour, so no seam shows. */
+.band-section.band-joined[id] {
+  scroll-margin-top: calc(var(--nav-h) + var(--band-pad) - clamp(16px, 2.5vw, 32px));
+}
 
 /* Enlarge the hit area of small inline links without changing how they look */
 .tap-target {
@@ -155,6 +170,17 @@
   content: '';
   position: absolute;
   inset: -11px -6px;
+}
+
+/* Hero + ticker fill the first screen exactly, so the fold lands on the
+   ticker's bottom edge instead of slicing through the stats numbers below.
+   svh: sized to the phone's smallest viewport, so it doesn't jump as the
+   browser's URL bar slides away. When the content is taller than the
+   screen (short laptops, small phones) the hero simply grows and the fold
+   falls across the photo, which reads as natural. */
+.hero-fold {
+  min-height: calc(100vh - var(--chrome-h));
+  min-height: calc(100svh - var(--chrome-h));
 }
 
 /* Hero headline on phones: keep each phrase whole on one line */
@@ -168,8 +194,8 @@
   }
 }
 .band-section {
-  padding-top: 108px;
-  padding-bottom: 108px;
+  padding-top: var(--band-pad);
+  padding-bottom: var(--band-pad);
 }
 
 .band-final {
@@ -178,9 +204,8 @@
 }
 
 @media (max-width: 1000px) {
-  .band-section {
-    padding-top: 84px;
-    padding-bottom: 84px;
+  :root {
+    --band-pad: 84px;
   }
   .band-final {
     padding-top: 90px;
@@ -189,9 +214,8 @@
 }
 
 @media (max-width: 680px) {
-  .band-section {
-    padding-top: 68px;
-    padding-bottom: 68px;
+  :root {
+    --band-pad: 68px;
   }
   .band-final {
     padding-top: 76px;
