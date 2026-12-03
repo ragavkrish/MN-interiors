@@ -1023,12 +1023,11 @@ html.mn-intro-playing .hero-enter-rise {
 .mdx-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; transform: scale(1.12); transition: transform 1400ms var(--ease-out); }
 .mdx-in .mdx-photo { clip-path: inset(0 round 6px); }
 .mdx-in .mdx-photo img { transform: none; }
-.mdx-tag { position: absolute; left: 18px; bottom: 40px; z-index: 2; background: var(--white); color: var(--ink); font-size: 13px; font-weight: 600; padding: 9px 14px; border-radius: 999px; box-shadow: 0 8px 24px rgba(22, 24, 29, 0.14); }
-.mdx-tag i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--pista-deep); margin-right: 8px; vertical-align: 1px; }
 .mdx-mark { display: block; height: 64px; margin: 10px 0 -6px; font: 500 120px/1 'Cormorant Garamond', Georgia, serif; color: var(--pink); }
 .mdx-h2 { margin: 0 0 24px; font: 500 clamp(36px, 4.2vw, 56px)/1.08 'Cormorant Garamond', Georgia, 'Times New Roman', serif; letter-spacing: -0.005em; text-wrap: balance; }
 .mdx-h2 em { font-style: italic; color: var(--pink); }
 .mdx-body { margin: 0 0 16px; font-size: 17px; line-height: 1.72; color: var(--graphite); max-width: 58ch; }
+.mdx-close { margin: 22px 0 0; font: 600 clamp(22px, 2vw, 26px)/1.3 'Cormorant Garamond', Georgia, serif; color: var(--ink); }
 .mdx-foot { margin-top: 30px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 22px; }
 .mdx-sig { display: inline-block; }
 .mdx-sig-name { font: italic 500 40px/1 'Cormorant Garamond', Georgia, serif; color: var(--ink); }
@@ -1036,11 +1035,6 @@ html.mn-intro-playing .hero-enter-rise {
 .mdx-sig path { fill: none; stroke: var(--pink); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1100ms var(--ease-out) 650ms; }
 .mdx-in .mdx-sig path { stroke-dashoffset: 0; }
 .mdx-role { display: block; margin-top: 10px; font-size: 17px; font-weight: 700; color: var(--ink); }
-.mdx-stats { margin-top: 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--pista-line); }
-.mdx-stats div { padding: 18px 18px 0 0; }
-.mdx-stats div + div { padding-left: 18px; border-left: 1px solid var(--pista-line); }
-.mdx-stats b { display: block; font: 500 40px/1 'Cormorant Garamond', Georgia, serif; color: var(--pink); font-variant-numeric: lining-nums; }
-.mdx-stats span { font-size: 13px; color: var(--muted); }
 .mdx-rv { opacity: 0; transform: translateY(14px); transition: opacity 700ms ease-out, transform 900ms var(--ease-out); }
 .mdx-in .mdx-rv { opacity: 1; transform: none; }
 .mdx-in .mdx-d1 { transition-delay: 80ms; }
@@ -1050,7 +1044,6 @@ html.mn-intro-playing .hero-enter-rise {
 @media (max-width: 860px) {
   .mdx-grid { grid-template-columns: minmax(0, 1fr); }
   .mdx-fig { max-width: 440px; }
-  .mdx-stats b { font-size: 32px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .mdx-rv, .mdx-frame, .mdx-photo, .mdx-photo img { transition: opacity 200ms ease !important; transform: none !important; clip-path: none !important; }

@@ -517,13 +517,13 @@ export const HOMES_DONE = 1556;
 export const MD_PROFILE = {
   name: 'SM Samy',
   role: 'Managing Director, MN Interiors',
-  tag: 'Leading MN Interiors for 20+ years',
-  headline: 'Every Piece In Your Home Is Made By',
-  headlineAccent: 'Our Own Team',
+  headline: 'A Message from the',
+  headlineAccent: 'Managing Director',
   message: [
-    'For over 20 years we have designed and built kitchens, wardrobes, pooja rooms and complete homes across Tamil Nadu. All major woodwork is made by our own carpenters in our workshop, checked there, and then fitted carefully in your home.',
-    'That is why we can give you a clear written quote before we start and a 10-year warranty when we finish.',
+    'At MN Interiors, we believe that exceptional interiors are built on quality, trust and attention to detail.',
+    'With over 20 years of experience, our commitment is to deliver thoughtfully designed spaces with superior craftsmanship and lasting value.',
   ],
+  closing: 'Thank you for trusting MN Interiors.',
   imageSrc: '/src/assets/images/md_portrait.jpg',
   imageAlt: 'Managing Director of MN Interiors',
 };

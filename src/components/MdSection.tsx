@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { CONTACT_INFO, HOMES_DONE, MD_PROFILE } from '../data/content';
+import { MD_PROFILE } from '../data/content';
 
 /**
- * "Meet our MD" — editorial layout: portrait in an offset terracotta frame,
- * a large quotation mark, the MD's message, a signature with a hand-drawn
- * underline, and a strip of proof numbers. Plays one entrance when the
- * section scrolls into view.
+ * "A Message from the Managing Director" — editorial layout: portrait in an
+ * offset terracotta frame, a large quotation mark, the MD's message, a
+ * closing thank-you and a signature with a hand-drawn underline. Plays one
+ * entrance when the section scrolls into view.
  */
 export function MdSection() {
   const ref = useRef<HTMLElement>(null);
@@ -55,14 +55,9 @@ export function MdSection() {
               />
             </div>
           </div>
-          <span className="mdx-tag">
-            <i aria-hidden="true" />
-            {MD_PROFILE.tag}
-          </span>
         </figure>
 
         <div>
-          <p className="eyebrow-label mdx-rv text-[var(--pink-aa)]">A Message From Our MD</p>
           <span className="mdx-mark mdx-rv mdx-d1" aria-hidden="true">
             “
           </span>
@@ -74,6 +69,7 @@ export function MdSection() {
               {para}
             </p>
           ))}
+          <p className="mdx-close mdx-rv mdx-d3">{MD_PROFILE.closing}</p>
 
           <div className="mdx-foot mdx-rv mdx-d4">
             <div>
@@ -84,21 +80,6 @@ export function MdSection() {
                 </svg>
               </div>
               <span className="mdx-role">{MD_PROFILE.name ? MD_PROFILE.role : 'MN Interiors'}</span>
-            </div>
-          </div>
-
-          <div className="mdx-stats mdx-rv mdx-d4">
-            <div>
-              <b>20+</b>
-              <span>years in Tamil Nadu</span>
-            </div>
-            <div>
-              <b>{HOMES_DONE}+</b>
-              <span>homes done</span>
-            </div>
-            <div>
-              <b>{CONTACT_INFO.googleRating} ★</b>
-              <span>from {CONTACT_INFO.googleReviewsCount} Google reviews</span>
             </div>
           </div>
         </div>
