@@ -186,12 +186,10 @@ export default function App() {
                 4.9 ★ on Google
               </p>
               <h2 data-split className="section-h2 text-[var(--white)]">
-                What our
-                <br />
-                <em>clients say</em>
+                What our <em>clients say</em>
               </h2>
               <p className="mx-auto max-w-[600px] text-[17px] leading-[1.68] text-[var(--white)]/75 max-[680px]:text-[15.5px]">
-                Real feedback from our clients who trusted MN Interiors with their spaces.
+                Feedback from residential and commercial owners who trusted MN Interiors with their spaces.
               </p>
             </div>
 

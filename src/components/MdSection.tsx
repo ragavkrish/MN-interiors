@@ -75,9 +75,6 @@ export function MdSection() {
             <div>
               <div className="mdx-sig">
                 <span className="mdx-sig-name">{signature}</span>
-                <svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true">
-                  <path pathLength={1} d="M2 9 C 40 3, 80 12, 120 6 S 180 4, 198 8" />
-                </svg>
               </div>
               <span className="mdx-role">{MD_PROFILE.name ? MD_PROFILE.role : 'MN Interiors'}</span>
             </div>

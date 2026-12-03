@@ -315,7 +315,7 @@ export const STATS_BAND: StatItem[] = [
   },
   {
     value: '4.9 ★',
-    caption: 'Google rating',
+    caption: 'Rated by our clients on Google',
     count: { to: 4.9, decimals: 1, finalSuffix: ' ★' },
   },
   {
@@ -325,7 +325,7 @@ export const STATS_BAND: StatItem[] = [
   },
   {
     value: '1556+',
-    caption: 'Projects done',
+    caption: 'Residential and commercial projects completed',
     count: { to: 1556, finalSuffix: '+' },
   },
 ];

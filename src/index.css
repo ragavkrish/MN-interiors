@@ -1031,9 +1031,6 @@ html.mn-intro-playing .hero-enter-rise {
 .mdx-foot { margin-top: 30px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 22px; }
 .mdx-sig { display: inline-block; }
 .mdx-sig-name { font: italic 500 40px/1 'Cormorant Garamond', Georgia, serif; color: var(--ink); }
-.mdx-sig svg { display: block; width: 100%; height: 14px; margin-top: 2px; overflow: visible; }
-.mdx-sig path { fill: none; stroke: var(--pink); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1100ms var(--ease-out) 650ms; }
-.mdx-in .mdx-sig path { stroke-dashoffset: 0; }
 .mdx-role { display: block; margin-top: 10px; font-size: 17px; font-weight: 700; color: var(--ink); }
 .mdx-rv { opacity: 0; transform: translateY(14px); transition: opacity 700ms ease-out, transform 900ms var(--ease-out); }
 .mdx-in .mdx-rv { opacity: 1; transform: none; }
@@ -1047,7 +1044,6 @@ html.mn-intro-playing .hero-enter-rise {
 }
 @media (prefers-reduced-motion: reduce) {
   .mdx-rv, .mdx-frame, .mdx-photo, .mdx-photo img { transition: opacity 200ms ease !important; transform: none !important; clip-path: none !important; }
-  .mdx-sig path { transition: none; stroke-dashoffset: 0; }
 }
 
 /* ===== Enquiry form: 3-step light sheet ===== */
