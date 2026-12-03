@@ -28,10 +28,10 @@ export function useScrollReveal() {
           observer.unobserve(entry.target);
         });
       },
-      { threshold: 0, rootMargin: '0px 0px -12% 0px' },
+      { threshold: 0, rootMargin: '0px 0px -3% 0px' },
     );
 
-    const revealThresholdY = window.innerHeight * 0.92;
+    const revealThresholdY = window.innerHeight * 0.97;
     targets.forEach((el) => {
       const rect = el.getBoundingClientRect();
       if (rect.top < revealThresholdY) {

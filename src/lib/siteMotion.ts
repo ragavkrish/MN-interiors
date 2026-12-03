@@ -23,7 +23,7 @@ export function initSiteMotion(): () => void {
 
       // 1. Section headings — the hero's line-by-line rise, repeated as the site's signature.
       document.querySelectorAll<HTMLElement>('[data-split]').forEach((el) => {
-        const scrollTrigger = { trigger: el, start: 'top 88%', once: true };
+        const scrollTrigger = { trigger: el, start: 'top 97%', once: true };
 
         if (!motion) {
           gsap.from(el, { opacity: 0, duration: 0.3, ease: 'none', scrollTrigger });
