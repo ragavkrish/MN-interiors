@@ -169,13 +169,13 @@ export function WorkShowcase({ onEnquireStyle }: WorkShowcaseProps) {
           <div>
             <p className="ws-eyebrow" data-reveal>Recent work</p>
             <h2 className="ws-h2" data-split>
-              Crafted for Tamil Nadu
+              Crafted for
               <br />
               <em>residential and commercial spaces</em>
             </h2>
           </div>
           <p className="ws-intro" data-reveal>
-            Recent kitchens, wardrobes, pooja units and commercial spaces, built in our own Tamil Nadu
+            Recent kitchens, wardrobes, pooja units and commercial spaces, built in our own
             workshop and fitted in homes across the city. Tap the dots to see the details.
           </p>
         </div>
@@ -278,7 +278,6 @@ export function WorkShowcase({ onEnquireStyle }: WorkShowcaseProps) {
               <span className="ws-tag">{item.category}</span>
             </p>
             <h3 className="ws-title">{item.title}</h3>
-            <p className="ws-area">{item.area}</p>
             <p className="ws-summary">{item.summary}</p>
             <div>
               <ul className="ws-details">

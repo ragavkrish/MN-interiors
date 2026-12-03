@@ -90,15 +90,15 @@ export function MdSection() {
           <div className="mdx-stats mdx-rv mdx-d4">
             <div>
               <b>20+</b>
-              <span>years in Tamil Nadu</span>
+              <span>years</span>
             </div>
             <div>
               <b>{HOMES_DONE}+</b>
-              <span>homes done</span>
+              <span>projects done</span>
             </div>
             <div>
               <b>{CONTACT_INFO.googleRating} ★</b>
-              <span>from {CONTACT_INFO.googleReviewsCount} Google reviews</span>
+              <span>on Google</span>
             </div>
           </div>
         </div>

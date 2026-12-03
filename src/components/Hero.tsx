@@ -45,11 +45,11 @@ export function Hero({ onOpenEnquiry }: HeroProps) {
         {/* Foreground Content */}
         <div data-hero-content className="container-main relative z-10 py-[96px] max-[1000px]:py-[76px] max-[680px]:py-[56px]">
           <div className="max-w-[680px]">
-            {/* Quiet editorial eyebrow with Google rating and homes completed */}
+            {/* Quiet editorial eyebrow with Google rating and projects completed */}
             <p className="eyebrow-label hero-enter-fade mb-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[var(--tint)]">
-              <span>4.9 ★ on Google across 71 reviews</span>
+              <span>4.9 ★ on Google</span>
               <span aria-hidden="true" className="h-3 w-px bg-[var(--white)]/30" />
-              <span>1556+ homes done</span>
+              <span>1556+ projects done</span>
             </p>
 
             {/* Statement entrance: calm Cormorant Garamond serif + italic terracotta line */}
@@ -76,7 +76,7 @@ export function Hero({ onOpenEnquiry }: HeroProps) {
               style={{ animationDelay: '340ms' }}
             >
               Over 20 years of designing and building custom homes and commercial spaces from our
-              own workshop in Tamil Nadu with neat finishing clear pricing and woodwork built to last
+              workshop with neat finishing clear pricing and woodwork built to last
             </p>
 
             {/* Primary & Ghost CTA buttons */}
@@ -114,8 +114,6 @@ export function Hero({ onOpenEnquiry }: HeroProps) {
               className="hero-enter-rise mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[15px] leading-[1.55] text-[var(--white)]/80"
               style={{ animationDelay: '470ms' }}
             >
-              <span>Free site visit across Tamil Nadu</span>
-              <span aria-hidden="true" className="h-3.5 w-px bg-[var(--white)]/25" />
               <span>10 year warranty</span>
               <span aria-hidden="true" className="h-3.5 w-px bg-[var(--white)]/25" />
               <a
@@ -128,7 +126,7 @@ export function Hero({ onOpenEnquiry }: HeroProps) {
                   className="text-[var(--pink)]"
                   aria-hidden="true"
                 />
-                <span>Call {CONTACT_INFO.phoneLocal}</span>
+                <span>{CONTACT_INFO.phoneLocal}</span>
               </a>
             </p>
           </div>
