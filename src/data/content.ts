@@ -56,8 +56,6 @@ export interface ShowcaseItem {
   id: string;
   title: string;
   category: Exclude<ShowcaseCategory, 'All work'>;
-  /** One or two words shown under the project's thumbnail */
-  thumbLabel: string;
   summary: string;
   highlights: string[];
   imageSrc: string;
@@ -91,7 +89,6 @@ export const WORK_SHOWCASE_ITEMS: ShowcaseItem[] = [
   {
     id: 'modular-kitchen',
     title: 'Warm wood and matte modular kitchen',
-    thumbLabel: 'Kitchen',
     category: 'Kitchens',
     summary:
       'Grand modern L-shaped kitchen with a sculptural veined quartz island, warm fluted walnut base drawers, seamless floor-to-ceiling matte loft cabinetry, and crisp concealed under-cabinet lighting.',
@@ -131,7 +128,6 @@ export const WORK_SHOWCASE_ITEMS: ShowcaseItem[] = [
   {
     id: 'tv-wall-display',
     title: 'Backlit TV feature wall and display units',
-    thumbLabel: 'TV wall',
     category: 'Pooja and TV units',
     summary:
       'Living room TV wall finished with a marble-look center panel, fluted warm wood side slats with concealed warm LED strips, floating console drawers, and lit glass display cabinets.',
@@ -170,7 +166,6 @@ export const WORK_SHOWCASE_ITEMS: ShowcaseItem[] = [
   {
     id: 'carved-pooja-unit',
     title: 'Decorative peacock pooja unit',
-    thumbLabel: 'Pooja unit',
     category: 'Pooja and TV units',
     summary:
       'Peaceful home pooja mandapam with matte double doors featuring traditional peacock and diya lattice cutouts, warm golden backlighting, handy storage drawer, and side glass niches for lamps.',
@@ -209,7 +204,6 @@ export const WORK_SHOWCASE_ITEMS: ShowcaseItem[] = [
   {
     id: 'bedroom-wardrobe',
     title: 'Full-height bedroom wardrobes and loft',
-    thumbLabel: 'Wardrobe',
     category: 'Wardrobes',
     summary:
       'Floor-to-ceiling bedroom wardrobes with seamless overhead loft storage, warm matte beige shutters accented by slim wood vertical trims, long easy-grip handles, and calm ceiling cove lighting.',
@@ -248,7 +242,6 @@ export const WORK_SHOWCASE_ITEMS: ShowcaseItem[] = [
   {
     id: 'commercial-space',
     title: 'Modern commercial space and display interiors',
-    thumbLabel: 'Shop',
     category: 'Living and commercial',
     summary:
       'Neat, welcoming commercial space interior featuring a custom fluted-wood billing counter, illuminated built-in wall display shelves, clean ceiling spotlights, and organized floor layout.',
@@ -303,22 +296,37 @@ export const CONTACT_INFO = {
   googleRating: '4.9',
 } as const;
 
+export const MARQUEE_ITEMS: string[] = [
+  '20+ years of craftsmanship',
+  '4.9 ★ Google rated',
+  '1556+ projects done',
+  'Own in-house workshop',
+  '10-year warranty',
+  'Residential and commercial spaces',
+  'Call or WhatsApp +91 98403 84824',
+  'Free site visit and quote',
+];
+
 export const STATS_BAND: StatItem[] = [
   {
     value: '20+',
     caption: 'Years of interior craftsmanship',
+    count: { to: 20, finalSuffix: '+' },
   },
   {
     value: '4.9 ★',
     caption: 'Rated by our clients on Google',
+    count: { to: 4.9, decimals: 1, finalSuffix: ' ★' },
   },
   {
     value: '10 years',
     caption: 'Warranty on our workmanship and woodwork',
+    count: { to: 10, suffix: ' years' },
   },
   {
     value: '1556+',
     caption: 'Residential and commercial projects completed',
+    count: { to: 1556, finalSuffix: '+' },
   },
 ];
 
@@ -387,7 +395,7 @@ export const SIGNATURE_ROOMS: RoomScope[] = [
     imageSrc: '/src/assets/images/luxury_service_bath_1796193711963.jpg',
     imageAlt:
       'Luxury spa-style contemporary bathroom with a floating fluted teak double vanity, veined marble countertop, twin backlit mirrors, brushed brass taps, and a frameless glass rain shower enclosure',
-    enquiryScope: 'Bathroom or Single Room',
+    enquiryScope: 'Full Home Interiors',
   },
   {
     tag: 'Guest & study suites',
@@ -458,12 +466,12 @@ export const FAQS: FaqItem[] = [
   {
     question: 'Where is MN Interiors located, and which areas do you cover?',
     answer:
-      'Our office and workshop are located at No. 16, Ganapathy Nagar 1st Street, Sriperumbudur Main Road, Kundrathur, Kavanur 600089 (open daily until 9:00 PM). We take up residential and commercial space projects across Tamil Nadu.',
+      'Our office and workshop are located at No. 16, Ganapathy Nagar 1st Street, Sriperumbudur Main Road, Kundrathur, Kavanur 600089 (open daily until 9:00 PM). We take up residential and commercial space projects across the region.',
   },
   {
     question: 'How can I contact you directly for a quick enquiry?',
     answer:
-      'You can call or WhatsApp us directly on +91 98403 84824, or use any "Get a free quote" button on this page to send us your details. We will get back to you promptly.',
+      'You can call or WhatsApp us directly on +91 98403 84824 (098403 84824), or click any "Get a free quote" button on this page to send us your details. We will get back to you promptly.',
   },
   {
     question: 'Is the site visit and estimate really free?',
@@ -498,8 +506,8 @@ export const HOMES_DONE = 1556;
 export const MD_PROFILE = {
   name: 'SM Samy',
   role: 'Managing Director, MN Interiors',
-  headline: 'A message from our managing director.',
-  headlineAccent: '',
+  headline: 'A Message from the',
+  headlineAccent: 'Managing Director',
   message: [
     'At MN Interiors, we believe that exceptional interiors are built on quality, trust and attention to detail.',
     'With over 20 years of experience, our commitment is to deliver thoughtfully designed spaces with superior craftsmanship and lasting value.',

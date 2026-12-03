@@ -40,7 +40,7 @@ export function Navbar({ onOpenEnquiry }: NavbarProps) {
           className="tap-target whitespace-nowrap font-semibold text-[var(--white)] underline decoration-[var(--pink)] decoration-2 underline-offset-4 tabular-nums transition-colors hover:text-[var(--tint)]"
         >
           <span className="max-[560px]:hidden">Call or WhatsApp {CONTACT_INFO.phoneDisplay}</span>
-          <span className="min-[561px]:hidden">Call {CONTACT_INFO.phoneDisplay}</span>
+          <span className="min-[561px]:hidden">Call {CONTACT_INFO.phoneLocal}</span>
         </a>
       </div>
 

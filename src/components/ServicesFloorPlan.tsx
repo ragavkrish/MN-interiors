@@ -3,7 +3,7 @@ import { SIGNATURE_ROOMS } from '../data/content';
 import { responsiveImg } from '../lib/img';
 
 interface ServicesFloorPlanProps {
-  onEnquire: (scope: string, title?: string) => void;
+  onEnquire: (scope: string, title: string) => void;
 }
 
 /*
@@ -281,7 +281,7 @@ export function ServicesFloorPlan({ onEnquire }: ServicesFloorPlanProps) {
 
         <p className="fp-hint">
           <i aria-hidden="true" />
-          <span className="say-touch">Tap</span><span className="say-pointer">Click</span> a room to see what we build there
+          Tap a room to see what we build there
         </p>
       </div>
 
@@ -315,7 +315,7 @@ export function ServicesFloorPlan({ onEnquire }: ServicesFloorPlanProps) {
             <button
               type="button"
               className="btn-pink fp-cta"
-              onClick={() => onEnquire(room.enquiryScope)}
+              onClick={() => onEnquire(room.enquiryScope, room.title)}
             >
               Get a quote for {room.ctaNoun}
             </button>
@@ -326,7 +326,7 @@ export function ServicesFloorPlan({ onEnquire }: ServicesFloorPlanProps) {
         <button
           type="button"
           className="fp-commercial tap-target"
-          onClick={() => onEnquire('Commercial Spaces')}
+          onClick={() => onEnquire('Commercial Spaces', 'Commercial spaces')}
         >
           Commercial spaces too <span aria-hidden="true">→</span>
         </button>

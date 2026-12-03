@@ -186,8 +186,8 @@
   inset: -11px -6px;
 }
 
-/* The hero fills the first screen exactly, so the fold lands on its bottom
-   edge instead of slicing through the stats numbers below.
+/* Hero + ticker fill the first screen exactly, so the fold lands on the
+   ticker's bottom edge instead of slicing through the stats numbers below.
    svh: sized to the phone's smallest viewport, so it doesn't jump as the
    browser's URL bar slides away. When the content is taller than the
    screen (short laptops, small phones) the hero simply grows and the fold
@@ -264,51 +264,34 @@
   }
 }
 
-/* Hero scrim: clear over the room, warm espresso only along the bottom where the text sits */
-.hero-scrim {
+/* Hero directional architectural scrim: warm espresso so the walnut and lamp light stay warm */
+.hero-scrim-side {
   background: linear-gradient(
-    180deg,
-    rgba(30, 22, 17, 0.28) 0%,
-    rgba(30, 22, 17, 0) 26%,
-    rgba(30, 22, 17, 0.1) 46%,
-    rgba(30, 22, 17, 0.72) 74%,
-    rgba(30, 22, 17, 0.9) 100%
+    90deg,
+    rgba(30, 22, 17, 0.9) 0%,
+    rgba(30, 22, 17, 0.76) 44%,
+    rgba(30, 22, 17, 0.34) 74%,
+    rgba(30, 22, 17, 0.12) 100%
   );
 }
 
-/* Phones: the text block covers more of the photo, so the darkening starts higher */
-@media (max-width: 680px) {
-  .hero-scrim {
-    background: linear-gradient(
-      180deg,
-      rgba(30, 22, 17, 0.2) 0%,
-      rgba(30, 22, 17, 0.05) 18%,
-      rgba(30, 22, 17, 0.62) 42%,
-      rgba(30, 22, 17, 0.86) 62%,
-      rgba(30, 22, 17, 0.92) 100%
-    );
-  }
+.hero-scrim-edge {
+  background: linear-gradient(
+    180deg,
+    rgba(30, 22, 17, 0.42) 0%,
+    rgba(30, 22, 17, 0) 45%,
+    rgba(30, 22, 17, 0.74) 100%
+  );
 }
 
-.hero-rating {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 14px;
-  border-radius: 999px;
-  background: rgba(22, 18, 15, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--white);
-  backdrop-filter: blur(6px);
-}
-.hero-rating svg {
-  color: var(--brass);
-}
-@media (max-width: 680px) {
-  .hero-rating {
-    align-self: flex-start;
+@media (max-width: 900px) {
+  .hero-scrim-side {
+    background: linear-gradient(
+      180deg,
+      rgba(30, 22, 17, 0.88) 0%,
+      rgba(30, 22, 17, 0.78) 55%,
+      rgba(30, 22, 17, 0.9) 100%
+    );
   }
 }
 
@@ -456,6 +439,28 @@
 @media (max-width: 340px) {
   .btn-nav-mobile {
     padding: 9px 11px;
+  }
+}
+
+/* Marquee Ticker */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 44s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
   }
 }
 
@@ -932,15 +937,6 @@ html.mn-intro-playing .hero-enter-rise {
     background: var(--fp-ink);
   }
   .fp-tabs-ind[data-ready='1'] { transition: transform 250ms var(--fp-ease), width 250ms var(--fp-ease); }
-  /* On phones the tab row is the one picker: the miniature plan and its hint go,
-     and the row fades at its right edge so it reads as scrollable */
-  .fp-svg, .fp-hint { display: none; }
-  .fp-tabs {
-    margin-bottom: 4px;
-    padding-right: 40px;
-    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent);
-    mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent);
-  }
 }
 
 @media (max-width: 600px) {
@@ -1037,15 +1033,14 @@ html.mn-intro-playing .hero-enter-rise {
 
 /* Thumbnails */
 .ws-thumbs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
-.ws-thumbs button { display: flex; flex-direction: column; gap: 6px; padding: 0; border: 0; background: none; cursor: pointer; text-align: left; transition: transform 160ms var(--ws-ease); }
-.ws-thumb-img { position: relative; display: block; aspect-ratio: 4 / 3; border-radius: 4px; overflow: hidden; background: var(--ws-stone); opacity: 0.55; transition: opacity 200ms ease-out; }
-.ws-thumb-img img { width: 100%; height: 100%; object-fit: cover; }
-.ws-thumb-cap { font-family: var(--ws-sans); font-size: 13px; font-weight: 500; line-height: 1.2; color: var(--ws-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ws-thumbs button[data-on='1'] .ws-thumb-img { opacity: 1; }
-.ws-thumbs button[data-on='1'] .ws-thumb-cap { color: var(--ws-ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--ws-accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.ws-thumbs button { position: relative; aspect-ratio: 4 / 3; padding: 0; border: 0; border-radius: 4px; overflow: hidden; cursor: pointer; background: var(--ws-stone); opacity: 0.55; transition: opacity 200ms ease-out, transform 160ms var(--ws-ease); }
+.ws-thumbs button img { width: 100%; height: 100%; object-fit: cover; }
+.ws-thumbs button::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--ws-accent); transform: scaleX(0); transform-origin: left; transition: transform 300ms var(--ws-ease); }
+.ws-thumbs button[data-on='1'] { opacity: 1; }
+.ws-thumbs button[data-on='1']::after { transform: none; }
 .ws-thumbs button:active { transform: scale(0.97); }
 .ws-thumbs button:focus-visible { outline: 2px solid var(--ws-accent); outline-offset: 2px; }
-@media (hover: hover) and (pointer: fine) { .ws-thumbs button:hover .ws-thumb-img { opacity: 0.9; } }
+@media (hover: hover) and (pointer: fine) { .ws-thumbs button:hover { opacity: 0.9; } }
 
 /* Side panel (re-mounts per project, so its lines rise in) */
 .ws-side > * { animation: ws-rise 450ms var(--ws-ease) both; }
@@ -1297,60 +1292,6 @@ html.mn-intro-playing .hero-enter-rise {
   box-shadow: 0 0 0 3px rgba(181, 83, 47, 0.22);
 }
 
-.enq-input[aria-invalid='true'] {
-  border-color: #b3261e;
-}
-
-.enq-error {
-  margin-top: 6px;
-  font-size: 14px;
-  line-height: 1.4;
-  color: #b3261e;
-}
-
-/* Fixed +91 country code in front of the mobile field. */
-.enq-tel {
-  position: relative;
-}
-.enq-tel > span {
-  position: absolute;
-  left: 14px;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--graphite);
-  pointer-events: none;
-}
-.enq-tel .enq-input {
-  padding-left: 52px;
-}
-
-/* Answer already given (from a tile on the page or step 1), editable in place. */
-.enq-chosen {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 10px 12px 10px 14px;
-  border-radius: 10px;
-  background: var(--mist);
-  font-size: 15px;
-  font-weight: 600;
-}
-.enq-chosen button {
-  flex-shrink: 0;
-  min-height: 36px;
-  padding: 0 10px;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--pink-aa);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
-}
-
 .enq-back {
   display: inline-flex;
   align-items: center;
@@ -1388,11 +1329,4 @@ html.mn-intro-playing .hero-enter-rise {
   .enq-progress b {
     transition: none;
   }
-}
-
-/* Say "Tap" on touch screens and "Click" with a mouse or trackpad */
-.say-pointer { display: none; }
-@media (hover: hover) and (pointer: fine) {
-  .say-touch { display: none; }
-  .say-pointer { display: inline; }
 }
