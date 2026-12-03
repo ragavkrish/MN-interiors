@@ -321,7 +321,9 @@
   justify-content: center;
   gap: 8px;
   background-color: var(--pink);
-  color: var(--tint);
+  /* Off-white, not --tint: tint on terracotta is 4.10:1 and fails AA for
+     button-size text; --white is 4.74:1 (6.64:1 on hover). */
+  color: var(--white);
   font-family: 'Manrope', system-ui, sans-serif;
   font-weight: 600;
   border-radius: 10px;

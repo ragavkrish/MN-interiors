@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { MD_PROFILE } from '../data/content';
+import { responsiveImg } from '../lib/img';
 
 /**
  * "A Message from the Managing Director" — editorial layout: portrait in an
@@ -46,7 +47,7 @@ export function MdSection() {
           <div className="mdx-photo">
             <div className="mdx-par" data-parallax>
               <img
-                src={MD_PROFILE.imageSrc}
+                {...responsiveImg(MD_PROFILE.imageSrc, '(max-width: 900px) calc(100vw - 40px), 440px')}
                 alt={MD_PROFILE.imageAlt}
                 width={360}
                 height={450}

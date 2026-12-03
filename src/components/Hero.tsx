@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowRight, ChatCircleText, PhoneCall, WhatsappLogo } from '@phosphor-icons/react';
 import { CONTACT_INFO, MARQUEE_ITEMS } from '../data/content';
+import { responsiveImg } from '../lib/img';
 
 interface HeroProps {
   onOpenEnquiry: () => void;
@@ -18,7 +19,8 @@ export function Hero({ onOpenEnquiry }: HeroProps) {
         {/* Background Interior Photography + Resilient Fallback */}
         {!bgFailed ? (
           <img
-            src={HERO_BG_IMAGE}
+            {...responsiveImg(HERO_BG_IMAGE, '100vw')}
+            fetchPriority="high"
             alt="Completed contemporary Tamil Nadu home living and dining interior crafted by MN Interiors with custom fluted walnut wall paneling and warm cove lighting"
             referrerPolicy="no-referrer"
             onError={() => setBgFailed(true)}

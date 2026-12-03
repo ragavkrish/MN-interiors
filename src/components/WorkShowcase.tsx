@@ -1,5 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { WORK_SHOWCASE_ITEMS } from '../data/content';
+import { responsiveImg } from '../lib/img';
+
+const FRAME_SIZES = '(max-width: 900px) calc(100vw - 40px), 760px';
 
 interface WorkShowcaseProps {
   onEnquireStyle: (scope: string, projectTitle: string) => void;
@@ -120,7 +123,11 @@ export function WorkShowcase({ onEnquireStyle }: WorkShowcaseProps) {
     flightRef.current?.ghost.remove();
 
     const ghost = document.createElement('img');
-    ghost.src = items[i].imageSrc;
+    // Same file the frame loads (shared cache), not the original JPEG.
+    const img = responsiveImg(items[i].imageSrc, FRAME_SIZES);
+    if (img.srcSet) ghost.srcset = img.srcSet;
+    if (img.sizes) ghost.sizes = img.sizes;
+    ghost.src = img.src;
     ghost.alt = '';
     ghost.setAttribute('aria-hidden', 'true');
     ghost.className = 'ws-ghost';
@@ -185,7 +192,7 @@ export function WorkShowcase({ onEnquireStyle }: WorkShowcaseProps) {
               {items.map((p, i) => (
                 <img
                   key={p.id}
-                  src={p.imageSrc}
+                  {...responsiveImg(p.imageSrc, FRAME_SIZES)}
                   alt={i === cur ? p.imageAlt : ''}
                   aria-hidden={i === cur ? undefined : true}
                   data-on={i === cur ? '1' : '0'}
@@ -265,7 +272,7 @@ export function WorkShowcase({ onEnquireStyle }: WorkShowcaseProps) {
                   aria-label={p.title}
                   onClick={(e) => showProject(i, e.currentTarget)}
                 >
-                  <img src={p.imageSrc} alt="" loading="lazy" decoding="async" />
+                  <img {...responsiveImg(p.imageSrc, '140px')} alt="" loading="lazy" decoding="async" />
                 </button>
               ))}
             </div>

@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import { SIGNATURE_ROOMS } from '../data/content';
+import { responsiveImg } from '../lib/img';
 
 interface ServicesFloorPlanProps {
   onEnquire: (scope: string, title: string) => void;
@@ -290,7 +291,7 @@ export function ServicesFloorPlan({ onEnquire }: ServicesFloorPlanProps) {
             {SIGNATURE_ROOMS.map((s, i) => (
               <img
                 key={s.imageSrc}
-                src={s.imageSrc}
+                {...responsiveImg(s.imageSrc, '(max-width: 900px) calc(100vw - 40px), 470px')}
                 alt={i === active ? s.imageAlt : ''}
                 aria-hidden={i === active ? undefined : true}
                 data-on={i === active ? '1' : '0'}

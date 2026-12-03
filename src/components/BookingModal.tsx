@@ -14,6 +14,24 @@ import {
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { CONTACT_INFO } from '../data/content';
 
+const FOCUSABLE =
+  'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+/** Visible, tabbable controls inside `root`, in DOM order. Radio groups keep only the checked (or first) radio. */
+function getFocusable(root: HTMLElement): HTMLElement[] {
+  const seenRadioGroups = new Set<string>();
+  return Array.from(root.querySelectorAll<HTMLElement>(FOCUSABLE)).filter((el) => {
+    if (el.getClientRects().length === 0 && !(el instanceof HTMLInputElement)) return false;
+    if (el instanceof HTMLInputElement && el.type === 'radio') {
+      const group = root.querySelectorAll<HTMLInputElement>(`input[type="radio"][name="${el.name}"]`);
+      const pick = Array.from(group).find((r) => r.checked) ?? group[0];
+      if (seenRadioGroups.has(el.name) || el !== pick) return false;
+      seenRadioGroups.add(el.name);
+    }
+    return true;
+  });
+}
+
 interface BookingModalProps {
   isOpen: boolean;
   initialScope?: string;
@@ -71,6 +89,9 @@ export function BookingModal({
   const [error, setError] = useState<string | null>(null);
   const [confirmation, setConfirmation] = useState<EnquiryConfirmation | null>(null);
   const advanceTimer = useRef<number | undefined>(undefined);
+  const overlayRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const returnFocusTo = useRef<HTMLElement | null>(null);
   const reduceMotion = useReducedMotion();
 
   const scopeLabel = NEEDS.find((n) => n.value === scope)?.label ?? scope;
@@ -89,10 +110,56 @@ export function BookingModal({
     return () => window.clearTimeout(advanceTimer.current);
   }, [isOpen, initialScope]);
 
+  // While open, everything behind the dialog is inert: no clicks, no Tab stops,
+  // hidden from screen readers. On close, focus goes back to whatever opened it.
+  useEffect(() => {
+    if (!isOpen) return;
+    returnFocusTo.current = document.activeElement as HTMLElement | null;
+    const overlay = overlayRef.current;
+    const siblings = overlay?.parentElement
+      ? Array.from(overlay.parentElement.children).filter(
+          (el): el is HTMLElement => el !== overlay && el instanceof HTMLElement && !el.inert,
+        )
+      : [];
+    siblings.forEach((el) => (el.inert = true));
+    return () => {
+      siblings.forEach((el) => (el.inert = false));
+      returnFocusTo.current?.focus({ preventScroll: true });
+    };
+  }, [isOpen]);
+
+  // Each step (and the confirmation) replaces the controls under focus, so move
+  // focus to the new step's first control rather than letting it fall to <body>.
+  useEffect(() => {
+    if (!isOpen) return;
+    const frame = requestAnimationFrame(() => {
+      const panel = panelRef.current;
+      if (!panel) return;
+      const first = getFocusable(panel).find((el) => !el.classList.contains('enq-close'));
+      (first ?? panel).focus({ preventScroll: true });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [isOpen, step, confirmation]);
+
   useEffect(() => {
     if (!isOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
+      // Keep Tab cycling inside the dialog.
+      if (e.key === 'Tab' && panelRef.current) {
+        const items = getFocusable(panelRef.current);
+        if (items.length === 0) return;
+        const first = items[0];
+        const last = items[items.length - 1];
+        const active = document.activeElement;
+        if (e.shiftKey && (active === first || !panelRef.current.contains(active))) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && (active === last || !panelRef.current.contains(active))) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
@@ -170,6 +237,7 @@ export function BookingModal({
       {isOpen && (
         <motion.div
           key="enquiry-overlay"
+          ref={overlayRef}
           className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--ink-overlay)] p-4 backdrop-blur-xs"
           role="dialog"
           aria-modal="true"
@@ -180,7 +248,9 @@ export function BookingModal({
           exit={{ opacity: 0, transition: { duration: 0.15, ease: easeOut } }}
         >
           <motion.div
-            className="enq-modal max-h-[92vh] w-full max-w-[560px] overflow-y-auto rounded-[20px] bg-[var(--white)] p-[32px] text-[var(--ink)] max-[680px]:px-[20px] max-[680px]:py-[24px]"
+            ref={panelRef}
+            tabIndex={-1}
+            className="enq-modal outline-none max-h-[92vh] w-full max-w-[560px] overflow-y-auto rounded-[20px] bg-[var(--white)] p-[32px] text-[var(--ink)] max-[680px]:px-[20px] max-[680px]:py-[24px]"
             onClick={(e) => e.stopPropagation()}
             initial={
               reduceMotion
