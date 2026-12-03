@@ -65,6 +65,10 @@
   section[id] {
     scroll-margin-top: var(--nav-h);
   }
+  /* Logo / back-to-top links return to the very top, announcement bar included */
+  section#top {
+    scroll-margin-top: var(--chrome-h);
+  }
 
   h3 {
     text-wrap: balance;
@@ -166,6 +170,10 @@
 }
 .band-section.band-joined[id] {
   scroll-margin-top: calc(var(--nav-h) + var(--land-gap) - clamp(16px, 2.5vw, 32px));
+}
+/* Its heading has no 12px top margin like .section-h2; match the others' landing */
+.band-section.ws-section[id] {
+  scroll-margin-top: calc(var(--nav-h) + var(--land-gap) + 12px - var(--band-pad));
 }
 
 /* Enlarge the hit area of small inline links without changing how they look */
