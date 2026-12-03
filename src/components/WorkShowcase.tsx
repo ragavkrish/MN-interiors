@@ -167,8 +167,7 @@ export function WorkShowcase({ onEnquireStyle }: WorkShowcaseProps) {
         {/* Section heading */}
         <div className="ws-head">
           <div>
-            <p className="ws-eyebrow" data-reveal>Recent work</p>
-            <h2 className="ws-h2" data-split>
+            <h2 className="ws-h2" data-split style={{ marginTop: 0 }}>
               Crafted for
               <br />
               <em>residential and commercial spaces</em>
