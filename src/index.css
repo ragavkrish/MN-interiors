@@ -39,6 +39,8 @@
   --nav-h: 69px;
   --chrome-h: 109px;
   --band-pad: 108px;
+  /* Space left above a heading after a nav jump */
+  --land-gap: clamp(24px, 2.4vw, 36px);
 }
 
 @layer base {
@@ -155,11 +157,15 @@
 .band-section.band-joined {
   padding-top: clamp(16px, 2.5vw, 32px);
 }
-/* Its heading sits close to the band above, so an anchor jump stops early by
-   the missing padding: the heading lands at the same height as every other
-   band's, and the strip above is the same colour, so no seam shows. */
+/* Nav jumps skip most of a band's top padding: that space separates bands
+   while scrolling, but after a jump it only pushes the content below the
+   fold. The heading lands --land-gap under the nav; the strip above it is
+   still the band's own colour, so no other section shows. */
+.band-section[id] {
+  scroll-margin-top: calc(var(--nav-h) + var(--land-gap) - var(--band-pad));
+}
 .band-section.band-joined[id] {
-  scroll-margin-top: calc(var(--nav-h) + var(--band-pad) - clamp(16px, 2.5vw, 32px));
+  scroll-margin-top: calc(var(--nav-h) + var(--land-gap) - clamp(16px, 2.5vw, 32px));
 }
 
 /* Enlarge the hit area of small inline links without changing how they look */
