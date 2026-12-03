@@ -170,7 +170,7 @@ export function WorkShowcase({ onEnquireStyle }: WorkShowcaseProps) {
             <h2 className="ws-h2" data-split style={{ marginTop: 0 }}>
               Crafted for
               <br />
-              <em>residential and commercial spaces</em>
+              <em>residential and <span className="whitespace-nowrap">commercial spaces</span></em>
             </h2>
           </div>
           <p className="ws-intro" data-reveal>

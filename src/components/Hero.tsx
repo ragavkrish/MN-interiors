@@ -72,7 +72,7 @@ export function Hero({ onOpenEnquiry }: HeroProps) {
             </h1>
 
             <p
-              className="hero-enter-rise mt-6 max-w-[560px] text-[17px] leading-[1.68] font-normal text-[var(--white)]/85 max-[680px]:text-[15.5px]"
+              className="hero-enter-rise mt-6 max-w-[560px] text-[17px] leading-[1.68] font-normal text-[var(--white)]/85 max-[680px]:text-[16px]"
               style={{ animationDelay: '340ms' }}
             >
               Over 20 years of designing and building custom homes and commercial spaces from our
@@ -118,7 +118,7 @@ export function Hero({ onOpenEnquiry }: HeroProps) {
               <span aria-hidden="true" className="h-3.5 w-px bg-[var(--white)]/25" />
               <a
                 href={CONTACT_INFO.phoneHref}
-                className="inline-flex items-center gap-1.5 font-semibold text-[var(--white)] underline decoration-[var(--pink)] decoration-2 underline-offset-4 transition-colors hover:text-[var(--tint)] tabular-nums"
+                className="tap-target inline-flex items-center gap-1.5 font-semibold text-[var(--white)] underline decoration-[var(--pink)] decoration-2 underline-offset-4 transition-colors hover:text-[var(--tint)] tabular-nums"
               >
                 <PhoneCall
                   size={15}

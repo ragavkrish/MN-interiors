@@ -104,16 +104,15 @@ export default function App() {
         <WorkShowcase onEnquireStyle={handleEnquireStyle} />
 
         {/* BAND 4: WARM PAPER SIGNATURE ROOMS 4-UP GRID */}
-        <section id="services" className="band-section w-full bg-[var(--white)] text-[var(--ink)]">
+        <section id="services" className="band-section band-joined w-full bg-[var(--white)] text-[var(--ink)]">
           <div className="container-main">
             <div className="mx-auto max-w-[740px] text-center" data-reveal-group>
-              <p className="eyebrow-label text-[var(--pink-aa)]">Services</p>
               <h2 data-split className="section-h2 text-[var(--ink)]">
                 Every room
                 <br />
                 <em>made with care</em>
               </h2>
-              <p className="mx-auto max-w-[600px] text-[17px] leading-[1.68] text-[var(--graphite)] max-[680px]:text-[15.5px]">
+              <p className="mx-auto max-w-[600px] text-[17px] leading-[1.68] text-[var(--graphite)] max-[680px]:text-[16px]">
                 Whether you need a complete 2BHK, 3BHK, or independent house interior, a brand-new
                 kitchen and wardrobes, or neat interiors for your commercial space, we build it with care.
               </p>
@@ -128,11 +127,9 @@ export default function App() {
           <div className="container-main">
             <div className="mx-auto max-w-[740px] text-center" data-reveal-group>
               <h2 data-split className="section-h2 text-[var(--ink)]">
-                Homes we have
-                <br />
-                <em>finished</em>
+                Homes we have <em>finished</em>
               </h2>
-              <p className="mx-auto max-w-[620px] text-[17px] leading-[1.68] text-[var(--graphite)] max-[680px]:text-[15.5px]">
+              <p className="mx-auto max-w-[620px] text-[17px] leading-[1.68] text-[var(--graphite)] max-[680px]:text-[16px]">
                 From residential spaces like houses and apartments to commercial spaces, our work speaks for
                 itself.
               </p>
@@ -149,7 +146,7 @@ export default function App() {
                     }`}
                   >
                     <div>
-                      <h3 className="font-display text-[26px] leading-[1.15] font-semibold tracking-[-0.01em] text-[var(--ink)]">
+                      <h3 className="font-display text-[clamp(22px,2.1vw,26px)] leading-[1.15] font-semibold tracking-[-0.01em] text-[var(--ink)] min-[1001px]:min-h-[2.3em]">
                         {project.title}
                       </h3>
 
@@ -157,7 +154,7 @@ export default function App() {
                         {project.meta}
                       </p>
 
-                      <p className="mt-4 text-[15px] leading-[1.68] text-[var(--graphite)]">
+                      <p className="mt-4 text-[16px] leading-[1.65] text-[var(--graphite)]">
                         {project.summary}
                       </p>
                     </div>
@@ -182,13 +179,10 @@ export default function App() {
         <section id="reviews" className="band-section w-full bg-[var(--ink)] text-[var(--white)]">
           <div className="container-main">
             <div className="mx-auto max-w-[740px] text-center" data-reveal-group>
-              <p className="eyebrow-label text-[var(--tint)]">
-                4.9 ★ on Google
-              </p>
               <h2 data-split className="section-h2 text-[var(--white)]">
                 What our <em>clients say</em>
               </h2>
-              <p className="mx-auto max-w-[600px] text-[17px] leading-[1.68] text-[var(--white)]/75 max-[680px]:text-[15.5px]">
+              <p className="mx-auto max-w-[600px] text-[17px] leading-[1.68] text-[var(--white)]/75 max-[680px]:text-[16px]">
                 Feedback from residential and commercial owners who trusted MN Interiors with their spaces.
               </p>
             </div>
@@ -215,7 +209,7 @@ export default function App() {
                         ))}
                       </div>
 
-                      <p className="mt-5 text-[15.5px] leading-[1.72] text-[var(--white)]/85">
+                      <p className="mt-5 text-[16px] leading-[1.72] tracking-[0.005em] text-[var(--white)]/85">
                         &ldquo;{t.quote}&rdquo;
                       </p>
                     </div>
@@ -224,8 +218,8 @@ export default function App() {
                       <p className="font-display text-[22px] leading-[1.2] font-semibold tracking-[-0.01em] text-[var(--white)]">
                         {t.name}
                       </p>
-                      <p className="mt-1 text-[14.5px] text-[var(--white)]/70">{t.role}</p>
-                      <p className="mt-1.5 text-[13.5px] font-medium text-[var(--tint)]">
+                      <p className="mt-1 text-[14px] text-[var(--white)]/70">{t.role}</p>
+                      <p className="mt-1.5 text-[14px] font-medium text-[var(--tint)]">
                         {t.source}
                       </p>
                     </div>
@@ -243,7 +237,6 @@ export default function App() {
         <section id="faq" className="band-section w-full bg-[var(--white)] text-[var(--ink)]">
           <div className="container-narrow">
             <div className="text-center" data-reveal-group>
-              <p className="eyebrow-label text-[var(--pink-aa)]">Common questions</p>
               <h2 data-split className="section-h2 text-[var(--ink)]">
                 Frequently asked
                 <br />
@@ -278,20 +271,17 @@ export default function App() {
         {/* BAND 8: WARM STONE FINAL CTA BAND */}
         <section className="band-final w-full border-t border-[var(--line)] bg-[var(--mist)] text-[var(--ink)]">
           <div className="container-narrow text-center" data-reveal-group>
-            <p className="eyebrow-label text-[var(--pink-aa)]">
-              Open daily till 9:00 PM
-            </p>
             <h2 data-split className="section-h2-xl text-[var(--ink)]">
               Talk to us about
               <br />
               <em>your home</em>
             </h2>
-            <p className="mx-auto max-w-[600px] text-[17px] leading-[1.68] text-[var(--graphite)] max-[680px]:text-[15.5px]">
+            <p className="mx-auto max-w-[600px] text-[17px] leading-[1.68] text-[var(--graphite)] max-[680px]:text-[16px]">
               Send us a quick enquiry for a free site visit, or call and
               WhatsApp us directly on{' '}
               <a
                 href={CONTACT_INFO.phoneHref}
-                className="font-semibold text-[var(--ink)] underline decoration-[var(--pink)] decoration-2 underline-offset-4 tabular-nums transition-colors hover:text-[var(--pink-aa)]"
+                className="tap-target font-semibold text-[var(--ink)] underline decoration-[var(--pink)] decoration-2 underline-offset-4 tabular-nums transition-colors hover:text-[var(--pink-aa)]"
               >
                 {CONTACT_INFO.phoneDisplay}
               </a>
@@ -324,9 +314,7 @@ export default function App() {
               </a>
             </div>
 
-            <p className="mt-6 text-[15px] text-[var(--muted)]">
-              {CONTACT_INFO.addressLine1}, {CONTACT_INFO.addressLine2} · {CONTACT_INFO.hours}
-            </p>
+            <p className="mt-6 text-[15px] text-[var(--muted)]">{CONTACT_INFO.hours}</p>
           </div>
         </section>
       </main>
@@ -334,7 +322,7 @@ export default function App() {
       {/* BAND 9: WARM INK FOOTER WITH FULL REAL ADDRESS, PHONE, WHATSAPP & DIRECTIONS */}
       <footer className="w-full border-t border-[var(--line-dark)] bg-[var(--ink)] py-14 text-[var(--white)]">
         <div className="container-main">
-          <div className="flex flex-wrap items-start justify-between gap-10 border-b border-[var(--line-dark)] pb-10">
+          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-16 gap-y-8 border-b border-[var(--line-dark)] pb-10 max-[760px]:grid-cols-1">
             <div className="max-w-[490px]">
               <a
                 href="#top"
@@ -359,7 +347,8 @@ export default function App() {
                     <strong className="font-semibold text-[var(--white)]">
                       Office and workshop:
                     </strong>{' '}
-                    {CONTACT_INFO.addressLine1}, {CONTACT_INFO.addressLine2}
+                    {CONTACT_INFO.addressLine1},{' '}
+                    <span className="whitespace-nowrap">{CONTACT_INFO.addressLine2}</span>
                   </span>
                 </p>
 
@@ -373,7 +362,7 @@ export default function App() {
                   <span>
                     <a
                       href={CONTACT_INFO.phoneHref}
-                      className="font-semibold text-[var(--white)] tabular-nums hover:text-[var(--tint)]"
+                      className="tap-target font-semibold text-[var(--white)] tabular-nums hover:text-[var(--tint)]"
                     >
                       {CONTACT_INFO.phoneDisplay}
                     </a>
@@ -394,28 +383,28 @@ export default function App() {
               </div>
             </div>
 
-            <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-6">
+            <nav aria-label="Footer navigation" className="grid grid-cols-2 gap-x-12 max-[760px]:gap-x-8">
               <a
                 href="#our-work"
-                className="text-[15px] font-medium text-[var(--white)]/80 transition-colors duration-150 hover:text-[var(--white)]"
+                className="inline-flex min-h-[44px] items-center text-[15px] font-medium text-[var(--white)]/80 transition-colors duration-150 hover:text-[var(--white)]"
               >
                 Our work
               </a>
               <a
                 href="#services"
-                className="text-[15px] font-medium text-[var(--white)]/80 transition-colors duration-150 hover:text-[var(--white)]"
+                className="inline-flex min-h-[44px] items-center text-[15px] font-medium text-[var(--white)]/80 transition-colors duration-150 hover:text-[var(--white)]"
               >
                 Services
               </a>
               <a
                 href="#reviews"
-                className="text-[15px] font-medium text-[var(--white)]/80 transition-colors duration-150 hover:text-[var(--white)]"
+                className="inline-flex min-h-[44px] items-center text-[15px] font-medium text-[var(--white)]/80 transition-colors duration-150 hover:text-[var(--white)]"
               >
                 Reviews
               </a>
               <a
                 href="#faq"
-                className="text-[15px] font-medium text-[var(--white)]/80 transition-colors duration-150 hover:text-[var(--white)]"
+                className="inline-flex min-h-[44px] items-center text-[15px] font-medium text-[var(--white)]/80 transition-colors duration-150 hover:text-[var(--white)]"
               >
                 FAQ
               </a>
@@ -423,7 +412,7 @@ export default function App() {
                 href={CONTACT_INFO.mapsHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[15px] font-medium text-[var(--white)]/80 transition-colors duration-150 hover:text-[var(--white)]"
+                className="inline-flex min-h-[44px] items-center text-[15px] font-medium text-[var(--white)]/80 transition-colors duration-150 hover:text-[var(--white)]"
               >
                 Google Maps
               </a>
@@ -431,14 +420,14 @@ export default function App() {
                 href={CONTACT_INFO.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[15px] font-medium text-[var(--white)]/80 transition-colors duration-150 hover:text-[var(--white)]"
+                className="inline-flex min-h-[44px] items-center text-[15px] font-medium text-[var(--white)]/80 transition-colors duration-150 hover:text-[var(--white)]"
               >
                 WhatsApp
               </a>
               <button
                 type="button"
                 onClick={openEnquiry}
-                className="cursor-pointer text-[15px] font-medium text-[var(--white)]/80 transition-colors duration-150 hover:text-[var(--white)]"
+                className="inline-flex min-h-[44px] cursor-pointer items-center text-left text-[15px] font-medium text-[var(--white)]/80 transition-colors duration-150 hover:text-[var(--white)]"
               >
                 Free enquiry
               </button>

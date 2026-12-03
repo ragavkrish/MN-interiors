@@ -32,15 +32,15 @@ export function Navbar({ onOpenEnquiry }: NavbarProps) {
   return (
     <>
       {/* One-line warm ink announcement bar with real rating and clickable phone */}
-      <div className="w-full bg-[var(--ink)] px-4 py-[10px] text-center text-[13.5px] leading-[1.45] text-[var(--white)]/85">
-        <span>
-          20+ years · 4.9 ★ Google rated —{' '}
-        </span>
+      <div className="w-full bg-[var(--ink)] px-4 py-[10px] text-center text-[14px] leading-[1.45] text-[var(--white)]/85">
+        <span className="max-[560px]:hidden">20+ years · 4.9 ★ Google rated —{' '}</span>
+        <span className="min-[561px]:hidden">4.9 ★ Google ·{' '}</span>
         <a
           href={CONTACT_INFO.phoneHref}
-          className="font-semibold text-[var(--white)] underline decoration-[var(--pink)] decoration-2 underline-offset-4 tabular-nums transition-colors hover:text-[var(--tint)]"
+          className="tap-target whitespace-nowrap font-semibold text-[var(--white)] underline decoration-[var(--pink)] decoration-2 underline-offset-4 tabular-nums transition-colors hover:text-[var(--tint)]"
         >
-          Call or WhatsApp {CONTACT_INFO.phoneDisplay}
+          <span className="max-[560px]:hidden">Call or WhatsApp {CONTACT_INFO.phoneDisplay}</span>
+          <span className="min-[561px]:hidden">Call {CONTACT_INFO.phoneLocal}</span>
         </a>
       </div>
 

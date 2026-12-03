@@ -254,7 +254,7 @@ export function BookingModal({
                   </div>
                 </div>
 
-                <p className="mt-4 text-[15px] leading-[1.6] text-[var(--graphite)]">
+                <p className="mt-4 text-[16px] leading-[1.6] text-[var(--graphite)]">
                   For the fastest reply, send these details to us on WhatsApp, or call{' '}
                   <a
                     href={CONTACT_INFO.phoneHref}
@@ -401,7 +401,7 @@ export function BookingModal({
                           className="enq-input tabular-nums"
                         />
                       </div>
-                      <p className="text-[13.5px] text-[var(--muted)]">
+                      <p className="text-[14px] text-[var(--muted)]">
                         {scopeLabel} · {homeType} · {area.trim()}
                       </p>
                     </div>
@@ -440,7 +440,7 @@ export function BookingModal({
                   </button>
                 </div>
 
-                <p className="mt-4 text-center text-[13.5px] text-[var(--muted)]">
+                <p className="mt-4 text-center text-[14px] text-[var(--muted)]">
                   Prefer to talk? Call{' '}
                   <a href={CONTACT_INFO.phoneHref} className="font-semibold text-[var(--ink)] underline underline-offset-4 tabular-nums">
                     {CONTACT_INFO.phoneLocal}
