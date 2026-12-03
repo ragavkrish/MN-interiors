@@ -127,14 +127,13 @@ export default function App() {
         <section className="band-section w-full bg-[var(--mist)] text-[var(--ink)]">
           <div className="container-main">
             <div className="mx-auto max-w-[740px] text-center" data-reveal-group>
-              <p className="eyebrow-label text-[var(--pink-aa)]">Across Tamil Nadu</p>
               <h2 data-split className="section-h2 text-[var(--ink)]">
                 Homes we have
                 <br />
                 <em>finished</em>
               </h2>
               <p className="mx-auto max-w-[620px] text-[17px] leading-[1.68] text-[var(--graphite)] max-[680px]:text-[15.5px]">
-                From residential spaces like houses and apartments to commercial spaces across Tamil Nadu, our work speaks for
+                From residential spaces like houses and apartments to commercial spaces, our work speaks for
                 itself.
               </p>
             </div>
@@ -150,12 +149,7 @@ export default function App() {
                     }`}
                   >
                     <div>
-                      <div className="flex items-center gap-2 text-[13.5px] font-semibold text-[var(--pink-aa)]">
-                        <MapPin size={15} weight="fill" aria-hidden="true" />
-                        <span>{project.location}</span>
-                      </div>
-
-                      <h3 className="font-display mt-3 text-[26px] leading-[1.15] font-semibold tracking-[-0.01em] text-[var(--ink)]">
+                      <h3 className="font-display text-[26px] leading-[1.15] font-semibold tracking-[-0.01em] text-[var(--ink)]">
                         {project.title}
                       </h3>
 
@@ -189,7 +183,7 @@ export default function App() {
           <div className="container-main">
             <div className="mx-auto max-w-[740px] text-center" data-reveal-group>
               <p className="eyebrow-label text-[var(--tint)]">
-                4.9 ★ on Google · 71 verified reviews
+                4.9 ★ on Google
               </p>
               <h2 data-split className="section-h2 text-[var(--white)]">
                 What our
@@ -197,8 +191,7 @@ export default function App() {
                 <em>clients say</em>
               </h2>
               <p className="mx-auto max-w-[600px] text-[17px] leading-[1.68] text-[var(--white)]/75 max-[680px]:text-[15.5px]">
-                Real feedback from Tamil Nadu homeowners and business owners who trusted MN Interiors
-                with their spaces.
+                Real feedback from our clients who trusted MN Interiors with their spaces.
               </p>
             </div>
 
@@ -288,7 +281,7 @@ export default function App() {
         <section className="band-final w-full border-t border-[var(--line)] bg-[var(--mist)] text-[var(--ink)]">
           <div className="container-narrow text-center" data-reveal-group>
             <p className="eyebrow-label text-[var(--pink-aa)]">
-              Tamil Nadu · Open daily till 9:00 PM
+              Open daily till 9:00 PM
             </p>
             <h2 data-split className="section-h2-xl text-[var(--ink)]">
               Talk to us about
@@ -296,7 +289,7 @@ export default function App() {
               <em>your home</em>
             </h2>
             <p className="mx-auto max-w-[600px] text-[17px] leading-[1.68] text-[var(--graphite)] max-[680px]:text-[15.5px]">
-              Send us a quick enquiry for a free site visit anywhere in Tamil Nadu, or call and
+              Send us a quick enquiry for a free site visit, or call and
               WhatsApp us directly on{' '}
               <a
                 href={CONTACT_INFO.phoneHref}
@@ -398,8 +391,7 @@ export default function App() {
                     aria-hidden="true"
                   />
                   <span>
-                    {CONTACT_INFO.hours} · 4.9 ★ Google rated ({CONTACT_INFO.googleReviewsCount}{' '}
-                    reviews)
+                    {CONTACT_INFO.hours} · 4.9 ★ Google rated
                   </span>
                 </p>
               </div>
@@ -457,7 +449,7 @@ export default function App() {
           </div>
 
           <div className="mt-7 flex flex-wrap items-center justify-between gap-4 text-[14px] text-[var(--white)]/70">
-            <p>© 2026 MN Interiors, Tamil Nadu. Over 20 years of craftsmanship.</p>
+            <p>© 2026 MN Interiors. Over 20 years of craftsmanship.</p>
             <p>
               {CONTACT_INFO.website} · 10-year warranty ·{' '}
               <span className="text-[var(--white)]/85">

@@ -34,7 +34,7 @@ export function Navbar({ onOpenEnquiry }: NavbarProps) {
       {/* One-line warm ink announcement bar with real rating and clickable phone */}
       <div className="w-full bg-[var(--ink)] px-4 py-[10px] text-center text-[13.5px] leading-[1.45] text-[var(--white)]/85">
         <span>
-          20+ years in Tamil Nadu · 4.9 ★ Google rated (71 reviews) —{' '}
+          20+ years · 4.9 ★ Google rated —{' '}
         </span>
         <a
           href={CONTACT_INFO.phoneHref}

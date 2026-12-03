@@ -25,7 +25,6 @@ export interface RoomScope {
 }
 
 export interface ProjectBenchmark {
-  location: string;
   title: string;
   meta: string;
   summary: string;
@@ -57,7 +56,6 @@ export interface ShowcaseItem {
   id: string;
   title: string;
   category: Exclude<ShowcaseCategory, 'All work'>;
-  area: string;
   summary: string;
   highlights: string[];
   imageSrc: string;
@@ -92,11 +90,10 @@ export const WORK_SHOWCASE_ITEMS: ShowcaseItem[] = [
     id: 'modular-kitchen',
     title: 'Warm wood and matte modular kitchen',
     category: 'Kitchens',
-    area: 'Tamil Nadu',
     summary:
       'Grand modern L-shaped kitchen with a sculptural veined quartz island, warm fluted walnut base drawers, seamless floor-to-ceiling matte loft cabinetry, and crisp concealed under-cabinet lighting.',
     highlights: [
-      'Waterproof plywood cabinets suited for Tamil Nadu humidity',
+      'Waterproof plywood cabinets suited for humid weather',
       'Full overhead loft storage with smooth soft-close drawers',
       'Veined quartz island and counter with warm under-cabinet strip lighting',
     ],
@@ -132,7 +129,6 @@ export const WORK_SHOWCASE_ITEMS: ShowcaseItem[] = [
     id: 'tv-wall-display',
     title: 'Backlit TV feature wall and display units',
     category: 'Pooja and TV units',
-    area: 'Porur, Tamil Nadu',
     summary:
       'Living room TV wall finished with a marble-look center panel, fluted warm wood side slats with concealed warm LED strips, floating console drawers, and lit glass display cabinets.',
     highlights: [
@@ -171,7 +167,6 @@ export const WORK_SHOWCASE_ITEMS: ShowcaseItem[] = [
     id: 'carved-pooja-unit',
     title: 'Decorative peacock pooja unit',
     category: 'Pooja and TV units',
-    area: 'Tamil Nadu',
     summary:
       'Peaceful home pooja mandapam with matte double doors featuring traditional peacock and diya lattice cutouts, warm golden backlighting, handy storage drawer, and side glass niches for lamps.',
     highlights: [
@@ -210,7 +205,6 @@ export const WORK_SHOWCASE_ITEMS: ShowcaseItem[] = [
     id: 'bedroom-wardrobe',
     title: 'Full-height bedroom wardrobes and loft',
     category: 'Wardrobes',
-    area: 'Anna Nagar, Tamil Nadu',
     summary:
       'Floor-to-ceiling bedroom wardrobes with seamless overhead loft storage, warm matte beige shutters accented by slim wood vertical trims, long easy-grip handles, and calm ceiling cove lighting.',
     highlights: [
@@ -249,7 +243,6 @@ export const WORK_SHOWCASE_ITEMS: ShowcaseItem[] = [
     id: 'commercial-space',
     title: 'Modern commercial space and display interiors',
     category: 'Living and commercial',
-    area: 'Tamil Nadu commercial project',
     summary:
       'Neat, welcoming commercial space interior featuring a custom fluted-wood billing counter, illuminated built-in wall display shelves, clean ceiling spotlights, and organized floor layout.',
     highlights: [
@@ -301,13 +294,12 @@ export const CONTACT_INFO = {
   hours: 'Open daily · Closes 9:00 PM',
   website: 'mninterior.in',
   googleRating: '4.9',
-  googleReviewsCount: 71,
 } as const;
 
 export const MARQUEE_ITEMS: string[] = [
-  '20+ years in Tamil Nadu',
-  '4.9 ★ Google rated (71 reviews)',
-  '1556+ homes done across Tamil Nadu',
+  '20+ years of craftsmanship',
+  '4.9 ★ Google rated',
+  '1556+ projects done',
   'Own in-house workshop',
   '10-year warranty',
   'Residential and commercial spaces',
@@ -318,12 +310,12 @@ export const MARQUEE_ITEMS: string[] = [
 export const STATS_BAND: StatItem[] = [
   {
     value: '20+',
-    caption: 'Years of interior craftsmanship in Tamil Nadu',
+    caption: 'Years of interior craftsmanship',
     count: { to: 20, finalSuffix: '+' },
   },
   {
     value: '4.9 ★',
-    caption: 'Google rating across 71 verified reviews',
+    caption: 'Google rating',
     count: { to: 4.9, decimals: 1, finalSuffix: ' ★' },
   },
   {
@@ -333,7 +325,7 @@ export const STATS_BAND: StatItem[] = [
   },
   {
     value: '1556+',
-    caption: 'Homes done across Tamil Nadu',
+    caption: 'Projects done',
     count: { to: 1556, finalSuffix: '+' },
   },
 ];
@@ -422,7 +414,6 @@ export const SIGNATURE_ROOMS: RoomScope[] = [
 
 export const CHENNAI_BENCHMARKS: ProjectBenchmark[] = [
   {
-    location: 'Tamil Nadu residential project',
     title: 'Complete family home interiors',
     meta: 'Kitchen, wardrobes, TV wall and pooja unit',
     summary:
@@ -431,7 +422,6 @@ export const CHENNAI_BENCHMARKS: ProjectBenchmark[] = [
     featured: true,
   },
   {
-    location: 'Porur, Tamil Nadu',
     title: 'Practical 3BHK apartment',
     meta: 'Full home interiors · Designed to budget',
     summary:
@@ -439,7 +429,6 @@ export const CHENNAI_BENCHMARKS: ProjectBenchmark[] = [
     result: '100% within agreed budget',
   },
   {
-    location: 'Tamil Nadu commercial space',
     title: 'Neat and organized commercial space interiors',
     meta: 'Custom displays, counters and lighting',
     summary:
@@ -475,9 +464,9 @@ export const TESTIMONIALS: Testimonial[] = [
 
 export const FAQS: FaqItem[] = [
   {
-    question: 'Where is MN Interiors located, and which areas of Tamil Nadu do you cover?',
+    question: 'Where is MN Interiors located, and which areas do you cover?',
     answer:
-      'Our office and workshop are located at No. 16, Ganapathy Nagar 1st Street, Sriperumbudur Main Road, Kundrathur, Kavanur, Tamil Nadu 600089 (open daily until 9:00 PM). We take up residential and commercial space projects across all parts of Tamil Nadu.',
+      'Our office and workshop are located at No. 16, Ganapathy Nagar 1st Street, Sriperumbudur Main Road, Kundrathur, Kavanur 600089 (open daily until 9:00 PM). We take up residential and commercial space projects across the region.',
   },
   {
     question: 'How can I contact you directly for a quick enquiry?',
@@ -487,7 +476,7 @@ export const FAQS: FaqItem[] = [
   {
     question: 'Is the site visit and estimate really free?',
     answer:
-      'Yes, completely free. We will visit your site anywhere in Tamil Nadu, take measurements, discuss your ideas and budget, and share a clear room-wise estimate with zero obligation.',
+      'Yes, completely free. We will visit your site, take measurements, discuss your ideas and budget, and share a clear room-wise estimate with zero obligation.',
   },
   {
     question: 'Do you handle both residential and commercial spaces?',
@@ -497,7 +486,7 @@ export const FAQS: FaqItem[] = [
   {
     question: 'What does your 10-year warranty cover?',
     answer:
-      'Our 10-year warranty covers workmanship and core woodwork against manufacturing defects, peeling, or structural issues under normal use. Since we are permanently based in Tamil Nadu, you can reach us easily whenever you need support.',
+      'Our 10-year warranty covers workmanship and core woodwork against manufacturing defects, peeling, or structural issues under normal use. Since we have our own permanent office and workshop, you can reach us easily whenever you need support.',
   },
   {
     question: 'Can we visit your workshop before finalizing?',
@@ -506,7 +495,7 @@ export const FAQS: FaqItem[] = [
   },
 ];
 
-/** Completed homes figure used across the site */
+/** Completed projects figure used across the site */
 export const HOMES_DONE = 1556;
 
 /**
