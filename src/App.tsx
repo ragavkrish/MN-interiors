@@ -378,8 +378,7 @@ export default function App() {
                       className="font-semibold text-[var(--white)] tabular-nums hover:text-[var(--tint)]"
                     >
                       {CONTACT_INFO.phoneDisplay}
-                    </a>{' '}
-                    <span className="text-[var(--white)]/65">({CONTACT_INFO.phoneLocal})</span>
+                    </a>
                   </span>
                 </p>
 
