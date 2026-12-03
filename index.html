@@ -47,7 +47,9 @@
     </script>
     <style>
       .mn-intro-off #mn-intro { display: none; }
+      /* --k compresses the whole drawing (authored at ~2.2s) so the intro is over in about 1.2s */
       #mn-intro {
+        --k: 0.36;
         position: fixed; inset: 0; z-index: 2147483000;
         display: grid; place-items: center; padding: 24px;
         background: #F5F0E9; cursor: pointer;
@@ -62,19 +64,17 @@
         fill: none; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round;
         stroke-dasharray: 1 1; stroke-dashoffset: 1;
         animation:
-          mn-draw 0.9s cubic-bezier(0.65, 0, 0.35, 1) var(--d) forwards,
-          mn-line-out 450ms ease-out var(--o) forwards;
+          mn-draw calc(0.9s * var(--k)) cubic-bezier(0.65, 0, 0.35, 1) calc(var(--d) * var(--k)) forwards,
+          mn-line-out calc(450ms * var(--k)) ease-out calc(var(--o) * var(--k)) forwards;
       }
       /* Fill layer: the solid mark settles in over its own outline */
-      #mn-intro .mn-fl { opacity: 0; animation: mn-fill 600ms cubic-bezier(0.23, 1, 0.32, 1) var(--f) forwards; }
+      #mn-intro .mn-fl { opacity: 0; animation: mn-fill calc(600ms * var(--k)) cubic-bezier(0.23, 1, 0.32, 1) calc(var(--f) * var(--k)) forwards; }
       @keyframes mn-draw { to { stroke-dashoffset: 0; } }
       @keyframes mn-line-out { to { opacity: 0; } }
       @keyframes mn-fill { to { opacity: 1; } }
       @media (prefers-reduced-motion: reduce) {
         #mn-intro .mn-ln { display: none; }
         #mn-intro .mn-fl { opacity: 1; animation: none; }
-      }
-      @media (prefers-reduced-motion: reduce) {
       }
     </style>
     <noscript><style>#mn-intro { display: none; }</style></noscript>
@@ -122,14 +122,14 @@
           el.style.transformOrigin = px + 'px ' + py + 'px';
           el.style.willChange = 'transform, opacity';
           el.animate([{ transform: 'scale(1)' }, { transform: 'scale(' + scale + ')' }],
-            { duration: 1000, easing: 'cubic-bezier(0.7, 0, 0.84, 0)', fill: 'forwards' });
+            { duration: 460, easing: 'cubic-bezier(0.7, 0, 0.84, 0)', fill: 'forwards' });
           el.animate([{ opacity: 1 }, { opacity: 0 }],
-            { duration: 320, delay: 780, easing: 'ease-out', fill: 'forwards' });
-          timers.push(setTimeout(release, 700)); // hero headline starts rising as the pane takes over
-          timers.push(setTimeout(finish, 1120));
+            { duration: 180, delay: 340, easing: 'ease-out', fill: 'forwards' });
+          timers.push(setTimeout(release, 300)); // hero headline starts rising as the pane takes over
+          timers.push(setTimeout(finish, 540));
         }
-        // Reveal finishes at ~2.2s; a short hold, then the exit.
-        timers.push(setTimeout(exit, reduced ? 700 : 2350));
+        // Reveal finishes at ~0.8s (2.2s x --k); a beat, then the exit. Whole intro ~1.3s.
+        timers.push(setTimeout(exit, reduced ? 400 : 820));
         SKIP.forEach(function (t) { addEventListener(t, skip, { capture: true, passive: true }); });
       })();
     </script>

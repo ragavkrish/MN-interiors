@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import {
   ArrowRight,
   Armchair,
-  CheckCircle,
+  Bathtub,
   CookingPot,
   HouseLine,
   Storefront,
@@ -39,15 +39,15 @@ interface BookingModalProps {
   onClose: () => void;
 }
 
-interface EnquiryConfirmation {
-  refCode: string;
-  name: string;
-  phone: string;
-  area: string;
+interface EnquiryDraft {
   scope: string;
   homeType: string;
-  notes: string;
+  area: string;
+  name: string;
+  phone: string;
 }
+
+type FieldErrors = Partial<Record<'scope' | 'homeType' | 'area' | 'name' | 'phone', string>>;
 
 /* Step 1 tiles. `value` matches the enquiryScope strings used across the site. */
 const NEEDS: { value: string; label: string; hint: string; icon: Icon }[] = [
@@ -55,6 +55,7 @@ const NEEDS: { value: string; label: string; hint: string; icon: Icon }[] = [
   { value: 'Modular Kitchen', label: 'Modular kitchen', hint: 'Cabinets, lofts, counters', icon: CookingPot },
   { value: 'Wardrobes and Bedrooms', label: 'Wardrobes and bedrooms', hint: 'Sliding, hinged, lofts', icon: Armchair },
   { value: 'Pooja Room / TV Unit', label: 'Pooja room / TV unit', hint: 'Mandapams, feature walls', icon: TelevisionSimple },
+  { value: 'Bathroom or Single Room', label: 'Bathroom or single room', hint: 'Vanities, study, one room', icon: Bathtub },
   { value: 'Commercial Spaces', label: 'Commercial spaces', hint: 'Counters, displays, lighting', icon: Storefront },
 ];
 
@@ -72,6 +73,21 @@ const STEP_TITLES = [
   'Where can we reach you?',
 ];
 
+const DRAFT_KEY = 'mn-enquiry-draft';
+const EMPTY_DRAFT: EnquiryDraft = { scope: '', homeType: '', area: '', name: '', phone: '' };
+
+function readDraft(): EnquiryDraft {
+  try {
+    const raw = sessionStorage.getItem(DRAFT_KEY);
+    return raw ? { ...EMPTY_DRAFT, ...JSON.parse(raw) } : EMPTY_DRAFT;
+  } catch {
+    return EMPTY_DRAFT;
+  }
+}
+
+/** Keeps the last 10 digits, so "+91 98…", "098…" and "98…" all work. */
+const mobileDigits = (value: string) => value.replace(/\D/g, '').slice(-10);
+
 const easeOut = [0.23, 1, 0.32, 1] as const;
 
 export function BookingModal({
@@ -81,34 +97,52 @@ export function BookingModal({
   onClose,
 }: BookingModalProps) {
   const [step, setStep] = useState(0);
-  const [scope, setScope] = useState('');
-  const [homeType, setHomeType] = useState('');
-  const [area, setArea] = useState('');
-  const [name, setName] = useState('');
-  const [phone, setPhone] = useState('');
-  const [error, setError] = useState<string | null>(null);
-  const [confirmation, setConfirmation] = useState<EnquiryConfirmation | null>(null);
+  const [draft, setDraft] = useState<EnquiryDraft>(EMPTY_DRAFT);
+  const [errors, setErrors] = useState<FieldErrors>({});
+  // Set once WhatsApp has been opened with the details: the visitor finishes there.
+  const [handedOff, setHandedOff] = useState<string | null>(null);
   const advanceTimer = useRef<number | undefined>(undefined);
   const overlayRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const returnFocusTo = useRef<HTMLElement | null>(null);
   const reduceMotion = useReducedMotion();
 
+  const { scope, homeType, area, name, phone } = draft;
   const scopeLabel = NEEDS.find((n) => n.value === scope)?.label ?? scope;
+  const interest = initialNote.replace(/^Interested in a similar style to:\s*/i, '').trim();
 
+  const update = (patch: Partial<EnquiryDraft>) => {
+    setDraft((d) => ({ ...d, ...patch }));
+    setErrors((e) => {
+      const next = { ...e };
+      (Object.keys(patch) as (keyof EnquiryDraft)[]).forEach((k) => delete next[k]);
+      return next;
+    });
+  };
+
+  // Opening restores an unfinished draft (an accidental close loses nothing). A scope
+  // chosen on the page wins, and then step 1 is already answered.
   useEffect(() => {
-    if (isOpen) {
-      setStep(0);
-      setScope(NEEDS.some((n) => n.value === initialScope) ? initialScope : '');
-      setHomeType('');
-      setArea('');
-      setName('');
-      setPhone('');
-      setError(null);
-      setConfirmation(null);
-    }
+    if (!isOpen) return;
+    const saved = readDraft();
+    const preset = NEEDS.some((n) => n.value === initialScope) ? initialScope : '';
+    const next = preset ? { ...saved, scope: preset } : saved;
+    setDraft(next);
+    // Resume at the first step that still needs an answer.
+    setStep(!next.scope ? 0 : !next.homeType || next.area.trim().length < 2 ? 1 : 2);
+    setErrors({});
+    setHandedOff(null);
     return () => window.clearTimeout(advanceTimer.current);
   }, [isOpen, initialScope]);
+
+  useEffect(() => {
+    if (!isOpen || handedOff) return;
+    try {
+      sessionStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+    } catch {
+      /* private mode: the draft just isn't kept */
+    }
+  }, [draft, isOpen, handedOff]);
 
   // While open, everything behind the dialog is inert: no clicks, no Tab stops,
   // hidden from screen readers. On close, focus goes back to whatever opened it.
@@ -128,7 +162,7 @@ export function BookingModal({
     };
   }, [isOpen]);
 
-  // Each step (and the confirmation) replaces the controls under focus, so move
+  // Each step (and the hand-off screen) replaces the controls under focus, so move
   // focus to the new step's first control rather than letting it fall to <body>.
   useEffect(() => {
     if (!isOpen) return;
@@ -139,7 +173,7 @@ export function BookingModal({
       (first ?? panel).focus({ preventScroll: true });
     });
     return () => cancelAnimationFrame(frame);
-  }, [isOpen, step, confirmation]);
+  }, [isOpen, step, handedOff]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -165,64 +199,75 @@ export function BookingModal({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose]);
 
-  const stepReady =
-    step === 0 ? scope !== '' : step === 1 ? homeType !== '' && area.trim().length >= 2 : true;
-
   const pickScope = (value: string) => {
-    setScope(value);
+    update({ scope: value });
     // Picking a tile is the whole of step 1, so move on after a beat to show the selection.
     window.clearTimeout(advanceTimer.current);
     advanceTimer.current = window.setTimeout(() => setStep((s) => (s === 0 ? 1 : s)), 180);
   };
 
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    if (step < 2) {
-      if (stepReady) {
-        setError(null);
-        setStep(step + 1);
-      }
-      return;
+  const validate = (forStep: number): FieldErrors => {
+    const found: FieldErrors = {};
+    if (forStep === 0 && !scope) found.scope = 'Choose what you would like done.';
+    if (forStep === 1) {
+      if (!homeType) found.homeType = 'Choose the type of property.';
+      if (area.trim().length < 2) found.area = 'Enter your area or town, for example Porur.';
     }
-
-    const trimmedName = name.trim();
-    const digitsOnly = phone.replace(/\D/g, '');
-
-    if (trimmedName.length < 2) {
-      setError('Please enter your name.');
-      return;
+    if (forStep === 2) {
+      if (name.trim().length < 2) found.name = 'Enter your name.';
+      if (mobileDigits(phone).length !== 10) found.phone = 'Enter a 10-digit mobile number.';
     }
-
-    if (digitsOnly.length < 10 || digitsOnly.length > 12) {
-      setError('Please enter a valid 10-digit mobile number.');
-      return;
-    }
-
-    setError(null);
-    const randomNum = Math.floor(100 + Math.random() * 900);
-    setConfirmation({
-      refCode: `MN-TN-${randomNum}`,
-      name: trimmedName,
-      phone: digitsOnly.slice(-10),
-      area: area.trim(),
-      homeType,
-      scope: scopeLabel,
-      notes: initialNote.trim(),
-    });
+    return found;
   };
 
-  const buildWhatsappConfirmHref = (c: EnquiryConfirmation) => {
+  const buildWhatsappHref = () => {
     const lines = [
-      `Hi MN Interiors, I just submitted an enquiry (${c.refCode}).`,
-      `Name: ${c.name}`,
-      `Phone: +91 ${c.phone}`,
-      `Area: ${c.area}`,
-      `Property: ${c.homeType}`,
-      `Requirement: ${c.scope}`,
-      c.notes ? `Notes: ${c.notes}` : '',
+      'Hi MN Interiors, I would like a free quote.',
+      `Name: ${name.trim()}`,
+      `Mobile: +91 ${mobileDigits(phone)}`,
+      `Area: ${area.trim()}`,
+      `Property: ${homeType}`,
+      `Requirement: ${scopeLabel}`,
+      interest ? `Interested in: ${interest}` : '',
     ].filter(Boolean);
     return `https://wa.me/${CONTACT_INFO.whatsappNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
   };
+
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    const found = validate(step);
+    setErrors(found);
+    if (Object.keys(found).length > 0) {
+      // Send focus to the first field that needs attention.
+      const firstKey = Object.keys(found)[0];
+      requestAnimationFrame(() =>
+        panelRef.current
+          ?.querySelector<HTMLElement>(`[data-field="${firstKey}"]`)
+          ?.focus({ preventScroll: false }),
+      );
+      return;
+    }
+    if (step < 2) {
+      setStep(step + 1);
+      return;
+    }
+    // The enquiry is delivered by WhatsApp: open the chat with every detail typed in.
+    const href = buildWhatsappHref();
+    window.open(href, '_blank', 'noopener,noreferrer');
+    setHandedOff(href);
+    try {
+      sessionStorage.removeItem(DRAFT_KEY);
+    } catch {
+      /* ignore */
+    }
+  };
+
+  const errorText = (key: keyof FieldErrors) =>
+    errors[key] ? (
+      <p id={`enquiry-${key}-error`} className="enq-error">
+        {errors[key]}
+      </p>
+    ) : null;
 
   const stepMotion = {
     initial: reduceMotion
@@ -242,6 +287,7 @@ export function BookingModal({
           role="dialog"
           aria-modal="true"
           aria-labelledby="enquiry-modal-title"
+          // Backdrop taps close it; the draft is kept, so nothing typed is lost.
           onClick={onClose}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1, transition: { duration: 0.2, ease: easeOut } }}
@@ -273,19 +319,12 @@ export function BookingModal({
             }
           >
             <div className="flex items-start justify-between gap-4">
-              <div>
-                <p className="eyebrow-label text-[var(--pink-aa)]">
-                  {confirmation ? 'Enquiry ready to send' : 'Free quote · 3 quick questions'}
-                </p>
-                <h2
-                  id="enquiry-modal-title"
-                  className="font-display mt-1.5 text-[30px] leading-[1.1] font-medium tracking-[-0.01em]"
-                >
-                  {confirmation
-                    ? `Thank you, ${confirmation.name.split(' ')[0]}`
-                    : "Let's plan your interiors"}
-                </h2>
-              </div>
+              <h2
+                id="enquiry-modal-title"
+                className="font-display text-[30px] leading-[1.1] font-medium tracking-[-0.01em]"
+              >
+                {handedOff ? 'Finish in WhatsApp' : 'Get a free quote'}
+              </h2>
 
               <button
                 type="button"
@@ -297,74 +336,39 @@ export function BookingModal({
               </button>
             </div>
 
-            {confirmation ? (
-              <motion.div className="mt-6" {...stepMotion}>
-                <div className="flex items-center gap-3 rounded-[14px] border border-[#EFD3C6] bg-[#FBF1EC] p-5">
-                  <motion.span
-                    className="inline-flex shrink-0"
-                    initial={
-                      reduceMotion
-                        ? { opacity: 0, transform: 'scale(1)' }
-                        : { opacity: 0, transform: 'scale(0.9)' }
-                    }
-                    animate={{ opacity: 1, transform: 'scale(1)' }}
-                    transition={
-                      reduceMotion
-                        ? { duration: 0.2 }
-                        : { type: 'spring', duration: 0.5, bounce: 0.2, delay: 0.1 }
-                    }
-                  >
-                    <CheckCircle size={30} weight="fill" className="text-[var(--pink)]" />
-                  </motion.span>
-                  <div>
-                    <p className="text-[13px] text-[var(--muted)]">Enquiry reference</p>
-                    <p className="text-[20px] font-bold tracking-[-0.01em] tabular-nums">
-                      {confirmation.refCode}
-                    </p>
-                  </div>
-                </div>
-
-                <p className="mt-4 text-[16px] leading-[1.6] text-[var(--graphite)]">
-                  For the fastest reply, send these details to us on WhatsApp, or call{' '}
+            {handedOff ? (
+              <motion.div className="mt-4" {...stepMotion}>
+                <p className="text-[16px] leading-[1.6] text-[var(--graphite)]">
+                  WhatsApp has opened with your details typed in. <span className="say-touch">Tap</span><span className="say-pointer">Click</span> <b>Send</b> there and we will
+                  reply to fix a free site visit.
+                </p>
+                <p className="mt-3 text-[15px] leading-[1.6] text-[var(--muted)]">
+                  Didn't open? Use the button below, or call us on{' '}
                   <a
                     href={CONTACT_INFO.phoneHref}
                     className="font-semibold text-[var(--ink)] underline decoration-[var(--pink)] underline-offset-4 tabular-nums"
                   >
-                    {CONTACT_INFO.phoneLocal}
+                    {CONTACT_INFO.phoneDisplay}
                   </a>
                   .
                 </p>
-
-                <dl className="mt-4 divide-y divide-[var(--line)] rounded-[14px] border border-[var(--line)] bg-white px-5">
-                  {[
-                    ['Area', confirmation.area],
-                    ['Property', confirmation.homeType],
-                    ['Requirement', confirmation.scope],
-                  ].map(([label, value]) => (
-                    <div key={label} className="flex items-center justify-between gap-3 py-3 text-[15px]">
-                      <dt className="text-[var(--muted)]">{label}</dt>
-                      <dd className="text-right font-semibold">{value}</dd>
-                    </div>
-                  ))}
-                </dl>
-
                 <div className="mt-5 flex flex-col gap-2.5">
                   <a
-                    href={buildWhatsappConfirmHref(confirmation)}
+                    href={handedOff}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn-pink btn-md w-full"
                   >
                     <WhatsappLogo size={19} weight="fill" aria-hidden="true" />
-                    <span>Send details on WhatsApp</span>
+                    <span>Open WhatsApp again</span>
                   </a>
                   <button type="button" onClick={onClose} className="enq-back btn-md w-full">
-                    Done
+                    Close
                   </button>
                 </div>
               </motion.div>
             ) : (
-              <form onSubmit={handleSubmit} noValidate>
+              <form onSubmit={handleSubmit} noValidate className="mt-4">
                 <div className="enq-progress" aria-hidden="true">
                   {STEP_TITLES.map((t, i) => (
                     <i key={t} className={i <= step ? 'is-on' : undefined}>
@@ -379,10 +383,12 @@ export function BookingModal({
 
                 <motion.div key={step} className="mt-2" {...stepMotion}>
                   {step === 0 && (
-                    <fieldset>
+                    <fieldset
+                      aria-describedby={errors.scope ? 'enquiry-scope-error' : undefined}
+                    >
                       <legend className="mb-3 text-[17px] font-bold">{STEP_TITLES[0]}</legend>
                       <div className="enq-tiles">
-                        {NEEDS.map(({ value, label, hint, icon: TileIcon }) => (
+                        {NEEDS.map(({ value, label, hint, icon: TileIcon }, i) => (
                           <label key={value} className="enq-tile">
                             <input
                               type="radio"
@@ -390,6 +396,7 @@ export function BookingModal({
                               value={value}
                               checked={scope === value}
                               onChange={() => pickScope(value)}
+                              data-field={i === 0 ? 'scope' : undefined}
                             />
                             <span>
                               <TileIcon size={22} weight="duotone" aria-hidden="true" />
@@ -399,27 +406,41 @@ export function BookingModal({
                           </label>
                         ))}
                       </div>
+                      {errorText('scope')}
                     </fieldset>
                   )}
 
                   {step === 1 && (
                     <div className="space-y-5">
-                      <fieldset>
+                      <div className="enq-chosen">
+                        <span>
+                          {scopeLabel}
+                          {interest ? ` · ${interest}` : ''}
+                        </span>
+                        <button type="button" onClick={() => setStep(0)}>
+                          Change
+                        </button>
+                      </div>
+                      <fieldset
+                        aria-describedby={errors.homeType ? 'enquiry-homeType-error' : undefined}
+                      >
                         <legend className="mb-3 text-[17px] font-bold">{STEP_TITLES[1]}</legend>
                         <div className="enq-chips">
-                          {HOME_TYPES.map((t) => (
+                          {HOME_TYPES.map((t, i) => (
                             <label key={t} className="enq-chip">
                               <input
                                 type="radio"
                                 name="enquiry-hometype"
                                 value={t}
                                 checked={homeType === t}
-                                onChange={() => setHomeType(t)}
+                                onChange={() => update({ homeType: t })}
+                                data-field={i === 0 ? 'homeType' : undefined}
                               />
                               <span>{t}</span>
                             </label>
                           ))}
                         </div>
+                        {errorText('homeType')}
                       </fieldset>
 
                       <div>
@@ -428,13 +449,17 @@ export function BookingModal({
                         </label>
                         <input
                           id="enquiry-area"
+                          data-field="area"
                           type="text"
                           value={area}
-                          onChange={(e) => setArea(e.target.value)}
+                          onChange={(e) => update({ area: e.target.value })}
                           placeholder="e.g. Porur, Tambaram, Coimbatore"
                           autoComplete="address-level2"
+                          aria-invalid={Boolean(errors.area)}
+                          aria-describedby={errors.area ? 'enquiry-area-error' : undefined}
                           className="enq-input"
                         />
+                        {errorText('area')}
                       </div>
                     </div>
                   )}
@@ -448,28 +473,40 @@ export function BookingModal({
                         </label>
                         <input
                           id="enquiry-name"
+                          data-field="name"
                           type="text"
                           value={name}
-                          onChange={(e) => setName(e.target.value)}
+                          onChange={(e) => update({ name: e.target.value })}
                           placeholder="Karthik Sundar"
                           autoComplete="name"
+                          aria-invalid={Boolean(errors.name)}
+                          aria-describedby={errors.name ? 'enquiry-name-error' : undefined}
                           className="enq-input"
                         />
+                        {errorText('name')}
                       </div>
                       <div>
                         <label htmlFor="enquiry-phone" className="enq-label">
                           Mobile number
                         </label>
-                        <input
-                          id="enquiry-phone"
-                          type="tel"
-                          inputMode="numeric"
-                          value={phone}
-                          onChange={(e) => setPhone(e.target.value)}
-                          placeholder="98403 84824"
-                          autoComplete="tel"
-                          className="enq-input tabular-nums"
-                        />
+                        <div className="enq-tel">
+                          <span aria-hidden="true">+91</span>
+                          <input
+                            id="enquiry-phone"
+                            data-field="phone"
+                            type="tel"
+                            inputMode="numeric"
+                            value={phone}
+                            onChange={(e) => update({ phone: e.target.value })}
+                            placeholder="10-digit mobile"
+                            maxLength={15}
+                            autoComplete="tel-national"
+                            aria-invalid={Boolean(errors.phone)}
+                            aria-describedby={errors.phone ? 'enquiry-phone-error' : undefined}
+                            className="enq-input tabular-nums"
+                          />
+                        </div>
+                        {errorText('phone')}
                       </div>
                       <p className="text-[14px] text-[var(--muted)]">
                         {scopeLabel} · {homeType} · {area.trim()}
@@ -478,21 +515,12 @@ export function BookingModal({
                   )}
                 </motion.div>
 
-                {error && (
-                  <p
-                    role="alert"
-                    className="mt-4 rounded-[10px] border border-[var(--accent-border)] bg-[var(--accent-wash)] px-3.5 py-2.5 text-[15px] font-medium text-[var(--pink-aa)]"
-                  >
-                    {error}
-                  </p>
-                )}
-
                 <div className="mt-6 flex gap-2.5">
                   {step > 0 && (
                     <button
                       type="button"
                       onClick={() => {
-                        setError(null);
+                        setErrors({});
                         setStep(step - 1);
                       }}
                       className="enq-back px-5"
@@ -500,29 +528,29 @@ export function BookingModal({
                       Back
                     </button>
                   )}
-                  <button
-                    type="submit"
-                    disabled={!stepReady}
-                    className="btn-pink btn-lg flex-1 disabled:cursor-not-allowed disabled:opacity-45"
-                  >
-                    <span>{step === 2 ? 'Get my free quote' : 'Next'}</span>
-                    <ArrowRight size={16} weight="bold" className="btn-arrow" aria-hidden="true" />
+                  <button type="submit" className="btn-pink btn-lg flex-1">
+                    {step === 2 ? (
+                      <>
+                        <WhatsappLogo size={19} weight="fill" aria-hidden="true" />
+                        <span>Send on WhatsApp</span>
+                      </>
+                    ) : (
+                      <>
+                        <span>Next</span>
+                        <ArrowRight size={16} weight="bold" className="btn-arrow" aria-hidden="true" />
+                      </>
+                    )}
                   </button>
                 </div>
 
                 <p className="mt-4 text-center text-[14px] text-[var(--muted)]">
+                  {step === 2
+                    ? <>Opens WhatsApp with these details typed in. Nothing is sent until you <span className="say-touch">tap</span><span className="say-pointer">click</span> Send.</>
+                    : null}
+                  {step === 2 ? <br /> : null}
                   Prefer to talk? Call{' '}
                   <a href={CONTACT_INFO.phoneHref} className="font-semibold text-[var(--ink)] underline underline-offset-4 tabular-nums">
-                    {CONTACT_INFO.phoneLocal}
-                  </a>{' '}
-                  or{' '}
-                  <a
-                    href={CONTACT_INFO.whatsappHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-semibold text-[var(--ink)] underline underline-offset-4"
-                  >
-                    WhatsApp us
+                    {CONTACT_INFO.phoneDisplay}
                   </a>
                 </p>
               </form>

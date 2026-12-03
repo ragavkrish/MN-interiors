@@ -175,14 +175,13 @@ export function WorkShowcase({ onEnquireStyle }: WorkShowcaseProps) {
         <div className="ws-head">
           <div>
             <h2 className="ws-h2" data-split style={{ marginTop: 0 }}>
-              Crafted for
-              <br />
-              <em>residential and <span className="whitespace-nowrap">commercial spaces</span></em>
+              Recent work, from kitchens to shopfronts.
             </h2>
           </div>
           <p className="ws-intro" data-reveal>
             Recent kitchens, wardrobes, pooja units and commercial spaces, built in our own
-            workshop and fitted in homes across the city. Tap the dots to see the details.
+            workshop and fitted in homes and shops across Tamil Nadu.{' '}
+            <span className="say-touch">Tap</span><span className="say-pointer">Click</span> the dots to see the details.
           </p>
         </div>
 
@@ -244,7 +243,7 @@ export function WorkShowcase({ onEnquireStyle }: WorkShowcaseProps) {
               </div>
 
               <span className="ws-hint" aria-hidden="true">
-                Tap the dots to see the details
+                <span className="say-touch">Tap</span><span className="say-pointer">Click</span> the dots to see the details
               </span>
             </div>
 
@@ -257,7 +256,7 @@ export function WorkShowcase({ onEnquireStyle }: WorkShowcaseProps) {
                 </div>
               ) : (
                 <div className="ws-caption-in ws-caption-hint" key={`${item.id}-hint`}>
-                  Tap a dot on the photo to see that detail.
+                  <span className="say-touch">Tap</span><span className="say-pointer">Click</span> a dot on the photo to see that detail.
                 </div>
               )}
             </div>
@@ -270,9 +269,17 @@ export function WorkShowcase({ onEnquireStyle }: WorkShowcaseProps) {
                   data-on={i === cur ? '1' : '0'}
                   aria-pressed={i === cur}
                   aria-label={p.title}
-                  onClick={(e) => showProject(i, e.currentTarget)}
+                  onClick={(e) =>
+                    showProject(
+                      i,
+                      e.currentTarget.querySelector<HTMLElement>('.ws-thumb-img') ?? e.currentTarget,
+                    )
+                  }
                 >
-                  <img {...responsiveImg(p.imageSrc, '140px')} alt="" loading="lazy" decoding="async" />
+                  <span className="ws-thumb-img">
+                    <img {...responsiveImg(p.imageSrc, '140px')} alt="" loading="lazy" decoding="async" />
+                  </span>
+                  <span className="ws-thumb-cap" aria-hidden="true">{p.thumbLabel}</span>
                 </button>
               ))}
             </div>

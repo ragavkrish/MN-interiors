@@ -63,7 +63,7 @@ export function MdSection() {
             “
           </span>
           <h2 id="mdx-heading" data-split className="mdx-h2">
-            {MD_PROFILE.headline} <em>{MD_PROFILE.headlineAccent}</em>
+            {MD_PROFILE.headline}
           </h2>
           {MD_PROFILE.message.map((para, i) => (
             <p key={i} className={`mdx-body mdx-rv mdx-d${Math.min(i + 2, 3)}`}>

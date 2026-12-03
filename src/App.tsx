@@ -11,7 +11,6 @@ import {
 } from '@phosphor-icons/react';
 import { BookingModal } from './components/BookingModal';
 import { BrandMark } from './components/BrandMark';
-import CountUp from './components/CountUp';
 import { Hero } from './components/Hero';
 import { MdSection } from './components/MdSection';
 import { Navbar } from './components/Navbar';
@@ -55,7 +54,7 @@ export default function App() {
     setModalOpen(true);
   };
 
-  const handleEnquireStyle = (scope: string, projectTitle: string) => {
+  const handleEnquireStyle = (scope: string, projectTitle?: string) => {
     setEnquiryScope(scope);
     setEnquiryNote(
       projectTitle ? `Interested in a similar style to: ${projectTitle}` : '',
@@ -75,7 +74,7 @@ export default function App() {
         <section className="w-full border-b border-[var(--line)] bg-[var(--white)]">
           <div className="container-main">
             <div className="stats-grid" data-reveal-group>
-              {STATS_BAND.map((stat, i) => (
+              {STATS_BAND.map((stat) => (
                 <div
                   key={stat.caption}
                   className="stats-cell px-6 py-10 text-center max-[680px]:px-4 max-[680px]:py-7"
@@ -85,11 +84,7 @@ export default function App() {
                       stat.accent ? 'text-[var(--pink-aa)]' : 'text-[var(--ink)]'
                     }`}
                   >
-                    {stat.count ? (
-                      <CountUp {...stat.count} delay={i * 80} />
-                    ) : (
-                      stat.value
-                    )}
+                    {stat.value}
                   </p>
                   <p className="mx-auto mt-2 max-w-[220px] text-[15px] leading-[1.5] text-[var(--muted)]">
                     {stat.caption}
@@ -106,13 +101,11 @@ export default function App() {
         {/* BAND 4: WARM PAPER SIGNATURE ROOMS 4-UP GRID */}
         <section id="services" className="band-section band-joined w-full bg-[var(--white)] text-[var(--ink)]">
           <div className="container-main">
-            <div className="mx-auto max-w-[740px] text-center" data-reveal-group>
+            <div className="max-w-[740px]" data-reveal-group>
               <h2 data-split className="section-h2 text-[var(--ink)]">
-                Every room
-                <br />
-                <em>made with care</em>
+                Every room, made in our workshop in <em>Kundrathur</em>.
               </h2>
-              <p className="mx-auto max-w-[600px] text-[17px] leading-[1.68] text-[var(--graphite)] max-[680px]:text-[16px]">
+              <p className="max-w-[600px] text-[17px] leading-[1.68] text-[var(--graphite)] max-[680px]:text-[16px]">
                 Whether you need a complete 2BHK, 3BHK, or independent house interior, a brand-new
                 kitchen and wardrobes, or neat interiors for your commercial space, we build it with care.
               </p>
@@ -125,11 +118,11 @@ export default function App() {
         {/* BAND 5: STONE CHENNAI HOMES COMPLETED */}
         <section className="band-section w-full bg-[var(--mist)] text-[var(--ink)]">
           <div className="container-main">
-            <div className="mx-auto max-w-[740px] text-center" data-reveal-group>
+            <div className="max-w-[740px]" data-reveal-group>
               <h2 data-split className="section-h2 text-[var(--ink)]">
-                Homes we have <em>finished</em>
+                Recent homes and shops we have handed over.
               </h2>
-              <p className="mx-auto max-w-[620px] text-[17px] leading-[1.68] text-[var(--graphite)] max-[680px]:text-[16px]">
+              <p className="max-w-[620px] text-[17px] leading-[1.68] text-[var(--graphite)] max-[680px]:text-[16px]">
                 From residential spaces like houses and apartments to commercial spaces, our work speaks for
                 itself.
               </p>
@@ -178,11 +171,11 @@ export default function App() {
         {/* BAND 6: WARM INK VERIFIED GOOGLE REVIEWS */}
         <section id="reviews" className="band-section w-full bg-[var(--ink)] text-[var(--white)]">
           <div className="container-main">
-            <div className="mx-auto max-w-[740px] text-center" data-reveal-group>
+            <div className="max-w-[740px]" data-reveal-group>
               <h2 data-split className="section-h2 text-[var(--white)]">
-                What our <em>clients say</em>
+                What owners said after moving in.
               </h2>
-              <p className="mx-auto max-w-[600px] text-[17px] leading-[1.68] text-[var(--white)]/75 max-[680px]:text-[16px]">
+              <p className="max-w-[600px] text-[17px] leading-[1.68] text-[var(--white)]/75 max-[680px]:text-[16px]">
                 Feedback from residential and commercial owners who trusted MN Interiors with their spaces.
               </p>
             </div>
@@ -236,11 +229,9 @@ export default function App() {
         {/* BAND 7: WARM PAPER FAQ ACCORDION (NATIVE <details>, NARROW 900PX) */}
         <section id="faq" className="band-section w-full bg-[var(--white)] text-[var(--ink)]">
           <div className="container-narrow">
-            <div className="text-center" data-reveal-group>
+            <div data-reveal-group>
               <h2 data-split className="section-h2 text-[var(--ink)]">
-                Frequently asked
-                <br />
-                <em>questions</em>
+                Questions people ask before we start.
               </h2>
             </div>
 
@@ -259,7 +250,7 @@ export default function App() {
                       <Plus size={16} weight="bold" />
                     </span>
                   </summary>
-                  <div className="faq-answer pb-[24px] pr-10 text-[16px] leading-[1.72] text-[var(--graphite)] max-[680px]:pr-0">
+                  <div className="faq-answer max-w-[68ch] pb-[24px] pr-10 text-[16px] leading-[1.72] text-[var(--graphite)] max-[680px]:pr-0">
                     {faq.answer}
                   </div>
                 </details>
@@ -270,13 +261,11 @@ export default function App() {
 
         {/* BAND 8: WARM STONE FINAL CTA BAND */}
         <section className="band-final w-full border-t border-[var(--line)] bg-[var(--mist)] text-[var(--ink)]">
-          <div className="container-narrow text-center" data-reveal-group>
+          <div className="container-narrow" data-reveal-group>
             <h2 data-split className="section-h2-xl text-[var(--ink)]">
-              Talk to us about
-              <br />
-              <em>your home</em>
+              Tell us about your home.
             </h2>
-            <p className="mx-auto max-w-[600px] text-[17px] leading-[1.68] text-[var(--graphite)] max-[680px]:text-[16px]">
+            <p className="max-w-[600px] text-[17px] leading-[1.68] text-[var(--graphite)] max-[680px]:text-[16px]">
               Send us a quick enquiry for a free site visit, or call and
               WhatsApp us directly on{' '}
               <a
@@ -288,7 +277,7 @@ export default function App() {
               .
             </p>
 
-            <div className="mt-9 flex flex-wrap items-center justify-center gap-3.5 max-[680px]:flex-col max-[680px]:items-stretch">
+            <div className="mt-9 flex flex-wrap items-center gap-3.5 max-[680px]:flex-col max-[680px]:items-stretch">
               <button
                 type="button"
                 onClick={openEnquiry}
@@ -438,9 +427,7 @@ export default function App() {
             <p>© 2026 MN Interiors. Over 20 years of craftsmanship.</p>
             <p>
               {CONTACT_INFO.website} · 10-year warranty ·{' '}
-              <span className="text-[var(--white)]/85">
-                Made by <span className="font-semibold text-[var(--white)]">linkkmedia</span>
-              </span>
+              <span className="text-[var(--white)]/55">Made by linkkmedia</span>
             </p>
           </div>
         </div>
