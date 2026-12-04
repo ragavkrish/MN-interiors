@@ -8,7 +8,7 @@ export const IMAGE_WIDTHS: Record<string, number[]> = {
   luxury_service_living_1796193641559: [320, 640, 960, 1376],
   luxury_service_pooja_1796193637181: [320, 640, 960, 1376],
   luxury_service_wardrobe_1796193681800: [320, 640, 960, 1376],
-  md_portrait: [320, 640, 720],
+  md_portrait: [320, 640, 960],
   real_chennai_pooja_unit_1795857021813: [320, 640, 960, 1200],
   real_chennai_shop_1795857024923: [320, 640, 960, 1376],
   real_chennai_tv_wall_1795857020948: [320, 640, 960, 1200],
