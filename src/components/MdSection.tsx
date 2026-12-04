@@ -3,9 +3,9 @@ import { MD_PROFILE } from '../data/content';
 import { responsiveImg } from '../lib/img';
 
 /**
- * "A Message from the Managing Director" — editorial layout: portrait in an
- * offset terracotta frame, a large quotation mark, the MD's message, a
- * closing thank-you and a signature with a hand-drawn underline. Plays one
+ * "A Message from the Managing Director": copy on the left; portrait layered
+ * over a fluted wood panel, a terracotta block and a dot grid, with a slowly
+ * turning "20+ years" seal. Fills one screen below the nav. Plays one
  * entrance when the section scrolls into view.
  */
 export function MdSection() {
@@ -38,49 +38,64 @@ export function MdSection() {
     <section
       ref={ref}
       id="our-md"
-      className={`mdx band-section w-full bg-[var(--pista-wash)] text-[var(--ink)]${inView ? ' mdx-in' : ''}`}
+      className={`mdx w-full bg-[var(--pista-wash)] text-[var(--ink)]${inView ? ' mdx-in' : ''}`}
       aria-labelledby="mdx-heading"
     >
       <div className="container-main mdx-grid">
-        <figure className="mdx-fig mdx-rv">
-          <span className="mdx-frame" aria-hidden="true" />
-          <div className="mdx-photo">
-            <div className="mdx-par" data-parallax>
-              <img
-                {...responsiveImg(MD_PROFILE.imageSrc, '(max-width: 900px) calc(100vw - 40px), 440px')}
-                alt={MD_PROFILE.imageAlt}
-                width={360}
-                height={450}
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-          </div>
-        </figure>
-
-        <div>
-          <span className="mdx-mark mdx-rv mdx-d1" aria-hidden="true">
-            “
-          </span>
+        <div className="mdx-copy">
+          <p className="mdx-eyebrow mdx-rv">Leadership</p>
           <h2 id="mdx-heading" data-split className="mdx-h2">
             {MD_PROFILE.headline} <em>{MD_PROFILE.headlineAccent}</em>
           </h2>
           {MD_PROFILE.message.map((para, i) => (
-            <p key={i} className={`mdx-body mdx-rv mdx-d${Math.min(i + 2, 3)}`}>
+            <p key={i} className={`mdx-body mdx-rv mdx-d${Math.min(i + 1, 3)}`}>
               {para}
             </p>
           ))}
           <p className="mdx-close mdx-rv mdx-d3">{MD_PROFILE.closing}</p>
 
           <div className="mdx-foot mdx-rv mdx-d4">
-            <div>
-              <div className="mdx-sig">
-                <span className="mdx-sig-name">{signature}</span>
-              </div>
+            <span className="mdx-avatar" aria-hidden="true">
+              <img {...responsiveImg(MD_PROFILE.imageSrc, '52px')} alt="" width={52} height={52} loading="lazy" decoding="async" />
+            </span>
+            <span>
+              <span className="mdx-sig-name">{signature}</span>
               <span className="mdx-role">{MD_PROFILE.name ? MD_PROFILE.role : 'MN Interiors'}</span>
-            </div>
+            </span>
           </div>
         </div>
+
+        <figure className="mdx-visual">
+          <span className="mdx-flute" aria-hidden="true" />
+          <span className="mdx-block" aria-hidden="true" />
+          <span className="mdx-dots" aria-hidden="true" />
+          <div className="mdx-photo">
+            <div className="mdx-par" data-parallax>
+              <img
+                {...responsiveImg(MD_PROFILE.imageSrc, '(max-width: 860px) min(350px, 80vw), 420px')}
+                alt={MD_PROFILE.imageAlt}
+                width={410}
+                height={510}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </div>
+          <div className="mdx-seal" role="img" aria-label="20+ years of craft, 1556+ projects completed">
+            <svg viewBox="0 0 150 150" aria-hidden="true">
+              <defs>
+                <path id="mdx-seal-path" d="M75,75 m-56,0 a56,56 0 1,1 112,0 a56,56 0 1,1 -112,0" />
+              </defs>
+              <text fontFamily="Manrope, sans-serif" fontSize="9.6" fontWeight="700" letterSpacing="2.4" fill="var(--brass)">
+                <textPath href="#mdx-seal-path">20+ YEARS OF CRAFT · 1556+ PROJECTS COMPLETED · </textPath>
+              </text>
+            </svg>
+            <span className="mdx-seal-in" aria-hidden="true">
+              <span className="mdx-seal-num">20+</span>
+              <span className="mdx-seal-lbl">Years</span>
+            </span>
+          </div>
+        </figure>
       </div>
     </section>
   );
