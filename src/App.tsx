@@ -127,7 +127,7 @@ export default function App() {
           <div className="container-main">
             <div className="mx-auto max-w-[740px] text-center" data-reveal-group>
               <h2 data-split className="section-h2 text-[var(--ink)]">
-                Homes we have <em>finished</em>
+                Spaces we have <em>finished</em>
               </h2>
               <p className="mx-auto max-w-[620px] text-[17px] leading-[1.68] text-[var(--graphite)] max-[680px]:text-[16px]">
                 From residential spaces like houses and apartments to commercial spaces, our work speaks for

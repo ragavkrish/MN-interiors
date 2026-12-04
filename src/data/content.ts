@@ -299,7 +299,7 @@ export const CONTACT_INFO = {
 export const MARQUEE_ITEMS: string[] = [
   '20+ years of craftsmanship',
   '4.9 ★ Google rated',
-  '1556+ projects done',
+  '1556+ projects completed',
   'Own in-house workshop',
   '10-year warranty',
   'Residential and commercial spaces',
