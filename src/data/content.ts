@@ -504,7 +504,7 @@ export const HOMES_DONE = 1556;
  * The message is a draft written from facts already on the site — the MD should approve or rewrite it.
  */
 export const MD_PROFILE = {
-  name: 'SM Samy',
+  name: 'SM. Samy',
   role: 'Managing Director, MN Interiors',
   headline: 'A Message from the',
   headlineAccent: 'Managing Director',

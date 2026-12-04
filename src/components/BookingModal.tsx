@@ -51,7 +51,7 @@ interface EnquiryConfirmation {
 
 /* Step 1 tiles. `value` matches the enquiryScope strings used across the site. */
 const NEEDS: { value: string; label: string; hint: string; icon: Icon }[] = [
-  { value: 'Full Home Interiors', label: 'Full home interiors', hint: 'Every room, one team', icon: HouseLine },
+  { value: 'Full Home Interiors', label: 'Full home interiors', hint: 'Every space, one team', icon: HouseLine },
   { value: 'Modular Kitchen', label: 'Modular kitchen', hint: 'Cabinets, lofts, counters', icon: CookingPot },
   { value: 'Wardrobes and Bedrooms', label: 'Wardrobes and bedrooms', hint: 'Sliding, hinged, lofts', icon: Armchair },
   { value: 'Pooja Room / TV Unit', label: 'Pooja room / TV unit', hint: 'Mandapams, feature walls', icon: TelevisionSimple },
