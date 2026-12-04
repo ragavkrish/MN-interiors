@@ -274,7 +274,7 @@ export default function App() {
             <h2 data-split className="section-h2-xl text-[var(--ink)]">
               Talk to us about
               <br />
-              <em>your home</em>
+              <em>your requirement</em>
             </h2>
             <p className="mx-auto max-w-[600px] text-[17px] leading-[1.68] text-[var(--graphite)] max-[680px]:text-[16px]">
               Send us a quick enquiry for a free site visit, or call and

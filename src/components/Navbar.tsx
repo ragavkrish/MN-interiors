@@ -69,7 +69,7 @@ export function Navbar({ onOpenEnquiry }: NavbarProps) {
               <a
                 key={link.href}
                 href={link.href}
-                className="relative shrink-0 py-1 text-[15px] font-medium whitespace-nowrap text-[var(--graphite)] transition-colors duration-150 hover:text-[var(--ink)] after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:origin-left after:scale-x-0 after:bg-[var(--pink)] after:transition-transform after:duration-200 hover:after:scale-x-100"
+                className="relative shrink-0 py-1 text-[15px] font-medium whitespace-nowrap text-[var(--ink)] transition-colors duration-150 hover:text-[var(--pink-aa)] after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:origin-left after:scale-x-0 after:bg-[var(--pink)] after:transition-transform after:duration-200 hover:after:scale-x-100"
               >
                 {link.label}
               </a>
