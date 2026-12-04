@@ -2,6 +2,7 @@
  * MN Interiors house mark (roof + MN), cropped from the brand logo for small sizes
  * such as the navbar. The "INTERIORS" wordmark is left out on purpose: at icon size it
  * would be unreadable, so callers set it as real text beside the mark.
+ * The two tapered rules (terracotta left, ink right) sit under MN, as in the full logo.
  * Path data comes from the brand SVG; keep it as-is.
  */
 interface BrandMarkProps {
@@ -15,7 +16,7 @@ export function BrandMark({ className = '', tone = 'light' }: BrandMarkProps) {
   return (
     <svg
       className={className}
-      viewBox="30 50 642 450"
+      viewBox="30 50 642 480"
       aria-hidden="true"
       focusable="false"
     >
@@ -25,6 +26,8 @@ export function BrandMark({ className = '', tone = 'light' }: BrandMarkProps) {
       <path fill={ink} d="M238 172 L352 114 L464 172 L352 130 Z" />
       <path fill={ink} d="M320 156 L350 156 L350 186 L320 186 ZM320 192 L350 192 L350 222 L320 222 ZM356 156 L386 156 L386 186 L356 186 ZM356 192 L386 192 L386 222 L356 222 Z" />
       <path fill={ink} d="M410.68 442.28V271.28L421.48 272V442.28Q421.48 461.36 429.4 472.52Q437.32 483.68 451.36 483.68Q452.08 483.68 452.08 485.84Q452.08 488 451.36 488Q443.44 488 434.98 487.64Q426.52 487.28 416.44 487.28Q405.64 487.28 395.38 487.64Q385.12 488 376.48 488Q375.4 488 375.4 485.84Q375.4 483.68 376.48 483.68Q392.32 483.68 401.5 472.52Q410.68 461.36 410.68 442.28ZM594.28 493.4Q594.28 494.48 592.66 494.66Q591.04 494.84 590.32 494.48L412.84 292.52Q399.88 277.76 390.88 272.54Q381.88 267.32 372.88 267.32Q372.16 267.32 372.16 265.16Q372.16 263 372.88 263Q380.08 263 387.64 263.36Q395.2 263.72 401.68 263.72Q414.64 263.72 425.08 263.36Q435.52 263 441.28 263Q445.96 263 448.3 267.14Q450.64 271.28 459.28 281.72L591.4 434ZM594.28 309.08V493.4L583.84 482.6V309.08Q583.84 290 575.92 278.66Q568 267.32 553.96 267.32Q553.24 267.32 553.24 265.16Q553.24 263 553.96 263Q561.88 263 570.34 263.54Q578.8 264.08 588.88 264.08Q598.6 264.08 607.96 263.54Q617.32 263 625.24 263Q625.96 263 625.96 265.16Q625.96 267.32 625.24 267.32Q610.84 267.32 602.56 278.66Q594.28 290 594.28 309.08Z" />
+      <path fill="var(--pink)" d="M40 513 L344 503 L344 523 Z" />
+      <path fill={ink} d="M356 503 L660 513 L356 523 Z" />
     </svg>
   );
 }
