@@ -108,7 +108,7 @@ export default function App() {
           <div className="container-main">
             <div className="mx-auto max-w-[740px] text-center" data-reveal-group>
               <h2 data-split className="section-h2 text-[var(--ink)]">
-                Every room
+                Every space
                 <br />
                 <em>made with care</em>
               </h2>
