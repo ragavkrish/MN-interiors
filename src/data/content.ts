@@ -292,7 +292,7 @@ export const CONTACT_INFO = {
   addressLine1: 'No. 16, Ganapathy Nagar 1st Street, Sriperumbudur Main Road',
   addressLine2: 'Kundrathur, Kavanur, Tamil Nadu 600089',
   hours: 'Open daily · Closes 9:00 PM',
-  website: 'mninterior.in',
+  website: 'mninteriors.org',
   googleRating: '4.9',
 } as const;
 
