@@ -157,9 +157,10 @@
 }
 
 /* Section band padding per responsive breakpoints */
-/* A band that follows another band on the same background: one gap, not two */
+/* A band that follows another band on the same background: one gap, not two.
+   The band above already ends with --band-pad, so this one adds none. */
 .band-section.band-joined {
-  padding-top: clamp(16px, 2.5vw, 32px);
+  padding-top: 0;
 }
 /* Nav jumps skip most of a band's top padding: that space separates bands
    while scrolling, but after a jump it only pushes the content below the
@@ -168,8 +169,9 @@
 .band-section[id] {
   scroll-margin-top: calc(var(--nav-h) + var(--land-gap) - var(--band-pad));
 }
+/* No top padding, so the heading's 12px margin collapses through the band's edge */
 .band-section.band-joined[id] {
-  scroll-margin-top: calc(var(--nav-h) + var(--land-gap) - clamp(16px, 2.5vw, 32px));
+  scroll-margin-top: calc(var(--nav-h) + var(--land-gap) + 12px);
 }
 /* Its heading has no 12px top margin like .section-h2; match the others' landing */
 .band-section.ws-section[id] {
@@ -213,27 +215,19 @@
 }
 
 .band-final {
-  padding-top: 116px;
-  padding-bottom: 116px;
+  padding-top: var(--band-pad);
+  padding-bottom: var(--band-pad);
 }
 
 @media (max-width: 1000px) {
   :root {
     --band-pad: 84px;
   }
-  .band-final {
-    padding-top: 90px;
-    padding-bottom: 90px;
-  }
 }
 
 @media (max-width: 680px) {
   :root {
     --band-pad: 68px;
-  }
-  .band-final {
-    padding-top: 76px;
-    padding-bottom: 76px;
   }
 }
 
@@ -557,11 +551,50 @@
   }
 }
 
+/* Tablet: an odd last card spans the row instead of leaving half of it empty */
+@media (min-width: 681px) and (max-width: 1000px) {
+  .grid-3 > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
 @media (max-width: 680px) {
   .grid-3,
   .grid-4 {
     grid-template-columns: 1fr;
   }
+}
+
+/* Phones: cards sit side by side in a swipeable rail instead of a long stack.
+   The rail bleeds to the screen edge so the next card peeks in. */
+@media (max-width: 680px) {
+  .card-rail {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 16px;
+    margin-inline: -16px;
+    padding: 0 16px 4px;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .card-rail::-webkit-scrollbar {
+    display: none;
+  }
+  .card-rail > * {
+    flex: 0 0 86%;
+    scroll-snap-align: start;
+  }
+}
+
+/* Review quotes: equal cards, full text one tap away */
+.review-quote[data-open='0'] {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 6;
+  line-clamp: 6;
+  overflow: hidden;
 }
 
 /* Stats band responsive dividers */
@@ -785,7 +818,7 @@ html.mn-intro-playing .hero-enter-rise {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   gap: clamp(32px, 5vw, 72px);
-  align-items: start;
+  align-items: center;
   margin-top: clamp(40px, 5vw, 64px);
   text-align: left;
 }
@@ -976,11 +1009,11 @@ html.mn-intro-playing .hero-enter-rise {
 }
 
 /* Heading */
-.ws-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: end; margin-bottom: clamp(36px, 5vw, 64px); }
+.ws-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; margin-bottom: clamp(36px, 5vw, 64px); }
 .ws-eyebrow { margin: 0; font-family: var(--ws-sans); font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ws-accent); }
 .ws-h2 { margin: 14px 0 0; font-family: var(--ws-serif); font-weight: 500; font-size: clamp(38px, 5vw, 62px); line-height: 1.04; letter-spacing: -0.01em; color: var(--ws-ink); text-wrap: balance; }
 .ws-h2 em { color: var(--ws-accent); }
-.ws-intro { margin: 0; justify-self: end; max-width: 46ch; font-family: var(--ws-sans); font-size: 17px; line-height: 1.65; color: var(--ws-ink-2); }
+.ws-intro { margin: 0; justify-self: start; max-width: 600px; font-family: var(--ws-sans); font-size: 17px; line-height: 1.65; color: var(--ws-ink-2); }
 
 /* Layout */
 .ws-media { position: relative; }
@@ -1064,8 +1097,6 @@ html.mn-intro-playing .hero-enter-rise {
 
 /* Tablet / phone */
 @media (max-width: 900px) {
-  .ws-head { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .ws-intro { justify-self: start; }
   .ws { grid-template-columns: minmax(0, 1fr); }
   .ws-frame { aspect-ratio: 4 / 3; }
   .ws-thumbs { gap: 6px; }
@@ -1088,14 +1119,10 @@ html.mn-intro-playing .hero-enter-rise {
 
 /* ============================================================
    MEET OUR MD (material layers + seal)
-   Fills one screen below the sticky nav so the pista band never shows
-   a sliver of the dark reviews band above or the FAQ below.
+   Sized to its content with the shared band padding.
    ============================================================ */
 .mdx {
-  min-height: calc(100vh - var(--nav-h));
-  min-height: calc(100svh - var(--nav-h));
-  display: flex; align-items: center;
-  padding-block: clamp(40px, 6vh, 72px);
+  padding-block: var(--band-pad);
   scroll-margin-top: var(--nav-h);
 }
 .mdx > .container-main { width: 100%; }
@@ -1156,7 +1183,6 @@ html.mn-intro-playing .hero-enter-rise {
 .mdx-in .mdx-d4 { transition-delay: 320ms; }
 
 @media (max-width: 860px) {
-  .mdx { min-height: 0; padding-block: var(--band-pad); }
   .mdx-grid { grid-template-columns: minmax(0, 1fr); }
   .mdx-visual { order: -1; width: min(440px, 100%); justify-self: center; }
 }

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   ChatCircleText,
@@ -23,8 +23,77 @@ import {
   FAQS,
   STATS_BAND,
   TESTIMONIALS,
+  type Testimonial,
 } from './data/content';
 import { useScrollReveal } from './lib/useScrollReveal';
+
+// What happens after someone gets in touch (facts from the FAQ answers)
+const NEXT_STEPS = [
+  { title: 'Get in touch', text: 'Call, WhatsApp or send a quick enquiry.' },
+  { title: 'Free site visit', text: 'We measure and talk through your ideas and budget.' },
+  { title: 'Clear estimate', text: 'A room-wise estimate, with no obligation.' },
+];
+
+/** Review card: quotes are clamped to six lines so cards stay even; the full text is one tap away. */
+function ReviewCard({ review: t }: { review: Testimonial }) {
+  const [open, setOpen] = useState(false);
+  const [clamped, setClamped] = useState(false);
+  const quoteRef = useRef<HTMLParagraphElement>(null);
+
+  useLayoutEffect(() => {
+    const el = quoteRef.current;
+    if (!el) return;
+    const measure = () => {
+      if (!open) setClamped(el.scrollHeight > el.clientHeight + 1);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [open]);
+
+  return (
+    <article
+      className={`flex flex-col justify-between rounded-[16px] border bg-[var(--ink-2)] p-[28px] text-[var(--white)] max-[680px]:p-[22px] ${
+        t.featured ? 'border-[var(--accent-border)]' : 'border-[var(--line-dark)]'
+      }`}
+    >
+      <div>
+        <div className="flex items-center gap-1 text-[var(--pink)]" aria-label="5 out of 5 stars">
+          {[0, 1, 2, 3, 4].map((starIdx) => (
+            <Star key={starIdx} size={17} weight="fill" aria-hidden="true" />
+          ))}
+        </div>
+
+        <p
+          ref={quoteRef}
+          data-open={open ? '1' : '0'}
+          className="review-quote mt-5 text-[16px] leading-[1.72] tracking-[0.005em] text-[var(--white)]/85"
+        >
+          &ldquo;{t.quote}&rdquo;
+        </p>
+        {(clamped || open) && (
+          <button
+            type="button"
+            aria-expanded={open}
+            onClick={() => setOpen((o) => !o)}
+            className="tap-target mt-3 cursor-pointer text-[14px] font-semibold text-[var(--tint)] underline decoration-[var(--pink)] decoration-2 underline-offset-4"
+          >
+            {open ? 'Show less' : 'Read full review'}
+          </button>
+        )}
+      </div>
+
+      <div className="mt-6 border-t border-[var(--line-dark)] pt-4">
+        <p className="font-display text-[22px] leading-[1.2] font-semibold tracking-[-0.01em] text-[var(--white)]">
+          {t.name}
+        </p>
+        <p className="mt-1 text-[14px] text-[var(--white)]/70">{t.role}</p>
+        <p className="mt-1.5 text-[14px] font-medium text-[var(--tint)]">{t.source}</p>
+      </div>
+    </article>
+  );
+}
 
 export default function App() {
   const [modalOpen, setModalOpen] = useState(false);
@@ -129,13 +198,13 @@ export default function App() {
               <h2 data-split className="section-h2 text-[var(--ink)]">
                 Spaces we have <em>finished</em>
               </h2>
-              <p className="mx-auto max-w-[620px] text-[17px] leading-[1.68] text-[var(--graphite)] max-[680px]:text-[16px]">
+              <p className="mx-auto max-w-[600px] text-[17px] leading-[1.68] text-[var(--graphite)] max-[680px]:text-[16px]">
                 From residential spaces like houses and apartments to commercial spaces, our work speaks for
                 itself.
               </p>
             </div>
 
-            <div className="grid-3 mt-12" data-reveal-group>
+            <div className="grid-3 card-rail mt-12" data-reveal-group>
               {CHENNAI_BENCHMARKS.map((project) => {
                 const isFeatured = Boolean(project.featured);
                 return (
@@ -187,45 +256,16 @@ export default function App() {
               </p>
             </div>
 
-            <div className="grid-3 mt-12" data-reveal-group>
-              {TESTIMONIALS.map((t) => {
-                const isFeatured = Boolean(t.featured);
-                return (
-                  <article
-                    key={t.name}
-                    className={`flex flex-col justify-between rounded-[16px] border bg-[var(--ink-2)] p-[28px] text-[var(--white)] ${
-                      isFeatured
-                        ? 'border-[var(--accent-border)]'
-                        : 'border-[var(--line-dark)]'
-                    }`}
-                  >
-                    <div>
-                      <div
-                        className="flex items-center gap-1 text-[var(--pink)]"
-                        aria-label="5 out of 5 stars"
-                      >
-                        {[0, 1, 2, 3, 4].map((starIdx) => (
-                          <Star key={starIdx} size={17} weight="fill" aria-hidden="true" />
-                        ))}
-                      </div>
-
-                      <p className="mt-5 text-[16px] leading-[1.72] tracking-[0.005em] text-[var(--white)]/85">
-                        &ldquo;{t.quote}&rdquo;
-                      </p>
-                    </div>
-
-                    <div className="mt-6 border-t border-[var(--line-dark)] pt-4">
-                      <p className="font-display text-[22px] leading-[1.2] font-semibold tracking-[-0.01em] text-[var(--white)]">
-                        {t.name}
-                      </p>
-                      <p className="mt-1 text-[14px] text-[var(--white)]/70">{t.role}</p>
-                      <p className="mt-1.5 text-[14px] font-medium text-[var(--tint)]">
-                        {t.source}
-                      </p>
-                    </div>
-                  </article>
-                );
-              })}
+            <div
+              className="grid-3 card-rail mt-12"
+              data-reveal-group
+              role="region"
+              aria-label="Client reviews"
+              tabIndex={0}
+            >
+              {TESTIMONIALS.map((t) => (
+                <ReviewCard key={t.name} review={t} />
+              ))}
             </div>
           </div>
         </section>
@@ -315,6 +355,22 @@ export default function App() {
             </div>
 
             <p className="mt-6 text-[15px] text-[var(--muted)]">{CONTACT_INFO.hours}</p>
+
+            <ol className="mx-auto mt-12 grid max-w-[760px] grid-cols-3 gap-6 border-t border-[var(--line)] pt-8 text-left max-[680px]:mt-9 max-[680px]:gap-3 max-[680px]:pt-6 max-[680px]:text-center">
+              {NEXT_STEPS.map((step, i) => (
+                <li key={step.title} className="flex items-start gap-3 max-[680px]:flex-col max-[680px]:items-center max-[680px]:gap-1.5">
+                  <span className="font-display text-[26px] leading-none text-[var(--pink-aa)] italic">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <span>
+                    <span className="block text-[15px] font-semibold text-[var(--ink)] max-[680px]:text-[14px] max-[680px]:leading-[1.3]">{step.title}</span>
+                    <span className="mt-1 block text-[14px] leading-[1.5] text-[var(--graphite)] max-[680px]:hidden">
+                      {step.text}
+                    </span>
+                  </span>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
       </main>

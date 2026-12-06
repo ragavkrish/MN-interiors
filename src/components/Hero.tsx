@@ -50,7 +50,7 @@ export function Hero({ onOpenEnquiry }: HeroProps) {
             {/* Quiet editorial eyebrow with Google rating and projects completed */}
             <p className="eyebrow-label hero-enter-fade mb-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[var(--tint)]">
               <span>4.9 ★ on Google</span>
-              <span aria-hidden="true" className="h-3 w-px bg-[var(--white)]/30" />
+              <span aria-hidden="true" className="h-3 w-px bg-[var(--white)]/30 max-[379px]:hidden" />
               <span>1556+ projects completed</span>
             </p>
 
