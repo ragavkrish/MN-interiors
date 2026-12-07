@@ -177,9 +177,7 @@ export default function App() {
           <div className="container-main">
             <div className="mx-auto max-w-[740px] text-center" data-reveal-group>
               <h2 data-split className="section-h2 text-[var(--ink)]">
-                Every space
-                <br />
-                <em>made with care</em>
+                Every space <em>made with care</em>
               </h2>
               <p className="mx-auto max-w-[600px] text-[17px] leading-[1.68] text-[var(--graphite)] max-[680px]:text-[16px]">
                 Whether you need a complete 2BHK, 3BHK, or independent house interior, a brand-new
@@ -215,7 +213,7 @@ export default function App() {
                     }`}
                   >
                     <div>
-                      <h3 className="font-display text-[clamp(22px,2.1vw,26px)] leading-[1.15] font-semibold tracking-[-0.01em] text-[var(--ink)] min-[1001px]:min-h-[2.3em]">
+                      <h3 className="font-display text-[clamp(24px,2.1vw,26px)] leading-[1.15] font-semibold tracking-[-0.01em] text-[var(--ink)] min-[1001px]:min-h-[2.3em]">
                         {project.title}
                       </h3>
 
@@ -278,9 +276,7 @@ export default function App() {
           <div className="container-narrow">
             <div className="text-center" data-reveal-group>
               <h2 data-split className="section-h2 text-[var(--ink)]">
-                Frequently asked
-                <br />
-                <em>questions</em>
+                Frequently asked questions
               </h2>
             </div>
 
@@ -299,7 +295,7 @@ export default function App() {
                       <Plus size={16} weight="bold" />
                     </span>
                   </summary>
-                  <div className="faq-answer pb-[24px] pr-10 text-[16px] leading-[1.72] text-[var(--graphite)] max-[680px]:pr-0">
+                  <div className="faq-answer max-w-[68ch] pb-[24px] pr-10 text-[16px] leading-[1.72] text-[var(--graphite)] max-[680px]:pr-0">
                     {faq.answer}
                   </div>
                 </details>
@@ -312,9 +308,7 @@ export default function App() {
         <section className="band-final w-full border-t border-[var(--line)] bg-[var(--mist)] text-[var(--ink)]">
           <div className="container-narrow text-center" data-reveal-group>
             <h2 data-split className="section-h2-xl text-[var(--ink)]">
-              Talk to us about
-              <br />
-              <em>your requirement</em>
+              Talk to us about your requirement
             </h2>
             <p className="mx-auto max-w-[600px] text-[17px] leading-[1.68] text-[var(--graphite)] max-[680px]:text-[16px]">
               Send us a quick enquiry for a free site visit, or call and
@@ -359,7 +353,7 @@ export default function App() {
             <ol className="mx-auto mt-12 grid max-w-[760px] grid-cols-3 gap-6 border-t border-[var(--line)] pt-8 text-left max-[680px]:mt-9 max-[680px]:gap-3 max-[680px]:pt-6 max-[680px]:text-center">
               {NEXT_STEPS.map((step, i) => (
                 <li key={step.title} className="flex items-start gap-3 max-[680px]:flex-col max-[680px]:items-center max-[680px]:gap-1.5">
-                  <span className="font-display text-[26px] leading-none text-[var(--pink-aa)] italic">
+                  <span className="font-display text-[26px] leading-none text-[var(--pink-aa)]">
                     {String(i + 1).padStart(2, '0')}
                   </span>
                   <span>

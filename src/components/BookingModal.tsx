@@ -317,7 +317,7 @@ export function BookingModal({
                     <CheckCircle size={30} weight="fill" className="text-[var(--pink)]" />
                   </motion.span>
                   <div>
-                    <p className="text-[13px] text-[var(--muted)]">Enquiry reference</p>
+                    <p className="text-[14px] text-[var(--muted)]">Enquiry reference</p>
                     <p className="text-[20px] font-bold tracking-[-0.01em] tabular-nums">
                       {confirmation.refCode}
                     </p>
@@ -373,7 +373,7 @@ export function BookingModal({
                   ))}
                 </div>
 
-                <p className="text-[13px] font-semibold text-[var(--muted)]">
+                <p className="text-[14px] font-semibold text-[var(--muted)]">
                   Step {step + 1} of 3
                 </p>
 
