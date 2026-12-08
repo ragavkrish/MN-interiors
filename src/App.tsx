@@ -16,9 +16,9 @@ import { Hero } from './components/Hero';
 import { MdSection } from './components/MdSection';
 import { Navbar } from './components/Navbar';
 import { ServicesFloorPlan } from './components/ServicesFloorPlan';
+import { SpacesMoodboard } from './components/SpacesMoodboard';
 import { WorkShowcase } from './components/WorkShowcase';
 import {
-  CHENNAI_BENCHMARKS,
   CONTACT_INFO,
   FAQS,
   STATS_BAND,
@@ -202,43 +202,7 @@ export default function App() {
               </p>
             </div>
 
-            <div className="grid-3 card-rail mt-12" data-reveal-group>
-              {CHENNAI_BENCHMARKS.map((project) => {
-                const isFeatured = Boolean(project.featured);
-                return (
-                  <article
-                    key={project.title}
-                    className={`flex flex-col justify-between rounded-[16px] border bg-[var(--white)] p-[28px] text-[var(--ink)] ${
-                      isFeatured ? 'border-[var(--pink)]' : 'border-[var(--line)]'
-                    }`}
-                  >
-                    <div>
-                      <h3 className="font-display text-[clamp(24px,2.1vw,26px)] leading-[1.15] font-semibold tracking-[-0.01em] text-[var(--ink)] min-[1001px]:min-h-[2.3em]">
-                        {project.title}
-                      </h3>
-
-                      <p className="mt-2 text-[14px] font-medium text-[var(--muted)]">
-                        {project.meta}
-                      </p>
-
-                      <p className="mt-4 text-[16px] leading-[1.65] text-[var(--graphite)]">
-                        {project.summary}
-                      </p>
-                    </div>
-
-                    <div
-                      className={`mt-6 rounded-[10px] px-4 py-3 text-[14px] font-semibold ${
-                        isFeatured
-                          ? 'bg-[var(--tint)] text-[var(--pink-aa)]'
-                          : 'border border-[var(--line)] bg-[var(--mist)] text-[var(--ink)]'
-                      }`}
-                    >
-                      {project.result}
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
+            <SpacesMoodboard onEnquire={handleEnquireStyle} />
           </div>
         </section>
 

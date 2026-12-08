@@ -29,6 +29,11 @@ export interface ProjectBenchmark {
   meta: string;
   summary: string;
   result: string;
+  /** Short version of `result` for the round stamp on the moodboard print */
+  stamp: string;
+  imageSrc: string;
+  imageAlt: string;
+  enquiryScope: string;
   featured?: boolean;
 }
 
@@ -419,6 +424,11 @@ export const CHENNAI_BENCHMARKS: ProjectBenchmark[] = [
     summary:
       'Custom modular kitchen, bedroom wardrobes with loft storage, warm backlit living room TV unit with glass display shelves, and a decorative carved pooja mandapam.',
     result: 'Completed neatly as promised',
+    stamp: 'Done as promised',
+    imageSrc: '/src/assets/images/real_chennai_tv_wall_1795857020948.jpg',
+    imageAlt:
+      'Living room TV feature wall with fluted wood slats, warm LED lighting and lit glass display cabinets',
+    enquiryScope: 'Full Home Interiors',
     featured: true,
   },
   {
@@ -427,6 +437,11 @@ export const CHENNAI_BENCHMARKS: ProjectBenchmark[] = [
     summary:
       'Bright, practical interior design planned carefully around the family’s budget—with durable plywood cabinets, smooth matte finishes, and smart storage in every room.',
     result: '100% within agreed budget',
+    stamp: 'Within budget',
+    imageSrc: '/src/assets/images/real_chennai_wardrobe_1795857024068.jpg',
+    imageAlt:
+      'Floor-to-ceiling matte beige bedroom wardrobe with wood trim accents and loft storage',
+    enquiryScope: 'Full Home Interiors',
   },
   {
     title: 'Neat and organized commercial space interiors',
@@ -434,6 +449,11 @@ export const CHENNAI_BENCHMARKS: ProjectBenchmark[] = [
     summary:
       'Full commercial space interior built for daily customer footfall—clean counters, organized shelving, attractive lighting, and durable finishing delivered right on schedule.',
     result: 'Rated 5 ★ for workmanship',
+    stamp: 'Rated 5 ★',
+    imageSrc: '/src/assets/images/real_chennai_shop_1795857024923.jpg',
+    imageAlt:
+      'Commercial space with a fluted wood counter, backlit wooden display shelves and ceiling spotlights',
+    enquiryScope: 'Commercial Spaces',
   },
 ];
 
