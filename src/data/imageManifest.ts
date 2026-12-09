@@ -13,4 +13,5 @@ export const IMAGE_WIDTHS: Record<string, number[]> = {
   real_chennai_shop_1795857024923: [320, 640, 960, 1376],
   real_chennai_tv_wall_1795857020948: [320, 640, 960, 1200],
   real_chennai_wardrobe_1795857024068: [320, 640, 960, 1200],
+  service_dining_hero_crop: [320, 632],
 };

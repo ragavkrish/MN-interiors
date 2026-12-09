@@ -862,7 +862,6 @@ html.mn-intro-playing .hero-enter-rise {
 .fp-furn-fill { fill: #ECEAE6; stroke: #8B8D93; stroke-width: 1.2; }
 .fp-door { fill: none; stroke: #A9ABB0; stroke-width: 1; stroke-dasharray: 3 3; }
 .fp-label { font-family: var(--fp-serif); font-style: italic; font-size: 17px; fill: var(--fp-muted); }
-.fp-label-sm { font-size: 14px; }
 .fp-num { font-family: var(--fp-sans); font-size: 12px; font-weight: 600; letter-spacing: 0.1em; fill: var(--fp-muted); }
 
 /* Rooms */
@@ -1004,7 +1003,6 @@ html.mn-intro-playing .hero-enter-rise {
 
 @media (max-width: 600px) {
   .fp-label { font-size: 22px; }
-  .fp-label-sm { font-size: 18px; }
   .fp-num { display: none; }
 }
 

@@ -13,7 +13,7 @@ export interface RoomScope {
   spec: string;
   hot?: boolean;
   /** Label drawn inside the floor plan */
-  roomLabel: 'Kitchen' | 'Bedroom' | 'Pooja' | 'Living' | 'Bath' | 'Bedroom 2';
+  roomLabel: 'Kitchen' | 'Bedroom' | 'Pooja' | 'Living' | 'Bath' | 'Bedroom 2' | 'Dining';
   /** Short name for the mobile tabs */
   shortLabel: string;
   /** Ends the button text "Get a quote for …" */
@@ -414,6 +414,19 @@ export const SIGNATURE_ROOMS: RoomScope[] = [
     imageAlt:
       'Luxury contemporary second bedroom with a floor-to-ceiling matte taupe and warm oak wardrobe integrated into a floating study desk, backlit shelving, and a vertical oak slatted headboard wall',
     enquiryScope: 'Wardrobes and Bedrooms',
+  },
+  {
+    tag: 'Made for family meals',
+    title: 'Dining areas and crockery units',
+    body: 'Warm dining spaces built around the way your family eats together—walnut dining tables, backlit crockery and bar units, fluted wall paneling, and statement pendant lighting over the table.',
+    spec: 'Lighting, paneling and storage',
+    roomLabel: 'Dining',
+    shortLabel: 'Dining',
+    ctaNoun: 'dining areas',
+    imageSrc: '/src/assets/images/service_dining_hero_crop.jpg',
+    imageAlt:
+      'Contemporary dining area with a dark walnut dining table, upholstered chairs, a brass linear pendant light, and full-height glass doors opening onto a lit garden',
+    enquiryScope: 'Full Home Interiors',
   },
 ];
 
