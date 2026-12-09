@@ -8,21 +8,22 @@ interface ServicesFloorPlanProps {
 
 /*
  * Floor-plan geometry, viewBox "0 0 600 450".
- * `i` = index into SIGNATURE_ROOMS (0 kitchens, 1 wardrobes, 2 pooja, 3 living, 4 bath, 5 bedroom 2).
- * Array order = reveal order (Living, Kitchen, Pooja, Bedroom, Bath, Bedroom 2).
+ * `i` = index into SIGNATURE_ROOMS (0 kitchens, 1 wardrobes, 2 pooja, 3 living, 4 bath, 5 bedroom 2, 6 dining).
+ * Array order = reveal order (Living, Kitchen, Pooja, Dining, Bedroom, Bath, Bedroom 2).
  * (x, y, w, h) = room rect, (lx, ly) = label baseline, (px, py) = pin centre.
  */
 const ROOMS = [
   { i: 3, x: 20, y: 20, w: 330, h: 240, lx: 40, ly: 238, px: 185, py: 140 },
   { i: 0, x: 350, y: 20, w: 230, h: 180, lx: 390, ly: 160, px: 465, py: 110 },
   { i: 2, x: 350, y: 200, w: 110, h: 100, lx: 368, ly: 268, px: 405, py: 238 },
+  { i: 6, x: 460, y: 200, w: 120, h: 100, lx: 478, ly: 268, px: 520, py: 238 },
   { i: 1, x: 20, y: 260, w: 290, h: 170, lx: 64, ly: 412, px: 120, py: 335 },
   { i: 4, x: 310, y: 300, w: 110, h: 130, lx: 326, ly: 412, px: 365, py: 345 },
   { i: 5, x: 420, y: 300, w: 160, h: 130, lx: 438, ly: 412, px: 500, py: 345 },
 ] as const;
 
 // Non-uniform stagger for room labels + pins during the first reveal (ms).
-const REVEAL_DELAYS = [900, 960, 1020, 1080, 1140, 1200];
+const REVEAL_DELAYS = [900, 950, 1000, 1050, 1100, 1150, 1200];
 
 // Radius that lets the flood circle cover the whole room from its pin.
 const floodRadius = (r: (typeof ROOMS)[number]) =>
@@ -225,11 +226,13 @@ export function ServicesFloorPlan({ onEnquire }: ServicesFloorPlanProps) {
             <rect className="fp-furn" x="462" y="310" width="76" height="62" rx="4" />
             <rect className="fp-furn" x="470" y="315" width="27" height="13" rx="3" />
             <rect className="fp-furn" x="503" y="315" width="27" height="13" rx="3" />
+            {/* Dining: crockery console, table, chairs */}
+            <rect className="fp-furn-fill" x="556" y="210" width="16" height="78" />
+            <rect className="fp-furn" x="490" y="210" width="50" height="24" rx="3" />
+            <path className="fp-furn" d="M498 206 h12 M520 206 h12 M498 238 h12 M520 238 h12" />
             {/* Doors */}
             <path className="fp-door" d="M350 120 a40 40 0 0 1 -40 40" />
             <path className="fp-door" d="M190 260 a36 36 0 0 0 36 36" />
-            {/* Non-interactive rooms */}
-            <text className="fp-label fp-label-sm" x="485" y="262">Dining</text>
           </g>
 
           {/* Walls */}
@@ -288,19 +291,67 @@ export function ServicesFloorPlan({ onEnquire }: ServicesFloorPlanProps) {
       <div className="fp-detail" aria-live="polite">
         <div className="fp-photo">
           <div className="fp-par" data-parallax>
-            {SIGNATURE_ROOMS.map((s, i) => (
-              <img
-                key={s.imageSrc}
-                {...responsiveImg(s.imageSrc, '(max-width: 900px) calc(100vw - 40px), 470px')}
-                alt={i === active ? s.imageAlt : ''}
-                aria-hidden={i === active ? undefined : true}
-                data-on={i === active ? '1' : '0'}
-                width={1200}
-                height={750}
-                loading={i === 0 ? 'eager' : 'lazy'}
-                decoding="async"
-              />
-            ))}
+            {SIGNATURE_ROOMS.map((s, i) =>
+              s.imageSrc ? (
+                <img
+                  key={s.roomLabel}
+                  {...responsiveImg(s.imageSrc, '(max-width: 900px) calc(100vw - 40px), 470px')}
+                  alt={i === active ? s.imageAlt : ''}
+                  aria-hidden={i === active ? undefined : true}
+                  data-on={i === active ? '1' : '0'}
+                  width={1200}
+                  height={750}
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                />
+              ) : (
+                <div
+                  key={s.roomLabel}
+                  className="fp-photo-fallback"
+                  role="img"
+                  aria-label={s.imageAlt}
+                  aria-hidden={i === active ? undefined : true}
+                  data-on={i === active ? '1' : '0'}
+                >
+                  <svg
+                    viewBox="0 0 480 300"
+                    className="fp-fallback-svg"
+                    aria-hidden="true"
+                  >
+                    <defs>
+                      <linearGradient id="fp-dining-glow" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="#D6AE78" stopOpacity="0.32" />
+                        <stop offset="100%" stopColor="#D6AE78" stopOpacity="0.04" />
+                      </linearGradient>
+                    </defs>
+                    {/* Backlit crockery & buffet elevation */}
+                    <rect x="64" y="42" width="352" height="168" fill="none" stroke="rgba(214,174,120,0.38)" strokeWidth="1.2" />
+                    {/* Left & right fluted glass display towers */}
+                    <rect x="74" y="52" width="76" height="148" fill="url(#fp-dining-glow)" stroke="rgba(214,174,120,0.55)" strokeWidth="1" />
+                    <path d="M74 88 H150 M74 124 H150 M74 160 H150" stroke="rgba(250,246,240,0.28)" strokeWidth="0.9" />
+                    <rect x="330" y="52" width="76" height="148" fill="url(#fp-dining-glow)" stroke="rgba(214,174,120,0.55)" strokeWidth="1" />
+                    <path d="M330 88 H406 M330 124 H406 M330 160 H406" stroke="rgba(250,246,240,0.28)" strokeWidth="0.9" />
+                    {/* Center buffet niche & backlit shelves */}
+                    <rect x="160" y="52" width="160" height="86" fill="rgba(214,174,120,0.08)" stroke="rgba(214,174,120,0.4)" strokeWidth="1" />
+                    <line x1="170" y1="95" x2="310" y2="95" stroke="rgba(214,174,120,0.65)" strokeWidth="1.2" />
+                    <rect x="160" y="144" width="160" height="56" fill="rgba(250,246,240,0.06)" stroke="rgba(214,174,120,0.45)" strokeWidth="1" />
+                    <path d="M213 144 V200 M267 144 V200" stroke="rgba(214,174,120,0.3)" strokeWidth="0.9" />
+                    {/* Linear brass pendant */}
+                    <path d="M196 18 V70 M284 18 V70" stroke="rgba(214,174,120,0.55)" strokeWidth="1" />
+                    <line x1="172" y1="70" x2="308" y2="70" stroke="#E8C99B" strokeWidth="2.4" strokeLinecap="round" />
+                    {/* Foreground bespoke dining table & chairs silhouette */}
+                    <rect x="122" y="218" width="236" height="11" rx="2" fill="#E8DFD3" fillOpacity="0.9" />
+                    <path d="M168 229 V266 M312 229 V266" stroke="rgba(232,223,211,0.75)" strokeWidth="6" strokeLinecap="square" />
+                    <path d="M138 238 H158 V266 M218 238 H262 V266 M322 238 H342 V266" fill="none" stroke="rgba(214,174,120,0.45)" strokeWidth="1.2" />
+                  </svg>
+                  <div className="fp-fallback-cap">
+                    <span>{s.roomLabel}</span>
+                    <small>Bespoke crockery &amp; dining elevation</small>
+                  </div>
+                </div>
+              ),
+            )}
           </div>
         </div>
 

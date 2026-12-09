@@ -13,7 +13,7 @@ export interface RoomScope {
   spec: string;
   hot?: boolean;
   /** Label drawn inside the floor plan */
-  roomLabel: 'Kitchen' | 'Bedroom' | 'Pooja' | 'Living' | 'Bath' | 'Bedroom 2';
+  roomLabel: 'Kitchen' | 'Bedroom' | 'Pooja' | 'Living' | 'Bath' | 'Bedroom 2' | 'Dining';
   /** Short name for the mobile tabs */
   shortLabel: string;
   /** Ends the button text "Get a quote for …" */
@@ -414,6 +414,19 @@ export const SIGNATURE_ROOMS: RoomScope[] = [
     imageAlt:
       'Luxury contemporary second bedroom with a floor-to-ceiling matte taupe and warm oak wardrobe integrated into a floating study desk, backlit shelving, and a vertical oak slatted headboard wall',
     enquiryScope: 'Wardrobes and Bedrooms',
+  },
+  {
+    tag: 'Crockery & dining',
+    title: 'Dining rooms and crockery units',
+    body: 'Bespoke dining spaces anchored by floor-to-ceiling walnut and fluted-glass crockery units, warm backlit display shelves, marble buffet counters, and subtle cove lighting built for family gatherings.',
+    spec: 'Custom crockery and buffet storage',
+    roomLabel: 'Dining',
+    shortLabel: 'Dining',
+    ctaNoun: 'dining rooms',
+    imageSrc: '/src/assets/images/luxury_service_dining_1796707883906.jpg',
+    imageAlt:
+      'Luxury contemporary dining room with an eight-seater honed travertine marble table on a fluted walnut base, floor-to-ceiling backlit fluted-glass crockery units, marble buffet counter, linear brass pendant, and tropical garden view',
+    enquiryScope: 'Full Home Interiors',
   },
 ];
 

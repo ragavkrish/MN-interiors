@@ -4,6 +4,7 @@ export const IMAGE_WIDTHS: Record<string, number[]> = {
   hero_chennai_home_1795844117606: [320, 640, 960, 1376],
   luxury_service_bath_1796193711963: [320, 640, 960, 1376],
   luxury_service_bedroom2_1796193643304: [320, 640, 960, 1376],
+  luxury_service_dining_1796707883906: [320, 640, 960, 1376],
   luxury_service_kitchen_1796193633594: [320, 640, 960, 1376],
   luxury_service_living_1796193641559: [320, 640, 960, 1376],
   luxury_service_pooja_1796193637181: [320, 640, 960, 1376],
