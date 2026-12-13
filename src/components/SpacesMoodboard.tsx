@@ -13,10 +13,18 @@ const LAYOUT = [
   { x: '68%', y: '104px', r: -3, w: '310px' },
 ];
 
+// The small pooja print. It drags and flips like the others (wide screens only).
 const DETAIL = {
   src: '/src/assets/images/real_chennai_pooja_unit_1795857021813.jpg',
+  alt: 'Carved pooja unit with peacock lattice doors, warm backlighting and lit side glass shelves',
   caption: 'Detail · carved pooja unit',
+  title: 'Carved pooja unit',
+  summary:
+    'Peacock and diya lattice doors, warm golden backlighting, a drawer for pooja essentials and glass niches for lamps.',
+  result: 'Built in our own workshop',
+  enquiryScope: 'Pooja Room / TV Unit',
 };
+const DETAIL_INDEX = CHENNAI_BENCHMARKS.length;
 
 /**
  * "Spaces we have finished": finished projects pinned to a board like prints.
@@ -31,7 +39,7 @@ export function SpacesMoodboard({
 }) {
   const boardRef = useRef<HTMLDivElement>(null);
   const gsapRef = useRef<GsapModule | null>(null);
-  const [flipped, setFlipped] = useState<boolean[]>(() => CHENNAI_BENCHMARKS.map(() => false));
+  const [flipped, setFlipped] = useState<boolean[]>(() => [...CHENNAI_BENCHMARKS, DETAIL].map(() => false));
   const toggleRef = useRef((i: number) => {});
   toggleRef.current = (i: number) =>
     setFlipped((prev) => prev.map((f, j) => (j === i ? !f : f)));
@@ -140,16 +148,35 @@ export function SpacesMoodboard({
       <div className="pin-board" ref={boardRef}>
         <div
           className="pin-print pin-detail"
+          data-print={DETAIL_INDEX}
           data-tilt="7"
           style={{ '--x': '21%', '--y': '372px', '--w': '230px' } as React.CSSProperties}
-          aria-hidden="true"
+          role="button"
+          tabIndex={0}
+          aria-pressed={flipped[DETAIL_INDEX]}
+          aria-label={`${DETAIL.title}: ${flipped[DETAIL_INDEX] ? 'show photo' : 'show details'}`}
+          onKeyDown={(e) => {
+            if (e.target !== e.currentTarget) return;
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              toggleRef.current(DETAIL_INDEX);
+            }
+          }}
         >
           <div className="pin-inner">
-            <div className="pin-face">
-              <img {...responsiveImg(DETAIL.src, '230px')} alt="" loading="lazy" decoding="async" draggable={false} />
+            <div className="pin-face" inert={flipped[DETAIL_INDEX]}>
+              <img {...responsiveImg(DETAIL.src, '230px')} alt={DETAIL.alt} loading="lazy" decoding="async" draggable={false} />
               <div className="pin-cap">
                 <span>{DETAIL.caption}</span>
               </div>
+            </div>
+            <div className="pin-face pin-back" inert={!flipped[DETAIL_INDEX]}>
+              <h3>{DETAIL.title}</h3>
+              <p>{DETAIL.summary}</p>
+              <p className="pin-result">{DETAIL.result}</p>
+              <button type="button" className="pin-enquire" onClick={() => onEnquire(DETAIL.enquiryScope, DETAIL.title)}>
+                Get a quote for a pooja unit <span aria-hidden="true">→</span>
+              </button>
             </div>
           </div>
         </div>

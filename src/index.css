@@ -1496,6 +1496,10 @@ html.mn-intro-playing .hero-enter-rise {
 .pin-back { transform: rotateY(180deg); display: flex; flex-direction: column; gap: 10px; padding: 22px 20px; }
 .pin-back p { font-size: var(--fs-small); line-height: 1.6; color: var(--graphite); }
 .pin-back .pin-result { font-weight: 600; color: var(--pink-aa); }
+.pin-detail .pin-back { gap: 6px; padding: 16px 16px 12px; }
+.pin-detail .pin-back h3 { font-size: 20px; }
+.pin-detail .pin-back p { font-size: 13px; line-height: 1.5; }
+.pin-detail .pin-enquire { padding: 2px 0; font-size: 13px; }
 .pin-enquire {
   margin-top: auto;
   align-self: flex-start;
