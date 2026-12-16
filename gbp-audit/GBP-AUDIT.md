@@ -27,10 +27,10 @@
 ### A second listing: Justdial, Sikkarayapuram
 The search results behind the panel show a Justdial listing for "M N Interiors in Sikkarayapuram", established 2002. Sikkarayapuram is a different locality from Kundrathur/Kavanur. If that listing is yours, claim it on Justdial and correct the address, name spelling ("MN Interiors", not "M N Interiors") and phone to match the profile. Directories that disagree on the locality weaken the profile.
 
-### Description to paste (734 characters, limit 750)
-> MN Interiors designs and builds home and commercial interiors from our own workshop on Sriperumbudur Main Road, Kundrathur. We make modular kitchens, wardrobes, carved pooja units, TV units, dining and crockery units, false ceilings, and shop and office interiors. Everything is made to measure in our workshop and fitted by our own carpenters, so the same team takes your project from design to handover. We start with a site visit and a detailed quote, use moisture-resistant boards and branded hardware suited to Chennai's climate, and back our woodwork with a 10-year warranty. We work across Kundrathur, Porur, Pallavaram, Tambaram, Poonamallee, Sriperumbudur and the rest of Chennai. Visit the workshop to see work in progress.
+### Description to paste (681 characters, limit 750)
+> MN Interiors is an interior designer with its own workshop in Kundrathur, Chennai, making modular kitchens, wardrobes, pooja units and TV units for homes, shops and offices. We also build dining and crockery units, false ceilings and complete shop and office interiors. Everything is made to measure in our workshop and fitted by our own carpenters, so one team takes your project from design to handover. We start with a site visit and a detailed quote, and back our woodwork with a 10-year warranty. We work across Kundrathur, Porur, Pallavaram, Tambaram, Poonamallee, Sriperumbudur and the rest of Chennai. Visit our workshop on Sriperumbudur Main Road to see work in progress.
 
-It has no phone number, links, prices or offers, which Google's rules don't allow in descriptions. The years of experience are left out until the opening date is settled.
+The first sentence holds what people search for (interior designer, Kundrathur, Chennai, kitchens, wardrobes, pooja units), because Google often shows only the opening of a description before "More". The description has little or no direct effect on ranking; it's there to convert people who already found you. It has no phone number, links, prices or offers, which Google's rules don't allow. The years of experience are left out until the opening date is settled.
 
 ## Verdict
 
