@@ -2,7 +2,35 @@
 
 **Date:** 2026-12-16
 **Scope:** Everything about the profile that can be checked from outside: name, address and phone (NAP) consistency across the web, how the website supports the profile, and local schema.
-**Not checked:** The profile itself. Google Maps and google.com can't be reached from this environment, and web search didn't return the listing. So the primary category, hours, photos, review count and replies, posts, Q&A, services and verification status are all **unverified**. To finish the audit, send the profile's share link (Maps → Share) or screenshots of the Business Profile dashboard.
+**Update:** The owner sent screenshots of the About, Hours and More tabs; see "Profile settings" below.
+**Originally not checked:** The profile itself. Google Maps and google.com can't be reached from this environment, and web search didn't return the listing. So the primary category, hours, photos, review count and replies, posts, Q&A, services and verification status are all **unverified**. To finish the audit, send the profile's share link (Maps → Share) or screenshots of the Business Profile dashboard.
+
+## Profile settings (from the owner's screenshots, 2026-12-16)
+
+| Field | On the profile | Verdict |
+|---|---|---|
+| Business name | MN INTERIORS | OK. No keywords stuffed in. Optional: write it "MN Interiors" to match the site and logo. |
+| Primary category | Interior designer | Correct |
+| Secondary categories | None visible | **Add** 2–4: Kitchen remodeler, Cabinet maker, Furniture maker or Carpenter, False ceiling contractor (only those you really do) |
+| Description | **Empty** | **Add** (High). Up to 750 characters: what you make, the workshop, the areas you cover. Draft below. |
+| Opening date | 6 May 2011, *set by Google* | **Conflicts with the site.** The site says "20+ years" everywhere, and a Justdial snippet in the results says "year 2002, M N Interiors in Sikkarayapuram". 2011 gives 15 years. Set the true date on the profile, or change "20+ years" on the site. **To confirm:** which year is right. |
+| Phone | 098403 84824 | Matches the site |
+| Service area | **Empty** | **Add** (High): Kundrathur, Porur, Pallavaram, Tambaram, Poonamallee, Sriperumbudur, Chennai (only areas you really serve; up to 20) |
+| Hours | Mon–Sat 09:00–21:00, **Sun 09:00–13:00** | **Conflicts with the site**, which says "Open daily · Closes 9:00 PM". Fix the site (`CONTACT_INFO.hours`) to show the Sunday half day. |
+| Special hours | Empty | Add holiday closures before Pongal, Deepavali etc., so Google doesn't show you as "open" by mistake. |
+| From the business, Accessibility, Amenities, Parking, Crowd | Empty | Fill in what's true (e.g. parking on site, wheelchair-accessible entrance). Small boost to completeness. |
+| Service options | On-site services; offers online estimates | Good |
+| Q&A | The icon has a red dot | Probably an unanswered question. **Answer it** and add 3–5 of the site's FAQs as Q&A. |
+
+**Still not seen:** the Location tab (exact address string and pin), the Contact tab (website link), reviews, photos, products and updates.
+
+### A second listing: Justdial, Sikkarayapuram
+The search results behind the panel show a Justdial listing for "M N Interiors in Sikkarayapuram", established 2002. Sikkarayapuram is a different locality from Kundrathur/Kavanur. If that listing is yours, claim it on Justdial and correct the address, name spelling ("MN Interiors", not "M N Interiors") and phone to match the profile. Directories that disagree on the locality weaken the profile.
+
+### Draft description (check facts before pasting)
+> MN Interiors designs and builds home and commercial interiors from our own workshop in Kundrathur, Chennai. We make modular kitchens, wardrobes, carved pooja units, TV units, dining and crockery units, false ceilings and shop interiors, made to measure and fitted by our own team. Every job starts with a free site visit and a detailed quote, and our woodwork carries a 10-year warranty. We serve Kundrathur, Porur, Pallavaram, Tambaram, Sriperumbudur and across Chennai. Call or WhatsApp 098403 84824, or visit our workshop on Sriperumbudur Main Road.
+
+(Google doesn't allow links, prices or offers in the description. The years of experience are left out until the opening date is settled.)
 
 ## Verdict
 
