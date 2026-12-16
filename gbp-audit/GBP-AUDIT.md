@@ -27,10 +27,10 @@
 ### A second listing: Justdial, Sikkarayapuram
 The search results behind the panel show a Justdial listing for "M N Interiors in Sikkarayapuram", established 2002. Sikkarayapuram is a different locality from Kundrathur/Kavanur. If that listing is yours, claim it on Justdial and correct the address, name spelling ("MN Interiors", not "M N Interiors") and phone to match the profile. Directories that disagree on the locality weaken the profile.
 
-### Draft description (check facts before pasting)
-> MN Interiors designs and builds home and commercial interiors from our own workshop in Kundrathur, Chennai. We make modular kitchens, wardrobes, carved pooja units, TV units, dining and crockery units, false ceilings and shop interiors, made to measure and fitted by our own team. Every job starts with a free site visit and a detailed quote, and our woodwork carries a 10-year warranty. We serve Kundrathur, Porur, Pallavaram, Tambaram, Sriperumbudur and across Chennai. Call or WhatsApp 098403 84824, or visit our workshop on Sriperumbudur Main Road.
+### Description to paste (734 characters, limit 750)
+> MN Interiors designs and builds home and commercial interiors from our own workshop on Sriperumbudur Main Road, Kundrathur. We make modular kitchens, wardrobes, carved pooja units, TV units, dining and crockery units, false ceilings, and shop and office interiors. Everything is made to measure in our workshop and fitted by our own carpenters, so the same team takes your project from design to handover. We start with a site visit and a detailed quote, use moisture-resistant boards and branded hardware suited to Chennai's climate, and back our woodwork with a 10-year warranty. We work across Kundrathur, Porur, Pallavaram, Tambaram, Poonamallee, Sriperumbudur and the rest of Chennai. Visit the workshop to see work in progress.
 
-(Google doesn't allow links, prices or offers in the description. The years of experience are left out until the opening date is settled.)
+It has no phone number, links, prices or offers, which Google's rules don't allow in descriptions. The years of experience are left out until the opening date is settled.
 
 ## Verdict
 
