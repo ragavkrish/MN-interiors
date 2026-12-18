@@ -1624,7 +1624,7 @@ html.mn-intro-playing .hero-enter-rise {
 .ct-way-row { margin-top: auto; display: flex; gap: 8px; flex-wrap: wrap; }
 
 /* After you call */
-.ct-after { background: var(--tint); padding-block: var(--band-pad); }
+.ct-after { background: var(--white); padding-block: var(--band-pad); }
 .ct-after-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: clamp(40px, 6vw, 88px); align-items: start; }
 .ct-md { position: sticky; top: calc(var(--nav-h) + 32px); }
 .ct-md figure { margin: 0; }
