@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
 /* Fallback faces scaled to the web fonts' widths, so text keeps its line
-   breaks while Cormorant Garamond and Manrope load (no reflow on swap). */
+   breaks while Bodoni Moda and Raleway load (sizes tuned for the old fonts; retune if kept). */
 @font-face {
-  font-family: 'Cormorant Fallback';
+  font-family: 'Bodoni Fallback';
   src: local('Times New Roman'), local('Liberation Serif'), local('Georgia');
   size-adjust: 96.4%;
 }
 @font-face {
-  font-family: 'Manrope Fallback';
+  font-family: 'Raleway Fallback';
   src: local('Arial'), local('Liberation Sans'), local('Helvetica');
   size-adjust: 102.3%;
 }
@@ -59,8 +59,8 @@
   --fs-body: 16px;    /* paragraphs */
   --fs-lead: 17px;    /* section intros */
   --label-track: 0.14em;
-  --h2-size: clamp(38px, calc(27px + 2.82vw), 62px);
-  --h3-lg: clamp(28px, calc(22px + 1.2vw), 36px);
+  --h2-size: clamp(32px, calc(22px + 2.3vw), 50px);
+  --h3-lg: clamp(24px, calc(19px + 1vw), 30px);
 
   /* Space left above a heading after a nav jump */
   --land-gap: clamp(24px, 2.4vw, 36px);
@@ -80,7 +80,7 @@
   }
 
   body {
-    font-family: 'Manrope Variable', 'Manrope Fallback', system-ui, -apple-system, sans-serif;
+    font-family: 'Raleway Variable', 'Raleway Fallback', system-ui, -apple-system, sans-serif;
     font-size: 16px;
     color: var(--ink);
     background-color: var(--white);
@@ -122,26 +122,26 @@
 }
 
 .font-display {
-  font-family: 'Cormorant Garamond', 'Cormorant Fallback', Georgia, 'Times New Roman', serif;
+  font-family: 'Bodoni Moda Variable', 'Bodoni Fallback', Georgia, 'Times New Roman', serif;
   letter-spacing: -0.01em;
 }
 
 .font-body {
-  font-family: 'Manrope Variable', 'Manrope Fallback', system-ui, -apple-system, sans-serif;
+  font-family: 'Raleway Variable', 'Raleway Fallback', system-ui, -apple-system, sans-serif;
 }
 
 /* Display headline typography tuned for Cormorant Garamond */
 .hero-h1 {
-  font-family: 'Cormorant Garamond', 'Cormorant Fallback', Georgia, 'Times New Roman', serif;
-  font-size: clamp(50px, 6.8vw, 86px);
+  font-family: 'Bodoni Moda Variable', 'Bodoni Fallback', Georgia, 'Times New Roman', serif;
+  font-size: clamp(40px, 5.4vw, 68px);
   font-weight: 500;
-  line-height: 1.02;
+  line-height: 1.08;
   letter-spacing: -0.01em;
   text-wrap: balance;
 }
 
 .section-h2 {
-  font-family: 'Cormorant Garamond', 'Cormorant Fallback', Georgia, 'Times New Roman', serif;
+  font-family: 'Bodoni Moda Variable', 'Bodoni Fallback', Georgia, 'Times New Roman', serif;
   font-size: var(--h2-size);
   font-weight: 500;
   line-height: 1.04;
@@ -151,8 +151,8 @@
 }
 
 .section-h2-xl {
-  font-family: 'Cormorant Garamond', 'Cormorant Fallback', Georgia, 'Times New Roman', serif;
-  font-size: clamp(44px, calc(30px + 3.53vw), 74px);
+  font-family: 'Bodoni Moda Variable', 'Bodoni Fallback', Georgia, 'Times New Roman', serif;
+  font-size: clamp(36px, calc(24px + 2.8vw), 60px);
   font-weight: 500;
   line-height: 1.02;
   letter-spacing: -0.01em;
@@ -162,7 +162,7 @@
 
 /* Editorial eyebrow label (tiny Manrope uppercase, sparingly used) */
 .eyebrow-label {
-  font-family: 'Manrope Variable', 'Manrope Fallback', system-ui, -apple-system, sans-serif;
+  font-family: 'Raleway Variable', 'Raleway Fallback', system-ui, -apple-system, sans-serif;
   font-size: var(--fs-label);
   font-weight: 600;
   letter-spacing: var(--label-track);
@@ -215,7 +215,7 @@
 /* Hero headline on phones: keep each phrase whole on one line */
 @media (max-width: 680px) {
   .hero-h1 {
-    font-size: min(50px, 11.4vw);
+    font-size: min(38px, 8.6vw);
   }
   .hero-h1 .hero-line {
     display: block;
@@ -331,7 +331,7 @@
   /* Off-white, not --tint: tint on terracotta is 4.10:1 and fails AA for
      button-size text; --white is 4.74:1 (6.64:1 on hover). */
   color: var(--white);
-  font-family: 'Manrope Variable', 'Manrope Fallback', system-ui, sans-serif;
+  font-family: 'Raleway Variable', 'Raleway Fallback', system-ui, sans-serif;
   font-weight: 600;
   border-radius: 10px;
   white-space: nowrap;
@@ -364,7 +364,7 @@
   gap: 8px;
   background-color: var(--ink);
   color: var(--white);
-  font-family: 'Manrope Variable', 'Manrope Fallback', system-ui, sans-serif;
+  font-family: 'Raleway Variable', 'Raleway Fallback', system-ui, sans-serif;
   font-weight: 600;
   border-radius: 10px;
   white-space: nowrap;
@@ -401,7 +401,7 @@
   background-color: transparent;
   color: var(--white);
   border: 1px solid rgba(250, 250, 248, 0.36);
-  font-family: 'Manrope Variable', 'Manrope Fallback', system-ui, sans-serif;
+  font-family: 'Raleway Variable', 'Raleway Fallback', system-ui, sans-serif;
   font-weight: 600;
   border-radius: 10px;
   white-space: nowrap;
@@ -625,8 +625,8 @@
 }
 
 .stats-num {
-  font-family: 'Cormorant Garamond', 'Cormorant Fallback', Georgia, 'Times New Roman', serif;
-  font-size: clamp(44px, 4.8vw, 62px);
+  font-family: 'Bodoni Moda Variable', 'Bodoni Fallback', Georgia, 'Times New Roman', serif;
+  font-size: clamp(36px, 3.9vw, 50px);
   font-weight: 500;
   line-height: 1;
   letter-spacing: -0.02em;
@@ -825,8 +825,8 @@ html.mn-intro-playing .hero-enter-rise {
   --fp-stone: var(--mist, #E7E5E1);
   --fp-paper: var(--white, #FAFAF8);
   --fp-ease: var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1));
-  --fp-serif: 'Cormorant Garamond', 'Cormorant Fallback', Georgia, 'Times New Roman', serif;
-  --fp-sans: 'Manrope Variable', 'Manrope Fallback', system-ui, -apple-system, sans-serif;
+  --fp-serif: 'Bodoni Moda Variable', 'Bodoni Fallback', Georgia, 'Times New Roman', serif;
+  --fp-sans: 'Raleway Variable', 'Raleway Fallback', system-ui, -apple-system, sans-serif;
 
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
@@ -1030,8 +1030,8 @@ html.mn-intro-playing .hero-enter-rise {
   --ws-stone: var(--mist, #E7E5E1);
   --ws-paper: var(--white, #FAFAF8);
   --ws-ease: var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1));
-  --ws-serif: 'Cormorant Garamond', 'Cormorant Fallback', Georgia, 'Times New Roman', serif;
-  --ws-sans: 'Manrope Variable', 'Manrope Fallback', system-ui, -apple-system, sans-serif;
+  --ws-serif: 'Bodoni Moda Variable', 'Bodoni Fallback', Georgia, 'Times New Roman', serif;
+  --ws-sans: 'Raleway Variable', 'Raleway Fallback', system-ui, -apple-system, sans-serif;
   background: var(--ws-paper);
   color: var(--ws-ink);
 }
@@ -1156,13 +1156,13 @@ html.mn-intro-playing .hero-enter-rise {
 .mdx-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(40px, 6vw, 88px); align-items: center; }
 .mdx-copy { max-width: 560px; }
 .mdx-eyebrow { margin: 0 0 16px; font-size: var(--fs-label); font-weight: 700; letter-spacing: var(--label-track); text-transform: uppercase; color: var(--pista-deep); }
-.mdx-h2 { margin: 0 0 24px; font: 500 var(--h2-size)/1.04 'Cormorant Garamond', 'Cormorant Fallback', Georgia, 'Times New Roman', serif; letter-spacing: -0.005em; text-wrap: balance; }
+.mdx-h2 { margin: 0 0 24px; font: 500 var(--h2-size)/1.04 'Bodoni Moda Variable', 'Bodoni Fallback', Georgia, 'Times New Roman', serif; letter-spacing: -0.005em; text-wrap: balance; }
 .mdx-body { margin: 0 0 14px; font-size: 17px; line-height: 1.72; color: var(--graphite); max-width: 58ch; }
-.mdx-close { margin: 22px 0 0; font: 600 clamp(22px, 2vw, 26px)/1.3 'Cormorant Garamond', 'Cormorant Fallback', Georgia, serif; color: var(--ink); }
+.mdx-close { margin: 22px 0 0; font: 600 clamp(22px, 2vw, 26px)/1.3 'Bodoni Moda Variable', 'Bodoni Fallback', Georgia, serif; color: var(--ink); }
 .mdx-foot { margin-top: 28px; display: flex; align-items: center; gap: 16px; }
 .mdx-avatar { width: 52px; height: 52px; flex: none; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 2px var(--pista-wash), 0 0 0 3px var(--pink); }
 .mdx-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: 55% 18%; display: block; }
-.mdx-sig-name { display: block; font: italic 500 clamp(32px, 3vw, 38px)/1 'Cormorant Garamond', 'Cormorant Fallback', Georgia, serif; color: var(--ink); }
+.mdx-sig-name { display: block; font: italic 500 clamp(32px, 3vw, 38px)/1 'Bodoni Moda Variable', 'Bodoni Fallback', Georgia, serif; color: var(--ink); }
 .mdx-role { display: block; margin-top: 6px; font-size: 15px; font-weight: 600; color: var(--graphite); }
 
 /* Visual: fluted wood panel, terracotta block, dot grid, portrait, seal.
@@ -1187,7 +1187,7 @@ html.mn-intro-playing .hero-enter-rise {
   background: var(--ink); color: var(--white); box-shadow: 0 0 0 6px var(--pista-wash), 0 18px 30px -16px rgba(22, 24, 29, 0.6); }
 .mdx-seal svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: mdx-spin 40s linear infinite; }
 .mdx-seal-in { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-.mdx-seal-num { font: 600 clamp(28px, 2.8vw, 40px)/1 'Cormorant Garamond', 'Cormorant Fallback', Georgia, serif; }
+.mdx-seal-num { font: 600 clamp(28px, 2.8vw, 40px)/1 'Bodoni Moda Variable', 'Bodoni Fallback', Georgia, serif; }
 .mdx-seal-lbl { margin-top: 2px; font-size: var(--fs-label); font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--brass); }
 @keyframes mdx-spin { to { transform: rotate(360deg); } }
 
@@ -1467,7 +1467,7 @@ html.mn-intro-playing .hero-enter-rise {
 .pin-face img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
 .pin-cap { padding-top: 14px; }
 .pin-cap h3, .pin-back h3 {
-  font-family: 'Cormorant Garamond', 'Cormorant Fallback', Georgia, 'Times New Roman', serif;
+  font-family: 'Bodoni Moda Variable', 'Bodoni Fallback', Georgia, 'Times New Roman', serif;
   font-size: 23px;
   font-weight: 600;
   line-height: 1.1;
@@ -1538,7 +1538,7 @@ html.mn-intro-playing .hero-enter-rise {
   padding: 22px 20px;
   background: var(--tint);
   box-shadow: 0 10px 24px rgba(22, 24, 29, 0.12);
-  font-family: 'Cormorant Garamond', 'Cormorant Fallback', Georgia, 'Times New Roman', serif;
+  font-family: 'Bodoni Moda Variable', 'Bodoni Fallback', Georgia, 'Times New Roman', serif;
   font-style: italic;
   font-size: 22px;
   line-height: 1.25;
@@ -1548,7 +1548,7 @@ html.mn-intro-playing .hero-enter-rise {
   -webkit-user-select: none;
   user-select: none;
 }
-.pin-note small { display: block; margin-top: 10px; font-family: 'Manrope Variable', 'Manrope Fallback', system-ui, sans-serif; font-style: normal; font-size: var(--fs-label); font-weight: 600; color: var(--pink-aa); letter-spacing: 0.04em; }
+.pin-note small { display: block; margin-top: 10px; font-family: 'Raleway Variable', 'Raleway Fallback', system-ui, sans-serif; font-style: normal; font-size: var(--fs-label); font-weight: 600; color: var(--pink-aa); letter-spacing: 0.04em; }
 .pin-note-narrow { display: none; }
 @media (hover: hover) and (pointer: fine) {
   .pin-enquire:hover span { transform: translateX(3px); }
@@ -1567,8 +1567,8 @@ html.mn-intro-playing .hero-enter-rise {
 .ct-eyebrow { margin: 0; font-size: var(--fs-label); font-weight: 600; letter-spacing: var(--label-track); text-transform: uppercase; color: var(--pink-aa); }
 .ct-eyebrow-dark { color: var(--pink-on-dark); }
 .ct-eyebrow-tint { color: var(--tint); }
-.ct-h1 { font-family: 'Cormorant Garamond', 'Cormorant Fallback', Georgia, serif; font-weight: 500; font-size: clamp(48px, 6.4vw, 84px); line-height: 1.02; letter-spacing: -0.01em; margin: 14px 0 22px; text-wrap: balance; }
-.ct-h2 { font-family: 'Cormorant Garamond', 'Cormorant Fallback', Georgia, serif; font-weight: 500; font-size: clamp(38px, 4.6vw, 60px); line-height: 1.04; letter-spacing: -0.01em; margin: 12px 0 14px; text-wrap: balance; }
+.ct-h1 { font-family: 'Bodoni Moda Variable', 'Bodoni Fallback', Georgia, serif; font-weight: 500; font-size: clamp(40px, 5.2vw, 68px); line-height: 1.04; letter-spacing: -0.01em; margin: 14px 0 22px; text-wrap: balance; }
+.ct-h2 { font-family: 'Bodoni Moda Variable', 'Bodoni Fallback', Georgia, serif; font-weight: 500; font-size: clamp(32px, 3.7vw, 48px); line-height: 1.06; letter-spacing: -0.01em; margin: 12px 0 14px; text-wrap: balance; }
 
 .ct-btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 10px; font-weight: 600; white-space: nowrap; cursor: pointer; color: var(--white); background: transparent; box-shadow: inset 0 0 0 1px rgba(250, 250, 248, 0.28); transition: box-shadow 150ms ease, transform 160ms var(--ease-out); }
 .ct-btn-white { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 10px; font-weight: 600; white-space: nowrap; color: var(--ink); background: var(--white); transition: background-color 150ms ease, transform 160ms var(--ease-out); }
@@ -1602,7 +1602,7 @@ html.mn-intro-playing .hero-enter-rise {
 .ct-photo-cap { position: absolute; top: 16px; left: 16px; z-index: 1; font-size: 12px; background: var(--ink-glass); padding: 6px 10px; border-radius: 999px; color: rgba(250, 250, 248, 0.88); }
 .ct-badge { position: absolute; left: 20px; right: 20px; bottom: 20px; z-index: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(250, 250, 248, 0.16); border-radius: 14px; overflow: hidden; backdrop-filter: blur(10px); }
 .ct-badge div { background: rgba(22, 24, 29, 0.55); padding: 14px 16px; }
-.ct-badge b { display: block; font-family: 'Cormorant Garamond', 'Cormorant Fallback', Georgia, serif; font-size: 28px; font-weight: 600; line-height: 1; }
+.ct-badge b { display: block; font-family: 'Bodoni Moda Variable', 'Bodoni Fallback', Georgia, serif; font-size: 28px; font-weight: 600; line-height: 1; }
 .ct-badge span { font-size: 12px; color: rgba(250, 250, 248, 0.72); }
 
 /* Ways to reach us */
@@ -1625,7 +1625,7 @@ html.mn-intro-playing .hero-enter-rise {
 .ct-md figure { margin: 0; }
 .ct-md img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 18px; }
 .ct-md figcaption { position: relative; margin: -56px 20px 0; background: var(--white); border-radius: 14px; padding: 18px 20px; box-shadow: 0 12px 32px rgba(22, 24, 29, 0.12); }
-.ct-md q { display: block; font-family: 'Cormorant Garamond', 'Cormorant Fallback', Georgia, serif; font-style: italic; font-size: 21px; line-height: 1.35; }
+.ct-md q { display: block; font-family: 'Bodoni Moda Variable', 'Bodoni Fallback', Georgia, serif; font-style: italic; font-size: 21px; line-height: 1.35; }
 .ct-md small { display: block; margin-top: 10px; font-size: 13px; color: var(--muted); }
 .ct-md small b { color: var(--ink); }
 .ct-sub { color: var(--graphite); font-size: var(--fs-lead); line-height: 1.65; margin: 0 0 40px; max-width: 54ch; }
@@ -1633,7 +1633,7 @@ html.mn-intro-playing .hero-enter-rise {
 .ct-steps::before { content: ""; position: absolute; left: 21px; top: 22px; bottom: 22px; width: 2px; background: repeating-linear-gradient(var(--pink) 0 6px, transparent 6px 12px); opacity: 0.55; }
 .ct-steps li { position: relative; display: grid; grid-template-columns: 44px 1fr; gap: 20px; padding-bottom: 34px; }
 .ct-steps li:last-child { padding-bottom: 0; }
-.ct-step-num { width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: var(--white); display: grid; place-items: center; font-family: 'Cormorant Garamond', 'Cormorant Fallback', Georgia, serif; font-size: 21px; font-weight: 600; }
+.ct-step-num { width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: var(--white); display: grid; place-items: center; font-family: 'Bodoni Moda Variable', 'Bodoni Fallback', Georgia, serif; font-size: 21px; font-weight: 600; }
 .ct-steps li:first-child .ct-step-num { background: var(--pink); }
 .ct-steps h3 { margin: 8px 0 6px; font-size: 19px; font-weight: 700; }
 .ct-steps p { margin: 0; color: var(--graphite); line-height: 1.62; }
