@@ -76,7 +76,7 @@ function SketchMap() {
       <path d="M330 296 L 350 120" fill="none" stroke="rgba(250,250,248,.6)" strokeWidth="6" strokeLinecap="round" />
       <path d="M190 306 L 170 470" fill="none" stroke="rgba(250,250,248,.35)" strokeWidth="5" strokeLinecap="round" />
       <path d="M470 270 L 500 470" fill="none" stroke="rgba(250,250,248,.35)" strokeWidth="5" strokeLinecap="round" />
-      <text x="40" y="360" fill="rgba(250,250,248,.85)" fontFamily="Inter Variable, sans-serif" fontSize="14" fontWeight="700" letterSpacing="1.5">
+      <text x="40" y="360" fill="rgba(250,250,248,.85)" fontFamily="Hanken Grotesk Variable, sans-serif" fontSize="14" fontWeight="700" letterSpacing="1.5">
         SRIPERUMBUDUR MAIN ROAD
       </text>
       <g className="ct-pin">
@@ -84,10 +84,10 @@ function SketchMap() {
         <circle cx="344" cy="112" r="9" fill="#FAFAF8" />
       </g>
       <rect x="380" y="70" width="196" height="58" rx="10" fill="#FAFAF8" />
-      <text x="394" y="96" fontFamily="Instrument Serif, serif" fontSize="22" fontWeight="600" fill="#16181D">
+      <text x="394" y="96" fontFamily="EB Garamond Variable, serif" fontSize="22" fontWeight="600" fill="#16181D">
         MN Interiors
       </text>
-      <text x="394" y="116" fontFamily="Inter Variable, sans-serif" fontSize="12" fill="#5F6268">
+      <text x="394" y="116" fontFamily="Hanken Grotesk Variable, sans-serif" fontSize="12" fill="#5F6268">
         No. 16, Ganapathy Nagar 1st St
       </text>
     </svg>

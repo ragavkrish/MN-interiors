@@ -2,9 +2,9 @@ import {createRoot, hydrateRoot} from 'react-dom/client';
 import App from './App.tsx';
 // Self-hosted fonts (served from this site, no Google Fonts request).
 // Each file covers all scripts but the browser only downloads the ones the page uses.
-import '@fontsource/instrument-serif/400.css';
-import '@fontsource/instrument-serif/400-italic.css';
-import '@fontsource-variable/inter';
+import '@fontsource-variable/eb-garamond';
+import '@fontsource-variable/eb-garamond/wght-italic.css';
+import '@fontsource-variable/hanken-grotesk';
 import './index.css';
 
 const container = document.getElementById('root')!;
