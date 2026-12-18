@@ -284,6 +284,20 @@ export const WORK_SHOWCASE_ITEMS: ShowcaseItem[] = [
   },
 ];
 
+/**
+ * The business address in parts. The footer line, the Maps link and the
+ * structured data (src/lib/schema.ts) are all built from this, so the
+ * address can't drift between them. Change the PIN here only.
+ */
+export const BUSINESS_ADDRESS = {
+  street: 'No. 16, Ganapathy Nagar 1st Street, Sriperumbudur Main Road',
+  locality: 'Kundrathur',
+  subLocality: 'Kavanur',
+  region: 'Tamil Nadu',
+  postalCode: '600089',
+  country: 'IN',
+} as const;
+
 export const CONTACT_INFO = {
   companyName: 'MN Interiors',
   phoneDisplay: '+91 98403 84824',
@@ -293,11 +307,12 @@ export const CONTACT_INFO = {
   whatsappHref:
     'https://wa.me/919840384824?text=Hi%20MN%20Interiors%2C%20I%20would%20like%20to%20enquire%20about%20interior%20work%20in%20Tamil%20Nadu.',
   mapsHref:
-    'https://www.google.com/maps/search/?api=1&query=MN+INTERIORS+No.16+Ganapathy+Nagar+1st+Street+Kundrathur+Kavanur+Tamil+Nadu+600089',
-  addressLine1: 'No. 16, Ganapathy Nagar 1st Street, Sriperumbudur Main Road',
-  addressLine2: 'Kundrathur, Kavanur, Tamil Nadu 600089',
+    `https://www.google.com/maps/search/?api=1&query=MN+INTERIORS+No.16+Ganapathy+Nagar+1st+Street+Kundrathur+Kavanur+Tamil+Nadu+${BUSINESS_ADDRESS.postalCode}`,
+  addressLine1: BUSINESS_ADDRESS.street,
+  addressLine2: `${BUSINESS_ADDRESS.locality}, ${BUSINESS_ADDRESS.subLocality}, ${BUSINESS_ADDRESS.region} ${BUSINESS_ADDRESS.postalCode}`,
   hours: 'Open daily · Closes 9:00 PM',
   website: 'mninteriors.org',
+  siteUrl: 'https://mninteriors.org/',
   googleRating: '4.9',
 } as const;
 
@@ -499,7 +514,7 @@ export const FAQS: FaqItem[] = [
   {
     question: 'Where is MN Interiors located, and which areas do you cover?',
     answer:
-      'Our office and workshop are located at No. 16, Ganapathy Nagar 1st Street, Sriperumbudur Main Road, Kundrathur, Kavanur 600089 (open daily until 9:00 PM). We take up residential and commercial space projects across the region.',
+      `Our office and workshop are located at ${BUSINESS_ADDRESS.street}, ${BUSINESS_ADDRESS.locality}, ${BUSINESS_ADDRESS.subLocality} ${BUSINESS_ADDRESS.postalCode} (open daily until 9:00 PM). We take up residential and commercial space projects across the region.`,
   },
   {
     question: 'How can I contact you directly for a quick enquiry?',

@@ -1,5 +1,19 @@
-import {createRoot} from 'react-dom/client';
+import {createRoot, hydrateRoot} from 'react-dom/client';
 import App from './App.tsx';
+// Self-hosted fonts (served from this site, no Google Fonts request).
+// Each file covers all scripts but the browser only downloads the ones the page uses.
+import '@fontsource/cormorant-garamond/500.css';
+import '@fontsource/cormorant-garamond/600.css';
+import '@fontsource/cormorant-garamond/500-italic.css';
+import '@fontsource-variable/manrope';
 import './index.css';
 
-createRoot(document.getElementById('root')!).render(<App />);
+const container = document.getElementById('root')!;
+
+// The production build ships the page already rendered (scripts/prerender.mjs),
+// so React attaches to that HTML; in dev the root is empty and React builds it.
+if (container.hasChildNodes()) {
+  hydrateRoot(container, <App />);
+} else {
+  createRoot(container).render(<App />);
+}

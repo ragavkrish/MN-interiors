@@ -80,7 +80,7 @@
   }
 
   body {
-    font-family: 'Manrope', 'Manrope Fallback', system-ui, -apple-system, sans-serif;
+    font-family: 'Manrope Variable', 'Manrope Fallback', system-ui, -apple-system, sans-serif;
     font-size: 16px;
     color: var(--ink);
     background-color: var(--white);
@@ -127,7 +127,7 @@
 }
 
 .font-body {
-  font-family: 'Manrope', 'Manrope Fallback', system-ui, -apple-system, sans-serif;
+  font-family: 'Manrope Variable', 'Manrope Fallback', system-ui, -apple-system, sans-serif;
 }
 
 /* Display headline typography tuned for Cormorant Garamond */
@@ -179,7 +179,7 @@
 
 /* Editorial eyebrow label (tiny Manrope uppercase, sparingly used) */
 .eyebrow-label {
-  font-family: 'Manrope', 'Manrope Fallback', system-ui, -apple-system, sans-serif;
+  font-family: 'Manrope Variable', 'Manrope Fallback', system-ui, -apple-system, sans-serif;
   font-size: var(--fs-label);
   font-weight: 600;
   letter-spacing: var(--label-track);
@@ -348,7 +348,7 @@
   /* Off-white, not --tint: tint on terracotta is 4.10:1 and fails AA for
      button-size text; --white is 4.74:1 (6.64:1 on hover). */
   color: var(--white);
-  font-family: 'Manrope', 'Manrope Fallback', system-ui, sans-serif;
+  font-family: 'Manrope Variable', 'Manrope Fallback', system-ui, sans-serif;
   font-weight: 600;
   border-radius: 10px;
   white-space: nowrap;
@@ -381,7 +381,7 @@
   gap: 8px;
   background-color: var(--ink);
   color: var(--white);
-  font-family: 'Manrope', 'Manrope Fallback', system-ui, sans-serif;
+  font-family: 'Manrope Variable', 'Manrope Fallback', system-ui, sans-serif;
   font-weight: 600;
   border-radius: 10px;
   white-space: nowrap;
@@ -418,7 +418,7 @@
   background-color: transparent;
   color: var(--white);
   border: 1px solid rgba(250, 250, 248, 0.36);
-  font-family: 'Manrope', 'Manrope Fallback', system-ui, sans-serif;
+  font-family: 'Manrope Variable', 'Manrope Fallback', system-ui, sans-serif;
   font-weight: 600;
   border-radius: 10px;
   white-space: nowrap;
@@ -843,7 +843,7 @@ html.mn-intro-playing .hero-enter-rise {
   --fp-paper: var(--white, #FAFAF8);
   --fp-ease: var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1));
   --fp-serif: 'Cormorant Garamond', 'Cormorant Fallback', Georgia, 'Times New Roman', serif;
-  --fp-sans: 'Manrope', 'Manrope Fallback', system-ui, -apple-system, sans-serif;
+  --fp-sans: 'Manrope Variable', 'Manrope Fallback', system-ui, -apple-system, sans-serif;
 
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
@@ -1048,7 +1048,7 @@ html.mn-intro-playing .hero-enter-rise {
   --ws-paper: var(--white, #FAFAF8);
   --ws-ease: var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1));
   --ws-serif: 'Cormorant Garamond', 'Cormorant Fallback', Georgia, 'Times New Roman', serif;
-  --ws-sans: 'Manrope', 'Manrope Fallback', system-ui, -apple-system, sans-serif;
+  --ws-sans: 'Manrope Variable', 'Manrope Fallback', system-ui, -apple-system, sans-serif;
   background: var(--ws-paper);
   color: var(--ws-ink);
 }
@@ -1567,7 +1567,7 @@ html.mn-intro-playing .hero-enter-rise {
   -webkit-user-select: none;
   user-select: none;
 }
-.pin-note small { display: block; margin-top: 10px; font-family: 'Manrope', 'Manrope Fallback', system-ui, sans-serif; font-style: normal; font-size: var(--fs-label); font-weight: 600; color: var(--pink-aa); letter-spacing: 0.04em; }
+.pin-note small { display: block; margin-top: 10px; font-family: 'Manrope Variable', 'Manrope Fallback', system-ui, sans-serif; font-style: normal; font-size: var(--fs-label); font-weight: 600; color: var(--pink-aa); letter-spacing: 0.04em; }
 .pin-note-narrow { display: none; }
 @media (hover: hover) and (pointer: fine) {
   .pin-enquire:hover span { transform: translateX(3px); }

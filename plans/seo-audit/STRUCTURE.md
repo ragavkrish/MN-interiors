@@ -8,7 +8,7 @@ Updated 2026-12-07. Business type: local service business (interior design, carp
 
 Pages are added to the sitemap **only once they exist**. A URL qualifies when it:
 
-- serves its own HTML at build time (pre-rendered), so crawlers don't receive the empty `<div id="root">`;
+- serves its own HTML at build time (pre-rendered), so crawlers don't receive the empty `<div id="root">`. The homepage is pre-rendered since 2026-12-18 (`scripts/prerender.mjs`); new routes need the same treatment;
 - returns 200, has its own `<title>`, H1 and description, and a self-referencing canonical tag;
 - is not a `#section` anchor. Sitemaps ignore fragments, so `#services` and `#faq` never go in.
 
@@ -50,7 +50,7 @@ Not planned: `/blog` until the service pages exist; `/reviews` (reviews stay on 
 | Issue (checked 2026-12-07) | Fix |
 | --- | --- |
 | `www.mninteriors.org` serves the site with 200 instead of redirecting | Cloudflare redirect rule: 301 from www to `https://mninteriors.org` |
-| No canonical tag | `<link rel="canonical" href="https://mninteriors.org/">` on the homepage, then one per page |
-| Unknown paths return the homepage with 200 | A real 404 page once routes are pre-rendered |
-| `/assets/aistudio/…` design document is public | Delete `public/assets/aistudio/` |
+| ~~No canonical tag~~ | Done: canonical on the homepage; add one per page as pages are built |
+| ~~Unknown paths return the homepage with 200~~ | Done (2026-12-18): `public/404.html`; Cloudflare Pages serves it with a 404 status |
+| ~~`/assets/aistudio/…` design document is public~~ | Done: folder deleted |
 | Not indexed | Verify the domain in Google Search Console and Bing Webmaster Tools, then submit `https://mninteriors.org/sitemap.xml` |
