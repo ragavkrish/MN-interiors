@@ -16,7 +16,7 @@ interface ContactPageProps {
 
 // The FAQ answers a visitor to this page is most likely to want.
 const CONTACT_FAQS = FAQS.filter((f) =>
-  /located|free|visit your workshop/i.test(f.question),
+  /located|visit your workshop/i.test(f.question),
 );
 
 const MAP_EMBED_SRC = `https://www.google.com/maps?q=${encodeURIComponent(
@@ -61,11 +61,11 @@ export function ContactPage({ onOpenEnquiry }: ContactPageProps) {
             </ol>
           </nav>
           <h1 className="section-h2-xl max-w-[22ch] text-[var(--ink)]">
-            Contact MN Interiors, <em>Kundrathur</em>
+            Contact MN Interiors, Kundrathur
           </h1>
           <p className="max-w-[620px] text-[17px] leading-[1.68] text-[var(--graphite)] max-[680px]:text-[16px]">
-            Call or WhatsApp us to book a free site visit, or come and see our office and workshop on
-            Sriperumbudur Main Road, Kundrathur. We take up residential and commercial projects across Chennai.
+            Book a consultation call to talk through your space, ideas and budget, or come and see our
+            office and workshop on Sriperumbudur Main Road, Kundrathur. We take up residential and commercial projects across Chennai.
           </p>
         </div>
       </section>

@@ -44,7 +44,7 @@ export const ROUTES: RouteDef[] = [
     file: 'contact.html',
     title: 'Contact MN Interiors, Kundrathur, Chennai',
     description:
-      'Call or WhatsApp MN Interiors on +91 98403 84824, or visit our office and workshop on Sriperumbudur Main Road, Kundrathur, Chennai. Open daily until 9 PM. Free site visit and quote.',
+      'Call or WhatsApp MN Interiors on +91 98403 84824, or visit our office and workshop on Sriperumbudur Main Road, Kundrathur, Chennai. Open daily until 9 PM. Book a consultation call.',
     lastmod: '2026-12-18',
     schema: () => [
       {
