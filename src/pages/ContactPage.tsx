@@ -114,7 +114,9 @@ export function ContactPage({ onOpenEnquiry }: ContactPageProps) {
               </ol>
             </nav>
             <p className="ct-eyebrow ct-eyebrow-dark">Contact · Kundrathur, Chennai</p>
-            <h1 className="ct-h1">Talk to the people who build it</h1>
+            <h1 className="ct-h1">
+              Talk to the people <span className="ct-accent">who build it</span>
+            </h1>
             <p className="ct-lead">
               Call or WhatsApp us, or come to our office and workshop on Sriperumbudur Main Road. Twenty years of
               kitchens, wardrobes and pooja rooms, built by our own team, for homes and shops across Chennai.
