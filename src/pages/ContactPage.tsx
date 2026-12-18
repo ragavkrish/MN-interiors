@@ -131,7 +131,7 @@ export function ContactPage({ onOpenEnquiry }: ContactPageProps) {
 
             <button type="button" onClick={onOpenEnquiry} className="btn-pink btn-lg mt-2 self-start max-[680px]:w-full">
               <ChatCircleText size={18} weight="fill" aria-hidden="true" />
-              <span>Get a free quote</span>
+              <span>Book a consultation</span>
               <ArrowRight size={16} weight="bold" className="btn-arrow" aria-hidden="true" />
             </button>
           </div>

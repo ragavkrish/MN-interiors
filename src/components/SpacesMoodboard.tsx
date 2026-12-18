@@ -249,7 +249,7 @@ export function SpacesMoodboard({
       <div className="mt-9 text-center">
         <button type="button" onClick={() => onEnquire('', '')} className="btn-pink btn-lg max-[680px]:w-full">
           <ChatCircleText size={18} weight="fill" aria-hidden="true" />
-          <span>Get a free quote</span>
+          <span>Book a consultation</span>
         </button>
       </div>
     </>

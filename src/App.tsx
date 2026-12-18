@@ -258,7 +258,7 @@ function HomeMain({
               className="btn-pink btn-lg max-[680px]:w-full"
             >
               <ChatCircleText size={18} weight="fill" aria-hidden="true" />
-              <span>Get a free quote</span>
+              <span>Book a consultation</span>
               <ArrowRight size={16} weight="bold" className="btn-arrow" aria-hidden="true" />
             </button>
             <a
@@ -470,7 +470,7 @@ export default function App({ path }: AppProps) {
                 onClick={openEnquiry}
                 className="inline-flex min-h-[44px] cursor-pointer items-center text-left text-[15px] font-medium text-[var(--white)]/80 transition-colors duration-150 hover:text-[var(--white)]"
               >
-                Free enquiry
+                Book a consultation
               </button>
             </nav>
           </div>
@@ -487,7 +487,7 @@ export default function App({ path }: AppProps) {
         </div>
       </footer>
 
-      {/* INTERACTIVE FREE ENQUIRY MODAL */}
+      {/* INTERACTIVE ENQUIRY MODAL */}
       <BookingModal
         isOpen={modalOpen}
         initialScope={enquiryScope}

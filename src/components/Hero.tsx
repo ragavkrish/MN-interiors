@@ -92,7 +92,7 @@ export function Hero({ onOpenEnquiry }: HeroProps) {
                 className="btn-pink btn-lg max-[680px]:w-full"
               >
                 <ChatCircleText size={18} weight="fill" aria-hidden="true" />
-                <span>Get a free quote</span>
+                <span>Book a consultation</span>
                 <ArrowRight size={16} weight="bold" className="btn-arrow" aria-hidden="true" />
               </button>
 

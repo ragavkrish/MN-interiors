@@ -275,7 +275,7 @@ export function BookingModal({
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="eyebrow-label text-[var(--pink-aa)]">
-                  {confirmation ? 'Enquiry ready to send' : 'Free quote · 3 quick questions'}
+                  {confirmation ? 'Enquiry ready to send' : 'Consultation call · 3 quick questions'}
                 </p>
                 <h2
                   id="enquiry-modal-title"
@@ -505,7 +505,7 @@ export function BookingModal({
                     disabled={!stepReady}
                     className="btn-pink btn-lg flex-1 disabled:cursor-not-allowed disabled:opacity-45"
                   >
-                    <span>{step === 2 ? 'Get my free quote' : 'Next'}</span>
+                    <span>{step === 2 ? 'Book my consultation' : 'Next'}</span>
                     <ArrowRight size={16} weight="bold" className="btn-arrow" aria-hidden="true" />
                   </button>
                 </div>

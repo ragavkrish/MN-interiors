@@ -526,7 +526,7 @@ export const FAQS: FaqItem[] = [
   {
     question: 'How can I contact you directly for a quick enquiry?',
     answer:
-      'You can call or WhatsApp us directly on +91 98403 84824 (098403 84824), or click any "Get a free quote" button on this page to send us your details. We will get back to you promptly.',
+      'You can call or WhatsApp us directly on +91 98403 84824 (098403 84824), or click any "Book a consultation" button to send us your details. We will get back to you promptly.',
   },
   {
     question: 'What happens on the consultation call?',
