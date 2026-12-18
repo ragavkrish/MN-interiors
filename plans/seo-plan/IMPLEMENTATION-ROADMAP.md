@@ -28,8 +28,8 @@ Goal: **measure leads** and make the business findable and consistent.
 | 1.5 | Cloudflare **www → apex 301** redirect | Client | www.mninteriors.org redirects |
 | 1.6 | **Bing Webmaster Tools** (import from Search Console); submit the sitemap in both | Client | Both show the sitemap read |
 | 1.7 | Homepage **title + H1** to target Kundrathur / Chennai | Dev (after approval) | Live |
-| 1.8 | Move to **multi-route pre-rendering** (`vite-react-ssg` or similar); sitemap generated from routes; per-page meta + schema | Dev | A test `/contact` page ships real HTML |
-| 1.9 | `/contact` page | Dev | Live, in sitemap |
+| 1.8 | ✅ **Multi-page pre-rendering**: pages listed in `src/routes.ts`; `scripts/prerender.mjs` writes one HTML file per page with its own title, description, canonical and JSON-LD, plus `sitemap.xml` from the same list | Dev | Done 2026-12-18 |
+| 1.9 | ✅ `/contact` page (address, phone, WhatsApp, hours, map, next steps, visit FAQs; ContactPage + BreadcrumbList schema) | Dev | Done 2026-12-18 |
 | 1.10 | Schema additions once confirmed: opening hours, geo, `sameAs` (Business Profile + socials) | Dev | Passes the Rich Results Test |
 
 **Exit check:** analytics live · Business Profile linked · 2 pages indexed · PIN correct.

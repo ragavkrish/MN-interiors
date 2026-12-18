@@ -43,8 +43,9 @@
     -->
     <script>
       (function () {
-        var seen = false;
-        try { seen = sessionStorage.getItem('mn-intro-seen') === '1'; } catch (e) {}
+        // The intro zooms into the homepage hero, so it only plays on the homepage.
+        var seen = location.pathname !== '/';
+        if (!seen) { try { seen = sessionStorage.getItem('mn-intro-seen') === '1'; } catch (e) {} }
         document.documentElement.classList.add(seen ? 'mn-intro-off' : 'mn-intro-playing');
       })();
     </script>

@@ -316,6 +316,13 @@ export const CONTACT_INFO = {
   googleRating: '4.9',
 } as const;
 
+/** What happens after someone gets in touch (facts from the FAQ answers). */
+export const NEXT_STEPS = [
+  { title: 'Get in touch', text: 'Call, WhatsApp or send a quick enquiry.' },
+  { title: 'Free site visit', text: 'We measure and talk through your ideas and budget.' },
+  { title: 'Clear estimate', text: 'A room-wise estimate, with no obligation.' },
+];
+
 export const MARQUEE_ITEMS: string[] = [
   '20+ years of craftsmanship',
   '4.9 ★ Google rated',

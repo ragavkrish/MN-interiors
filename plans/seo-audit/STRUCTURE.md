@@ -4,7 +4,7 @@ Updated 2026-12-07. Business type: local service business (interior design, carp
 
 ## What is in the sitemap today
 
-`public/sitemap.xml` lists **1 URL**: `https://mninteriors.org/`. It is the only real page. `public/robots.txt` allows all crawlers and points to the sitemap.
+`sitemap.xml` is generated at build time from `src/routes.ts` (`scripts/prerender.mjs`); since 2026-12-18 it lists `/` and `/contact`. `public/robots.txt` allows all crawlers and points to the sitemap. To add a page, add it to `src/routes.ts`: it then gets pre-rendered HTML and a sitemap entry automatically.
 
 Pages are added to the sitemap **only once they exist**. A URL qualifies when it:
 

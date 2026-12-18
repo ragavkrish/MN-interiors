@@ -6,16 +6,20 @@ import { BrandMark } from './BrandMark';
 
 interface NavbarProps {
   onOpenEnquiry: () => void;
+  /** On the homepage the logo scrolls to the top; on other pages it links home. */
+  isHome: boolean;
 }
 
 const NAV_LINKS = [
-  { label: 'Our work', href: '#our-work' },
-  { label: 'Services', href: '#services' },
-  { label: 'Reviews', href: '#reviews' },
-  { label: 'FAQ', href: '#faq' },
+  // "/#…" so the links also work from other pages; on the homepage they just scroll.
+  { label: 'Our work', href: '/#our-work' },
+  { label: 'Services', href: '/#services' },
+  { label: 'Reviews', href: '/#reviews' },
+  { label: 'FAQ', href: '/#faq' },
+  { label: 'Contact', href: '/contact' },
 ];
 
-export function Navbar({ onOpenEnquiry }: NavbarProps) {
+export function Navbar({ onOpenEnquiry, isHome }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const reduceMotion = useReducedMotion();
   const easeOut = [0.23, 1, 0.32, 1] as const;
@@ -49,7 +53,7 @@ export function Navbar({ onOpenEnquiry }: NavbarProps) {
         <div className="container-main flex h-[68px] items-center justify-between gap-8 max-[420px]:gap-3">
           {/* Zone 1: Brand lockup — house mark + INTERIORS set in the logo's serif */}
           <a
-            href="#top"
+            href={isHome ? '#top' : '/'}
             onClick={() => setMobileMenuOpen(false)}
             className="flex shrink-0 items-center gap-2.5 text-[var(--ink)] max-[480px]:gap-2"
             aria-label="MN Interiors Tamil Nadu Home"

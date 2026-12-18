@@ -1,9 +1,9 @@
 import { BUSINESS_ADDRESS, CONTACT_INFO, FAQS } from '../data/content';
 
 /**
- * Schema.org structured data for the homepage, built from content.ts so it
- * always matches what the page shows. scripts/prerender.mjs writes it into
- * dist/index.html as JSON-LD at build time.
+ * Schema.org structured data, built from content.ts so it always matches what
+ * the pages show. src/routes.ts picks which objects each page gets, and
+ * scripts/prerender.mjs writes them into that page's HTML as JSON-LD.
  *
  * Left out on purpose until they are confirmed:
  * - openingHoursSpecification: the opening time isn't known (only "closes 9 PM")
@@ -13,10 +13,11 @@ import { BUSINESS_ADDRESS, CONTACT_INFO, FAQS } from '../data/content';
  * - aggregateRating: Google doesn't show self-published review stars for
  *   local businesses, and it can count against the page
  */
-export function buildStructuredData() {
-  const url = CONTACT_INFO.siteUrl;
+const url = CONTACT_INFO.siteUrl;
 
-  const business = {
+/** The business itself. Every page carries it, under one stable @id. */
+export function buildBusiness() {
+  return {
     '@context': 'https://schema.org',
     '@type': 'HomeAndConstructionBusiness',
     '@id': `${url}#business`,
@@ -49,8 +50,11 @@ export function buildStructuredData() {
       'Commercial interiors',
     ],
   };
+}
 
-  const faq = {
+/** The homepage FAQ. Only on pages that show these questions. */
+export function buildFaqPage() {
+  return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: FAQS.map((f) => ({
@@ -59,6 +63,19 @@ export function buildStructuredData() {
       acceptedAnswer: { '@type': 'Answer', text: f.answer },
     })),
   };
+}
 
-  return [business, faq];
+/** Breadcrumb trail for inner pages, e.g. Home › Contact. */
+export function buildBreadcrumbs(items: { name: string; path: string }[]) {
+  const base = url.replace(/\/$/, '');
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: item.name,
+      item: item.path === '/' ? url : `${base}${item.path}`,
+    })),
+  };
 }

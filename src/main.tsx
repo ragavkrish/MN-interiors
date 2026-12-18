@@ -9,11 +9,12 @@ import '@fontsource-variable/manrope';
 import './index.css';
 
 const container = document.getElementById('root')!;
+const app = <App path={window.location.pathname} />;
 
-// The production build ships the page already rendered (scripts/prerender.mjs),
+// The production build ships every page already rendered (scripts/prerender.mjs),
 // so React attaches to that HTML; in dev the root is empty and React builds it.
 if (container.hasChildNodes()) {
-  hydrateRoot(container, <App />);
+  hydrateRoot(container, app);
 } else {
-  createRoot(container).render(<App />);
+  createRoot(container).render(app);
 }
