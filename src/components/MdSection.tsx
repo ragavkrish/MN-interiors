@@ -86,7 +86,7 @@ export function MdSection() {
               <defs>
                 <path id="mdx-seal-path" d="M75,75 m-56,0 a56,56 0 1,1 112,0 a56,56 0 1,1 -112,0" />
               </defs>
-              <text fontFamily="Raleway Variable, sans-serif" fontSize="9.6" fontWeight="700" letterSpacing="2.4" fill="var(--brass)">
+              <text fontFamily="Inter Variable, sans-serif" fontSize="9.6" fontWeight="700" letterSpacing="1.7" fill="var(--brass)">
                 <textPath href="#mdx-seal-path">20+ YEARS OF CRAFT · 1556+ PROJECTS COMPLETED · </textPath>
               </text>
             </svg>
