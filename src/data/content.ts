@@ -331,7 +331,7 @@ export const MARQUEE_ITEMS: string[] = [
   '10-year warranty',
   'Residential and commercial spaces',
   'Call or WhatsApp +91 98403 84824',
-  'Free site visit and quote',
+  'Book a consultation call',
 ];
 
 export const STATS_BAND: StatItem[] = [
@@ -529,9 +529,9 @@ export const FAQS: FaqItem[] = [
       'You can call or WhatsApp us directly on +91 98403 84824 (098403 84824), or click any "Get a free quote" button on this page to send us your details. We will get back to you promptly.',
   },
   {
-    question: 'Is the site visit and estimate really free?',
+    question: 'What happens on the consultation call?',
     answer:
-      'Yes, completely free. We will visit your site, take measurements, discuss your ideas and budget, and share a clear room-wise estimate with zero obligation.',
+      'We talk through your space, your ideas and your budget, and explain how we would build it. If you want to go ahead, we take measurements and share a clear room-wise estimate, with no obligation.',
   },
   {
     question: 'Do you handle both residential and commercial spaces?',

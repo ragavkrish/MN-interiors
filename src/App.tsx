@@ -240,7 +240,7 @@ function HomeMain({
             Talk to us about your requirement
           </h2>
           <p className="mx-auto max-w-[600px] text-[17px] leading-[1.68] text-[var(--graphite)] max-[680px]:text-[16px]">
-            Send us a quick enquiry for a free site visit, or call and
+            Send us a quick enquiry to book a consultation call, or call and
             WhatsApp us directly on{' '}
             <a
               href={CONTACT_INFO.phoneHref}
