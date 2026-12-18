@@ -142,7 +142,7 @@ function HomeMain({
         <div className="container-main">
           <div className="mx-auto max-w-[740px] text-center" data-reveal-group>
             <h2 data-split className="section-h2 text-[var(--ink)]">
-              Every space <em>made with care</em>
+              Every space made with care
             </h2>
             <p className="mx-auto max-w-[600px] text-[17px] leading-[1.68] text-[var(--graphite)] max-[680px]:text-[16px]">
               Whether you need a complete 2BHK, 3BHK, or independent house interior, a brand-new
@@ -159,7 +159,7 @@ function HomeMain({
         <div className="container-main">
           <div className="mx-auto max-w-[740px] text-center" data-reveal-group>
             <h2 data-split className="section-h2 text-[var(--ink)]">
-              Spaces we have <em>finished</em>
+              Spaces we have finished
             </h2>
             <p className="mx-auto max-w-[600px] text-[17px] leading-[1.68] text-[var(--graphite)] max-[680px]:text-[16px]">
               From residential spaces like houses and apartments to commercial spaces, our work speaks for
@@ -176,7 +176,7 @@ function HomeMain({
         <div className="container-main">
           <div className="mx-auto max-w-[740px] text-center" data-reveal-group>
             <h2 data-split className="section-h2 text-[var(--white)]">
-              What our <em>clients say</em>
+              What our clients say
             </h2>
             <p className="mx-auto max-w-[600px] text-[17px] leading-[1.68] text-[var(--white)]/75 max-[680px]:text-[16px]">
               Feedback from residential and commercial owners who trusted MN Interiors with their spaces.

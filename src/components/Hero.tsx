@@ -67,9 +67,9 @@ export function Hero({ onOpenEnquiry }: HeroProps) {
                 </span>
               </span>{' '}
               <span className="hero-line">
-                <em className="hero-line-inner" style={{ animationDelay: '175ms' }}>
+                <span className="hero-line-inner" style={{ animationDelay: '175ms' }}>
                   Across Tamil Nadu
-                </em>
+                </span>
               </span>
             </h1>
 
