@@ -83,14 +83,20 @@ try {
       }
       scrollTo(0, 0);
     });
+    // Lazy photos only load near the viewport: load every image now and wait for all of them
+    await page.evaluate(async () => {
+      document.querySelectorAll('img').forEach((img) => { img.loading = 'eager'; img.decoding = 'sync'; });
+      await Promise.all([...document.images].map((img) => (img.complete && img.naturalWidth ? null : new Promise((r) => { img.onload = img.onerror = r; setTimeout(r, 8000); }))));
+      await Promise.all([...document.images].map((img) => img.decode().catch(() => {})));
+    });
     await page.waitForTimeout(1500);
     await page.screenshot({ path: join(shotsDir, `${name}-full.png`), fullPage: true });
     await page.close();
   };
 
   console.log('screenshots …');
-  await capture({ path: '/', width: 1440, height: 900, scale: 1, name: 'home-desktop' });
-  await capture({ path: '/contact', width: 1440, height: 900, scale: 1, name: 'contact-desktop' });
+  await capture({ path: '/', width: 1440, height: 900, scale: 2, name: 'home-desktop' });
+  await capture({ path: '/contact', width: 1440, height: 900, scale: 2, name: 'contact-desktop' });
   await capture({ path: '/', width: 390, height: 844, scale: 2, name: 'home-phone', mobile: true });
   await capture({ path: '/contact', width: 390, height: 844, scale: 2, name: 'contact-phone', mobile: true });
 
@@ -173,13 +179,22 @@ try {
   await browser.close();
   server.close();
 
-  // 4. Store compact JPEGs in the repo
-  const jpg = (src, dest, extra = '') => sh(`convert "${join(shotsDir, src)}" ${extra} -strip -quality 82 "${join(OUT, dest)}"`);
-  jpg('mockup.png', 'mockup.jpg');
-  jpg('home-desktop-full.png', 'home-desktop.jpg');
-  jpg('contact-desktop-full.png', 'contact-desktop.jpg');
-  jpg('home-phone-full.png', 'home-phone.jpg', '-resize 50%');
-  jpg('contact-phone-full.png', 'contact-phone.jpg', '-resize 50%');
+  // 4. Store the pictures in the repo.
+  //    full-site.jpg: every section of every page, stacked, at 2x so it stays sharp when zoomed.
+  //    full-site-phone.jpg: the same pages on a phone, side by side.
+  const S = (f) => `"${join(shotsDir, f)}"`;
+  const label = (text, width, out) =>
+    sh(`convert -size ${width}x120 xc:'#16181D' -font DejaVu-Sans -pointsize 40 -fill '#FAFAF8' -gravity west -annotate +72+0 "${text}" ${S(out)}`);
+  label(`MN Interiors · ${title} · ${fonts.heading} + ${fonts.body}   |   Homepage`, 2880, 'l-home.png');
+  label(`Contact page · /contact`, 2880, 'l-contact.png');
+  sh(`convert ${S('l-home.png')} ${S('home-desktop-full.png')} ${S('l-contact.png')} ${S('contact-desktop-full.png')} -append -strip -quality 80 -sampling-factor 4:2:0 "${join(OUT, 'full-site.jpg')}"`);
+  label(`Homepage (phone)`, 780, 'p-home.png');
+  label(`Contact (phone)`, 780, 'p-contact.png');
+  sh(`convert ${S('p-home.png')} ${S('home-phone-full.png')} -append ${S('col-home.png')}`);
+  sh(`convert ${S('p-contact.png')} ${S('contact-phone-full.png')} -append ${S('col-contact.png')}`);
+  sh(`convert -background '#E7E5E1' ${S('col-home.png')} -size 80x1 xc:'#E7E5E1' ${S('col-contact.png')} -gravity north +append -strip -quality 80 -sampling-factor 4:2:0 "${join(OUT, 'full-site-phone.jpg')}"`);
+  sh(`convert ${S('mockup.png')} -strip -quality 82 "${join(OUT, 'mockup.jpg')}"`);
+  for (const old of ['home-desktop.jpg', 'contact-desktop.jpg', 'home-phone.jpg', 'contact-phone.jpg']) rmSync(join(OUT, old), { force: true });
   console.log(`done: design/font-tests/${slug}/  (${fonts.heading} + ${fonts.body}, ${sha} "${subject}")`);
 } finally {
   sh(`git worktree remove --force ${WORK}`);

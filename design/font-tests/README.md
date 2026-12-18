@@ -2,17 +2,17 @@
 
 One folder per font version of the site. Each holds:
 
-- `mockup.jpg`: presentation sheet (laptop, phone and contact page in perspective, plus a type specimen in the real fonts). Send this to a client for a quick look.
-- `home-desktop.jpg`, `contact-desktop.jpg`: full-page screenshots at 1440 px wide.
-- `home-phone.jpg`, `contact-phone.jpg`: full-page screenshots on a 390 px phone.
+- **`full-site.jpg`**: the whole site as one picture. Every section of the homepage, then the contact page, at 1440 px wide and double resolution (2880 px), so it stays sharp when you zoom in. This is the one to send a client.
+- **`full-site-phone.jpg`**: the same two pages on a phone, side by side.
+- `mockup.jpg`: optional cover sheet (laptop and phone in perspective, plus a type specimen).
 
-A mockup is a picture. To let someone click through the whole site, send the **live preview** link: Cloudflare Pages builds every pushed commit at its own address.
+A picture can't be clicked. To let someone browse the real site, send the **live preview** link: Cloudflare Pages builds every pushed commit at its own address.
 
-| # | Fonts (headings + body) | Commit | Live preview | Mockup |
+| # | Fonts (headings + body) | Commit | Live preview | Pictures |
 |---|---|---|---|---|
-| 00 | Cormorant Garamond + Manrope (current live site) | `1bdc305` | https://b9652e9f.mn-interiors.pages.dev | [mockup](00-cormorant-manrope/mockup.jpg) |
-| 01 | Bodoni Moda + Raleway | `9fbe025` | none (no Cloudflare build recorded for this commit) | [mockup](01-bodoni-moda-raleway/mockup.jpg) |
-| 02 | Instrument Serif + Inter | `b43a4c6` | https://b3295bfc.mn-interiors.pages.dev | [mockup](02-instrument-serif-inter/mockup.jpg) |
+| 00 | Cormorant Garamond + Manrope (current live site) | `1bdc305` | https://b9652e9f.mn-interiors.pages.dev | [full site](00-cormorant-manrope/full-site.jpg) · [phone](00-cormorant-manrope/full-site-phone.jpg) · [cover](00-cormorant-manrope/mockup.jpg) |
+| 01 | Bodoni Moda + Raleway | `9fbe025` | none (no Cloudflare build recorded for this commit) | [full site](01-bodoni-moda-raleway/full-site.jpg) · [phone](01-bodoni-moda-raleway/full-site-phone.jpg) · [cover](01-bodoni-moda-raleway/mockup.jpg) |
+| 02 | Instrument Serif + Inter | `b43a4c6` | https://b3295bfc.mn-interiors.pages.dev | [full site](02-instrument-serif-inter/full-site.jpg) · [phone](02-instrument-serif-inter/full-site-phone.jpg) · [cover](02-instrument-serif-inter/mockup.jpg) |
 
 ## Making one for a new font change
 
