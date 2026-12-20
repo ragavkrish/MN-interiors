@@ -96,7 +96,8 @@ export function Navbar({ onOpenEnquiry, isHome }: NavbarProps) {
                 className="max-[380px]:hidden"
                 aria-hidden="true"
               />
-              <span>Book a consultation</span>
+              <span className="max-[480px]:hidden">Book a consultation</span>
+              <span className="min-[481px]:hidden">Book now</span>
               <ArrowRight
                 size={16}
                 weight="bold"
