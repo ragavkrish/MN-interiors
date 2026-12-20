@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, ChatCircleText, PhoneCall, WhatsappLogo } from '@phosphor-icons/react';
+import { ArrowRight, ChatCircleText, WhatsappLogo } from '@phosphor-icons/react';
 import { CONTACT_INFO, MARQUEE_ITEMS } from '../data/content';
 import { responsiveImg } from '../lib/img';
 
@@ -50,7 +50,7 @@ export function Hero({ onOpenEnquiry }: HeroProps) {
             {/* Quiet editorial eyebrow with Google rating and projects completed */}
             <p className="eyebrow-label hero-enter-fade mb-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[var(--tint)]">
               <span>4.9 ★ on Google</span>
-              <span aria-hidden="true" className="h-3 w-px bg-[var(--white)]/30 max-[379px]:hidden" />
+              <span aria-hidden="true" className="h-3 w-px bg-[var(--white)]/30 max-[680px]:hidden" />
               <span>1556+ projects completed</span>
             </p>
 
@@ -112,25 +112,6 @@ export function Hero({ onOpenEnquiry }: HeroProps) {
               </a>
             </div>
 
-            <p
-              className="hero-enter-rise mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[15px] leading-[1.55] text-[var(--white)]/80"
-              style={{ animationDelay: '470ms' }}
-            >
-              <span>10 year warranty</span>
-              <span aria-hidden="true" className="h-3.5 w-px bg-[var(--white)]/25" />
-              <a
-                href={CONTACT_INFO.phoneHref}
-                className="tap-target inline-flex items-center gap-1.5 font-semibold text-[var(--white)] underline decoration-[var(--pink)] decoration-2 underline-offset-4 transition-colors hover:text-[var(--tint)] tabular-nums"
-              >
-                <PhoneCall
-                  size={15}
-                  weight="fill"
-                  className="text-[var(--pink)]"
-                  aria-hidden="true"
-                />
-                <span>{CONTACT_INFO.phoneLocal}</span>
-              </a>
-            </p>
           </div>
         </div>
       </div>
