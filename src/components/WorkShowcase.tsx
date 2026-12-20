@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { WORK_SHOWCASE_ITEMS } from '../data/content';
 import { responsiveImg } from '../lib/img';
+import { useNearViewport } from '../lib/useNearViewport';
 
 const FRAME_SIZES = '(max-width: 900px) calc(100vw - 40px), 760px';
 
@@ -31,6 +32,8 @@ export function WorkShowcase({ onEnquireStyle }: WorkShowcaseProps) {
   const [popShown, setPopShown] = useState(false);
 
   const item = items[cur];
+  // Hidden project photos are only added once the section is close to the screen.
+  const nearScreen = useNearViewport(frameRef);
 
   // Track the photo frame's size so dots can be placed on the cover-cropped photo.
   useEffect(() => {
@@ -189,7 +192,8 @@ export function WorkShowcase({ onEnquireStyle }: WorkShowcaseProps) {
         <div className="ws" data-calm={calm ? '1' : '0'}>
           <div className="ws-media" ref={mediaRef}>
             <div className="ws-frame" ref={frameRef} onClick={() => setDet(-1)}>
-              {items.map((p, i) => (
+              {items.map((p, i) =>
+                i !== cur && !nearScreen ? null : (
                 <img
                   key={p.id}
                   {...responsiveImg(p.imageSrc, FRAME_SIZES)}
@@ -198,10 +202,11 @@ export function WorkShowcase({ onEnquireStyle }: WorkShowcaseProps) {
                   data-on={i === cur ? '1' : '0'}
                   width={p.imageWidth}
                   height={p.imageHeight}
-                  loading={i === 0 ? 'eager' : 'lazy'}
+                  loading="lazy"
                   decoding="async"
                 />
-              ))}
+                ),
+              )}
 
               {frame.w > 0 && (
                 <div className="ws-dots" key={item.id}>

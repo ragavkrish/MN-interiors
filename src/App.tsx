@@ -56,7 +56,7 @@ function ReviewCard({ review: t }: { review: Testimonial }) {
       }`}
     >
       <div>
-        <div className="flex items-center gap-1 text-[var(--pink)]" aria-label="5 out of 5 stars">
+        <div className="flex items-center gap-1 text-[var(--pink)]" role="img" aria-label="5 out of 5 stars">
           {[0, 1, 2, 3, 4].map((starIdx) => (
             <Star key={starIdx} size={17} weight="fill" aria-hidden="true" />
           ))}

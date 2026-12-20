@@ -22,7 +22,9 @@ export function initSiteMotion(): () => void {
       const { motion, desktop } = ctx.conditions as Record<string, boolean>;
 
       // 1. Section headings — the hero's line-by-line rise, repeated as the site's signature.
-      document.querySelectorAll<HTMLElement>('[data-split]').forEach((el) => {
+      // Each heading is split only when it comes within one screen of the viewport:
+      // splitting every heading on load cost ~300 ms of main-thread stalls on phones.
+      const splitHeading = (el: HTMLElement) => {
         const scrollTrigger = { trigger: el, start: 'top 97%', once: true };
 
         if (!motion) {
@@ -44,9 +46,22 @@ export function initSiteMotion(): () => void {
               scrollTrigger,
             }),
         });
-      });
+      };
 
-      if (!motion) return;
+      const headingIO = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            headingIO.unobserve(entry.target);
+            // ctx.add records the split/tweens so mm.revert() still cleans them up.
+            ctx.add(() => splitHeading(entry.target as HTMLElement));
+          });
+        },
+        { rootMargin: '0px 0px 100% 0px' },
+      );
+      document.querySelectorAll<HTMLElement>('[data-split]').forEach((el) => headingIO.observe(el));
+
+      if (!motion) return () => headingIO.disconnect();
 
       // 2. Hero recedes as the page takes over (replaces the endless Ken Burns loop).
       const hero = document.querySelector<HTMLElement>('[data-hero]');
@@ -82,6 +97,8 @@ export function initSiteMotion(): () => void {
           );
         });
       }
+
+      return () => headingIO.disconnect();
     },
   );
 

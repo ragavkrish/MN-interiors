@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import { SIGNATURE_ROOMS } from '../data/content';
 import { responsiveImg } from '../lib/img';
+import { useNearViewport } from '../lib/useNearViewport';
 
 interface ServicesFloorPlanProps {
   onEnquire: (scope: string, title: string) => void;
@@ -54,6 +55,8 @@ export function ServicesFloorPlan({ onEnquire }: ServicesFloorPlanProps) {
   const [onScreen, setOnScreen] = useState(false);
   const [textKey, setTextKey] = useState(0);
   const [tabsReady, setTabsReady] = useState(false);
+  // Hidden room photos are only added once the section is close to the screen.
+  const nearScreen = useNearViewport(rootRef);
 
   const clearTimers = () => {
     timers.current.forEach((t) => window.clearTimeout(t));
@@ -293,6 +296,7 @@ export function ServicesFloorPlan({ onEnquire }: ServicesFloorPlanProps) {
           <div className="fp-par" data-parallax>
             {SIGNATURE_ROOMS.map((s, i) =>
               s.imageSrc ? (
+                i !== active && !nearScreen ? null : (
                 <img
                   key={s.roomLabel}
                   {...responsiveImg(s.imageSrc, '(max-width: 900px) calc(100vw - 40px), 470px')}
@@ -301,10 +305,11 @@ export function ServicesFloorPlan({ onEnquire }: ServicesFloorPlanProps) {
                   data-on={i === active ? '1' : '0'}
                   width={1200}
                   height={750}
-                  loading={i === 0 ? 'eager' : 'lazy'}
+                  loading="lazy"
                   decoding="async"
                   referrerPolicy="no-referrer"
                 />
+                )
               ) : (
                 <div
                   key={s.roomLabel}

@@ -1,0 +1,11 @@
+# Cloudflare cache rules (read from the deployed site root).
+
+# Vite build output: every file name carries a content hash, so a changed file
+# always gets a new name. Safe to cache for a year without rechecking.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Responsive photos. Names are not content-hashed, so cache for a week and
+# refresh in the background after that rather than forever.
+/img/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
