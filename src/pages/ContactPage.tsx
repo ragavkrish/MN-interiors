@@ -331,7 +331,7 @@ export function ContactPage({ onOpenEnquiry }: ContactPageProps) {
       {/* Closing call to action */}
       <section className="ct-close">
         <div className="container-main">
-          <h2 className="ct-h2">One call is enough to get started</h2>
+          <h2 className="ct-h2"><span className="ct-accent">One call</span> is enough to get started</h2>
           <p>Call or WhatsApp {CONTACT_INFO.phoneDisplay}. We'll take it from there.</p>
           <div className="ct-ctas ct-ctas-center">
             <a href={CONTACT_INFO.phoneHref} className="btn-pink btn-lg">

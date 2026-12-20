@@ -142,7 +142,7 @@ function HomeMain({
         <div className="container-main">
           <div className="mx-auto max-w-[740px] text-center" data-reveal-group>
             <h2 data-split className="section-h2 text-[var(--ink)]">
-              Every space made with care
+              Every space <span className="accent-on-light">made with care</span>
             </h2>
             <p className="mx-auto max-w-[600px] text-[17px] leading-[1.68] text-[var(--graphite)] max-[680px]:text-[16px]">
               Whether you need a complete 2BHK, 3BHK, or independent house interior, a brand-new
