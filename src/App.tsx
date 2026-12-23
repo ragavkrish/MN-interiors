@@ -19,6 +19,7 @@ import { ServicesFloorPlan } from './components/ServicesFloorPlan';
 import { SpacesMoodboard } from './components/SpacesMoodboard';
 import { WorkShowcase } from './components/WorkShowcase';
 import { ContactPage } from './pages/ContactPage';
+import { ModularKitchenPage } from './pages/ModularKitchenPage';
 import { routeForPath } from './routes';
 import {
   CONTACT_INFO,
@@ -350,6 +351,8 @@ export default function App({ path }: AppProps) {
 
       {route.id === 'contact' ? (
         <ContactPage onOpenEnquiry={openEnquiry} />
+      ) : route.id === 'modular-kitchens' ? (
+        <ModularKitchenPage onOpenEnquiry={openEnquiry} onEnquireStyle={handleEnquireStyle} />
       ) : (
         <HomeMain openEnquiry={openEnquiry} onEnquireStyle={handleEnquireStyle} />
       )}

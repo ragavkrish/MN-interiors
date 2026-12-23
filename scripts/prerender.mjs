@@ -57,6 +57,7 @@ for (const page of pages) {
     .replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`)
     .replace('</head>', `    ${preload ? `${preload}\n    ` : ''}${jsonLd}\n  </head>`);
 
+  fs.mkdirSync(path.dirname(path.join(dist, page.file)), { recursive: true });
   fs.writeFileSync(path.join(dist, page.file), html);
   console.log(`prerender: ${page.path} → dist/${page.file} (${(appHtml.length / 1024).toFixed(0)} kB HTML, ${page.schema.length} JSON-LD)`);
 }

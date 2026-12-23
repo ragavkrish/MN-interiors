@@ -10,9 +10,11 @@ export const IMAGE_WIDTHS: Record<string, number[]> = {
   luxury_service_pooja_1796193637181: [320, 640, 960, 1376],
   luxury_service_wardrobe_1796193681800: [320, 640, 960, 1376],
   md_portrait: [320, 640, 960],
+  mn_kitchen_showcase_1795762703455: [320, 640, 960, 1376],
   real_chennai_kitchen_1795857019817: [320, 640, 960, 1376],
   real_chennai_pooja_unit_1795857021813: [320, 640, 960, 1200],
   real_chennai_shop_1795857024923: [320, 640, 960, 1376],
   real_chennai_tv_wall_1795857020948: [320, 640, 960, 1200],
   real_chennai_wardrobe_1795857024068: [320, 640, 960, 1200],
+  service_chennai_kitchen_1795857642289: [320, 640, 960, 1376],
 };

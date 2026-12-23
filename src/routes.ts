@@ -9,7 +9,7 @@ import { CONTACT_INFO } from './data/content';
  * - the URLs in sitemap.xml.
  * To add a page: add it here and handle its `id` in App.tsx.
  */
-export type PageId = 'home' | 'contact';
+export type PageId = 'home' | 'contact' | 'modular-kitchens';
 
 export interface RouteDef {
   id: PageId;
@@ -58,6 +58,31 @@ export const ROUTES: RouteDef[] = [
       buildBreadcrumbs([
         { name: 'Home', path: '/' },
         { name: 'Contact', path: '/contact' },
+      ]),
+    ],
+  },
+  {
+    id: 'modular-kitchens',
+    path: '/services/modular-kitchens',
+    file: 'services/modular-kitchens.html',
+    title: 'Modular Kitchens in Chennai, Built in Our Workshop',
+    description:
+      'Modular kitchens planned around how you cook and built in our own workshop in Kundrathur, Chennai. L-shaped, U-shaped, parallel and island layouts with a 10-year warranty.',
+    lastmod: '2026-12-23',
+    schema: () => [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: 'Modular kitchens',
+        serviceType: 'Modular kitchen design and installation',
+        url: `${SITE}/services/modular-kitchens`,
+        areaServed: { '@type': 'City', name: 'Chennai' },
+        provider: { '@id': `${SITE}/#business` },
+      },
+      buildBusiness(),
+      buildBreadcrumbs([
+        { name: 'Home', path: '/' },
+        { name: 'Modular kitchens', path: '/services/modular-kitchens' },
       ]),
     ],
   },
